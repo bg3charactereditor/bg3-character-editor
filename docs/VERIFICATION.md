@@ -1,5 +1,9 @@
 # What was checked
 
+## Version 1.0.1
+
+Version 1.0.1 embeds 5,077 unique base-game templates in the built-in item library: the 4,956 player-obtainable templates already offered when the game is installed, the 169 working quest and story items, and 3 working DONOTUSE coatings that were already in the v1.0.0 built-in list (Oil of Sharpness, Oil of Slipperiness, and Assassin's Blood). Display names come from the localized game names. Clown's Severed Pelvis and the Toll Collector arm piece stay excluded. When the game is installed, those built-in records are merged into the live list by template, which restores the working quest and story items that the live story-item filter skipped.
+
 This editor was built and tested on Linux against public Patch 8 saves dated to game version 4.1.1.7209685, plus generated saves.
 
 ## Confirmed on those saves

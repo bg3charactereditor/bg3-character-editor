@@ -1,7 +1,7 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         x:Class="Bg3Editor.App.MainWindow"
-        Title="Baldur's Gate 3 Character Editor"
+        Title="Baldur's Gate 3 Character Editor v1.0.1"
         Width="1080" Height="680"
         MinWidth="900" MinHeight="560"
         UseLayoutRounding="True"
@@ -15,7 +15,7 @@
                   ToolTip.Tip="Switch between the light parchment theme and the dark theme. The choice is remembered."/>
           <TextBlock DockPanel.Dock="Right" x:Name="HeaderHealthText" Text="No save open" FontSize="12" FontWeight="Bold"
                      Foreground="{DynamicResource HeaderTextBrush}" VerticalAlignment="Center" Margin="12,0,0,0"/>
-          <TextBlock Text="Baldur's Gate 3 Character Editor" FontSize="16" FontWeight="Bold"
+          <TextBlock Text="Baldur's Gate 3 Character Editor v1.0.1" FontSize="16" FontWeight="Bold"
                      Foreground="{DynamicResource HeaderTextBrush}" VerticalAlignment="Center"/>
         </DockPanel>
         <TextBlock Text="Your original save is never changed. Edits are written as a new save, and a backup is made first."

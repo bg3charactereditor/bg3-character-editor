@@ -1,8 +1,17 @@
 # Baldur's Gate 3 Character Editor
 
+Version 1.0.1
+
 A free, open-source offline editor for single-player Baldur's Gate 3 saves on Windows.
 
 Open a save, review the party, and write a **new** save with changes to character stats, inventory, feats, and party settings. The original save is never overwritten. A backup is made before every save.
+
+
+## Version 1.0.1
+
+- The built-in item library now includes 5,077 verified base-game templates, with localized in-game display names, so standalone use can add the same player-obtainable items as an install plus the 169 working quest and story items.
+- When Baldur's Gate 3 is installed, working quest and story items from the built-in library are merged into the live catalog without duplicating templates.
+- The editor still adds base-game items only. It should work with mods, but mod compatibility is not guaranteed or tested.
 
 ## Features
 

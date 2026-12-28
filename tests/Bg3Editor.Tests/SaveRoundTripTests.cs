@@ -404,7 +404,7 @@ public class SaveRoundTripTests
                     EntityId = hero.EntityId,
                     AddedItems = new()
                     {
-                        new ItemAddition { Stats = "WPN_Longsword_2", DisplayName = "Longsword +2", Amount = 1 }
+                        new ItemAddition { Stats = "WPN_Dart", DisplayName = "Dart", Amount = 1 }
                     }
                 }
             }

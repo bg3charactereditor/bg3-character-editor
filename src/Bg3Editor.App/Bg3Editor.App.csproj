@@ -9,10 +9,10 @@
     <AvaloniaUseCompiledBindingsByDefault>false</AvaloniaUseCompiledBindingsByDefault>
     <RootNamespace>Bg3Editor.App</RootNamespace>
     <AssemblyName>BG3CharacterEditor</AssemblyName>
-    <Version>1.0.0</Version>
-    <AssemblyVersion>1.0.0.0</AssemblyVersion>
-    <FileVersion>1.0.0.0</FileVersion>
-    <InformationalVersion>1.0.0</InformationalVersion>
+    <Version>1.0.1</Version>
+    <AssemblyVersion>1.0.1.0</AssemblyVersion>
+    <FileVersion>1.0.1.0</FileVersion>
+    <InformationalVersion>1.0.1</InformationalVersion>
     <Product>BG3 Character Editor</Product>
     <Company>BG3 Character Editor Contributors</Company>
     <Copyright>Copyright (c) 2026 BG3 Character Editor Contributors</Copyright>

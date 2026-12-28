@@ -124,6 +124,10 @@ public sealed class ItemCatalog
                         ContainerAutoAddOnPickup = gameItem.ContainerAutoAddOnPickup
                     };
                 }
+                // Live files skip story-flagged quest items. Merge the verified
+                // built-in records that are not already listed, without replacing
+                // a live template or bringing back a refused item.
+                AddBuiltInItems(byTemplate, saveStatsByTemplate, owningTemplates);
                 gameNote = "Items come from the game files in " + resolvedGame + ".";
             }
             catch (Exception ex)
@@ -222,12 +226,40 @@ public sealed class ItemCatalog
         if (_byTemplate != null && _byStats != null) return;
         _byTemplate = new Dictionary<string, CatalogItem>(StringComparer.OrdinalIgnoreCase);
         _byStats = new Dictionary<string, CatalogItem>(StringComparer.OrdinalIgnoreCase);
+        var statsNameCounts = new Dictionary<string, Dictionary<string, int>>(StringComparer.OrdinalIgnoreCase);
+        foreach (var item in Items)
+        {
+            if (string.IsNullOrWhiteSpace(item.Stats)) continue;
+            if (!statsNameCounts.TryGetValue(item.Stats, out var counts))
+            {
+                counts = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+                statsNameCounts[item.Stats] = counts;
+            }
+            counts[item.DisplayName] = counts.TryGetValue(item.DisplayName, out int n) ? n + 1 : 1;
+        }
         foreach (var item in Items)
         {
             if (!string.IsNullOrWhiteSpace(item.Template))
                 _byTemplate.TryAdd(item.Template, item);
-            if (!string.IsNullOrWhiteSpace(item.Stats))
-                _byStats.TryAdd(item.Stats, item);
+            if (string.IsNullOrWhiteSpace(item.Stats)) continue;
+            if (!_byStats.TryGetValue(item.Stats, out var existing))
+            {
+                _byStats[item.Stats] = item;
+                continue;
+            }
+            bool candidatePreferred = BuiltInItemCatalog.PreferredTemplates.Contains(item.Template);
+            bool existingPreferred = BuiltInItemCatalog.PreferredTemplates.Contains(existing.Template);
+            if (candidatePreferred != existingPreferred)
+            {
+                if (candidatePreferred) _byStats[item.Stats] = item;
+                continue;
+            }
+            var counts = statsNameCounts[item.Stats];
+            int existingCount = counts.TryGetValue(existing.DisplayName, out int a) ? a : 0;
+            int candidateCount = counts.TryGetValue(item.DisplayName, out int b) ? b : 0;
+            if (candidateCount > existingCount
+                || (candidateCount == existingCount && item.DisplayName.Length > existing.DisplayName.Length))
+                _byStats[item.Stats] = item;
         }
     }
 

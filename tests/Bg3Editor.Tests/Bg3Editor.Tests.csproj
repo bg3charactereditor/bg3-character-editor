@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+    <PackageReference Include="K4os.Compression.LZ4" Version="1.3.8" />
+    <PackageReference Include="K4os.Compression.LZ4.Streams" Version="1.3.8" />
+    <PackageReference Include="ZstdSharp.Port" Version="0.8.5" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Bg3Editor.Core\Bg3Editor.Core.csproj" />
+    <ProjectReference Include="..\..\src\Bg3Editor.App\Bg3Editor.App.csproj" />
+    <ProjectReference Include="..\..\third_party\LSLib\LSLibSubset.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Fixtures\CaptureStats.txt" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="Fixtures\CaptureKinds.txt" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="Fixtures\CompanionBis.txt" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="Fixtures\Batch102.txt" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="Fixtures\Items49_73.txt" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="Fixtures\StatusCatalog.txt" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="Fixtures\V35Unlocks.txt" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

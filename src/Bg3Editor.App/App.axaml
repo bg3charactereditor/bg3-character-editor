@@ -1,0 +1,156 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Bg3Editor.App.App"
+             RequestedThemeVariant="Light">
+  <Application.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+          <SolidColorBrush x:Key="WindowBackgroundBrush" Color="#F4F0E6"/>
+          <SolidColorBrush x:Key="HeaderBackgroundBrush" Color="#3E2F1C"/>
+          <SolidColorBrush x:Key="HeaderTextBrush" Color="#F4E4C4"/>
+          <SolidColorBrush x:Key="HeaderMutedBrush" Color="#E6D3B0"/>
+          <SolidColorBrush x:Key="CardBackgroundBrush" Color="#FFFDF8"/>
+          <SolidColorBrush x:Key="InputBackgroundBrush" Color="#FFFFFF"/>
+          <SolidColorBrush x:Key="PrimaryTextBrush" Color="#2A2118"/>
+          <SolidColorBrush x:Key="SecondaryTextBrush" Color="#5C5146"/>
+          <SolidColorBrush x:Key="AccentBrush" Color="#8A5A22"/>
+          <SolidColorBrush x:Key="BottomBarBrush" Color="#E7DCC8"/>
+          <SolidColorBrush x:Key="ModifiedBorderBrush" Color="#8A5A22"/>
+          <SolidColorBrush x:Key="PendingDotBrush" Color="#C9A45C"/>
+          <SolidColorBrush x:Key="PassPillBrush" Color="#1F7A3A"/>
+          <SolidColorBrush x:Key="WarnPillBrush" Color="#8A5A12"/>
+          <SolidColorBrush x:Key="FailPillBrush" Color="#8E2430"/>
+          <SolidColorBrush x:Key="PillTextBrush" Color="#FFFFFF"/>
+          <SolidColorBrush x:Key="ChipBackgroundBrush" Color="#EFE4D0"/>
+          <SolidColorBrush x:Key="ChipSelectedBrush" Color="#8A5A22"/>
+          <SolidColorBrush x:Key="ChipSelectedTextBrush" Color="#FFF8EC"/>
+          <x:Double x:Key="ScrollBarSize">16</x:Double>
+          <TransformOperations x:Key="VerticalSmallScrollThumbScaleTransform">none</TransformOperations>
+          <TransformOperations x:Key="HorizontalSmallScrollThumbScaleTransform">none</TransformOperations>
+          <SolidColorBrush x:Key="ScrollBarBackground" Color="#E7DCC8"/>
+          <SolidColorBrush x:Key="ScrollBarBackgroundPointerOver" Color="#DDD0B8"/>
+          <SolidColorBrush x:Key="ScrollBarTrackFill" Color="#E7DCC8"/>
+          <SolidColorBrush x:Key="ScrollBarTrackFillPointerOver" Color="#DDD0B8"/>
+          <SolidColorBrush x:Key="ScrollBarTrackStroke" Color="#CDBFA6"/>
+          <SolidColorBrush x:Key="ScrollBarThumbBackgroundColor" Color="#8A5A22"/>
+          <SolidColorBrush x:Key="ScrollBarPanningThumbBackground" Color="#8A5A22"/>
+          <SolidColorBrush x:Key="ScrollBarThumbFillPointerOver" Color="#6E4618"/>
+          <SolidColorBrush x:Key="ScrollBarThumbFillPressed" Color="#543510"/>
+          <SolidColorBrush x:Key="ScrollBarButtonBackground" Color="#E7DCC8"/>
+          <SolidColorBrush x:Key="ScrollBarButtonBackgroundPointerOver" Color="#DDD0B8"/>
+          <SolidColorBrush x:Key="ScrollBarButtonBackgroundPressed" Color="#D2C3A8"/>
+          <SolidColorBrush x:Key="ScrollBarButtonArrowForeground" Color="#3E2F1C"/>
+          <SolidColorBrush x:Key="ScrollBarButtonArrowForegroundPointerOver" Color="#2A2118"/>
+          <SolidColorBrush x:Key="ScrollBarButtonArrowForegroundPressed" Color="#1A140E"/>
+          <CornerRadius x:Key="ScrollBarThumbCornerRadius">5</CornerRadius>
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+          <SolidColorBrush x:Key="WindowBackgroundBrush" Color="#1A1512"/>
+          <SolidColorBrush x:Key="HeaderBackgroundBrush" Color="#241D18"/>
+          <SolidColorBrush x:Key="HeaderTextBrush" Color="#F4E4C4"/>
+          <SolidColorBrush x:Key="HeaderMutedBrush" Color="#B8A890"/>
+          <SolidColorBrush x:Key="CardBackgroundBrush" Color="#241D18"/>
+          <SolidColorBrush x:Key="InputBackgroundBrush" Color="#2F261F"/>
+          <SolidColorBrush x:Key="PrimaryTextBrush" Color="#F4E4C4"/>
+          <SolidColorBrush x:Key="SecondaryTextBrush" Color="#B8A890"/>
+          <SolidColorBrush x:Key="AccentBrush" Color="#C9A45C"/>
+          <SolidColorBrush x:Key="BottomBarBrush" Color="#241D18"/>
+          <SolidColorBrush x:Key="ModifiedBorderBrush" Color="#C9A45C"/>
+          <SolidColorBrush x:Key="PendingDotBrush" Color="#C9A45C"/>
+          <SolidColorBrush x:Key="PassPillBrush" Color="#2F8A4A"/>
+          <SolidColorBrush x:Key="WarnPillBrush" Color="#C9A45C"/>
+          <SolidColorBrush x:Key="FailPillBrush" Color="#C45050"/>
+          <SolidColorBrush x:Key="PillTextBrush" Color="#1A1512"/>
+          <SolidColorBrush x:Key="ChipBackgroundBrush" Color="#2F261F"/>
+          <SolidColorBrush x:Key="ChipSelectedBrush" Color="#C9A45C"/>
+          <SolidColorBrush x:Key="ChipSelectedTextBrush" Color="#1A1512"/>
+          <x:Double x:Key="ScrollBarSize">16</x:Double>
+          <TransformOperations x:Key="VerticalSmallScrollThumbScaleTransform">none</TransformOperations>
+          <TransformOperations x:Key="HorizontalSmallScrollThumbScaleTransform">none</TransformOperations>
+          <SolidColorBrush x:Key="ScrollBarBackground" Color="#2A211A"/>
+          <SolidColorBrush x:Key="ScrollBarBackgroundPointerOver" Color="#332819"/>
+          <SolidColorBrush x:Key="ScrollBarTrackFill" Color="#2A211A"/>
+          <SolidColorBrush x:Key="ScrollBarTrackFillPointerOver" Color="#332819"/>
+          <SolidColorBrush x:Key="ScrollBarTrackStroke" Color="#3A2E24"/>
+          <SolidColorBrush x:Key="ScrollBarThumbBackgroundColor" Color="#C9A45C"/>
+          <SolidColorBrush x:Key="ScrollBarPanningThumbBackground" Color="#C9A45C"/>
+          <SolidColorBrush x:Key="ScrollBarThumbFillPointerOver" Color="#E6C98A"/>
+          <SolidColorBrush x:Key="ScrollBarThumbFillPressed" Color="#F3DCA4"/>
+          <SolidColorBrush x:Key="ScrollBarButtonBackground" Color="#2A211A"/>
+          <SolidColorBrush x:Key="ScrollBarButtonBackgroundPointerOver" Color="#332819"/>
+          <SolidColorBrush x:Key="ScrollBarButtonBackgroundPressed" Color="#3A2E24"/>
+          <SolidColorBrush x:Key="ScrollBarButtonArrowForeground" Color="#F4E4C4"/>
+          <SolidColorBrush x:Key="ScrollBarButtonArrowForegroundPointerOver" Color="#E6C98A"/>
+          <SolidColorBrush x:Key="ScrollBarButtonArrowForegroundPressed" Color="#F3DCA4"/>
+          <CornerRadius x:Key="ScrollBarThumbCornerRadius">5</CornerRadius>
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+    </ResourceDictionary>
+  </Application.Resources>
+  <Application.Styles>
+    <FluentTheme />
+    <Style Selector="ScrollBar">
+      <Setter Property="AllowAutoHide" Value="False"/>
+      <Setter Property="MinWidth" Value="16"/>
+      <Setter Property="MinHeight" Value="16"/>
+    </Style>
+    <Style Selector="ScrollBar /template/ Thumb">
+      <Setter Property="CornerRadius" Value="5"/>
+    </Style>
+    <Style Selector="TabItem">
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="Padding" Value="12,6"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style Selector="StackPanel.tabHeader">
+      <Setter Property="Height" Value="20"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style Selector="Button">
+      <Setter Property="Padding" Value="10,6"/>
+      <Setter Property="Background" Value="{DynamicResource ChipBackgroundBrush}"/>
+      <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+    </Style>
+    <Style Selector="ComboBox">
+      <Setter Property="MinHeight" Value="30"/>
+      <Setter Property="Background" Value="{DynamicResource InputBackgroundBrush}"/>
+      <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+    </Style>
+    <Style Selector="ComboBox /template/ Border#Background">
+      <Setter Property="Background" Value="{DynamicResource InputBackgroundBrush}"/>
+    </Style>
+    <Style Selector="TextBox">
+      <Setter Property="Background" Value="{DynamicResource InputBackgroundBrush}"/>
+      <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+    </Style>
+    <Style Selector="TextBox.modified">
+      <Setter Property="BorderBrush" Value="{DynamicResource ModifiedBorderBrush}"/>
+      <Setter Property="BorderThickness" Value="2"/>
+    </Style>
+    <Style Selector="ListBox">
+      <Setter Property="Background" Value="{DynamicResource InputBackgroundBrush}"/>
+      <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+    </Style>
+    <Style Selector="TextBlock.secondary">
+      <Setter Property="Foreground" Value="{DynamicResource SecondaryTextBrush}"/>
+      <Setter Property="FontSize" Value="12"/>
+      <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+    <Style Selector="Border.card">
+      <Setter Property="Background" Value="{DynamicResource CardBackgroundBrush}"/>
+      <Setter Property="CornerRadius" Value="8"/>
+      <Setter Property="Padding" Value="10"/>
+    </Style>
+    <Style Selector="Button.chip">
+      <Setter Property="Background" Value="{DynamicResource ChipBackgroundBrush}"/>
+      <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+      <Setter Property="Padding" Value="8,4"/>
+      <Setter Property="Margin" Value="0,0,6,6"/>
+    </Style>
+    <Style Selector="Button.chip.selected">
+      <Setter Property="Background" Value="{DynamicResource ChipSelectedBrush}"/>
+      <Setter Property="Foreground" Value="{DynamicResource ChipSelectedTextBrush}"/>
+    </Style>
+  </Application.Styles>
+</Application>

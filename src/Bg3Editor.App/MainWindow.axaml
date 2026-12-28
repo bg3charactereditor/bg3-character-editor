@@ -1,0 +1,406 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Bg3Editor.App.MainWindow"
+        Title="Baldur's Gate 3 Character Editor"
+        Width="1080" Height="680"
+        MinWidth="900" MinHeight="560"
+        UseLayoutRounding="True"
+        Background="{DynamicResource WindowBackgroundBrush}">
+  <DockPanel Margin="10">
+    <Border DockPanel.Dock="Top" Background="{DynamicResource HeaderBackgroundBrush}" CornerRadius="8" Padding="10,8" Margin="0,0,0,6">
+      <StackPanel Spacing="4">
+        <DockPanel>
+          <Button DockPanel.Dock="Right" x:Name="ThemeToggleButton" Content="Dark" Click="OnToggleTheme"
+                  Padding="10,4" Margin="8,0,0,0" Background="{DynamicResource HeaderTextBrush}" Foreground="{DynamicResource HeaderBackgroundBrush}"
+                  ToolTip.Tip="Switch between the light parchment theme and the dark theme. The choice is remembered."/>
+          <TextBlock DockPanel.Dock="Right" x:Name="HeaderHealthText" Text="No save open" FontSize="12" FontWeight="Bold"
+                     Foreground="{DynamicResource HeaderTextBrush}" VerticalAlignment="Center" Margin="12,0,0,0"/>
+          <TextBlock Text="Baldur's Gate 3 Character Editor" FontSize="16" FontWeight="Bold"
+                     Foreground="{DynamicResource HeaderTextBrush}" VerticalAlignment="Center"/>
+        </DockPanel>
+        <TextBlock Text="Your original save is never changed. Edits are written as a new save, and a backup is made first."
+                   FontSize="12" Foreground="{DynamicResource HeaderMutedBrush}" TextWrapping="Wrap"/>
+        <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto" RowDefinitions="Auto,Auto">
+          <TextBlock Text="Save" FontWeight="Bold" Foreground="{DynamicResource HeaderTextBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+          <ComboBox Grid.Column="1" x:Name="SaveList" HorizontalAlignment="Stretch"
+                    SelectionChanged="OnSaveSelected" MaxDropDownHeight="280"
+                    PlaceholderText="Choose a save">
+            <ComboBox.ItemTemplate>
+              <DataTemplate>
+                <StackPanel Margin="0,2">
+                  <TextBlock Text="{Binding SaveName}" FontWeight="Bold"/>
+                  <TextBlock FontSize="12">
+                    <Run Text="{Binding Leader}"/>
+                    <Run Text="  ·  "/>
+                    <Run Text="{Binding SavedAtText}"/>
+                  </TextBlock>
+                  <TextBlock Text="{Binding Note}" FontSize="12" TextWrapping="Wrap"/>
+                </StackPanel>
+              </DataTemplate>
+            </ComboBox.ItemTemplate>
+          </ComboBox>
+          <Button Grid.Column="2" Content="Reload" Click="OnReload" Margin="8,0,0,0" Padding="10,4"/>
+          <Button Grid.Column="3" Content="Browse..." Click="OnBrowse" Margin="8,0,0,0" Padding="10,4"/>
+          <Button Grid.Column="4" Content="Refresh list" Click="OnRefresh" Margin="8,0,0,0" Padding="10,4"/>
+          <TextBlock Grid.Row="1" Grid.Column="0" Text="Character" FontWeight="Bold" Foreground="{DynamicResource HeaderTextBrush}"
+                     VerticalAlignment="Center" Margin="0,6,8,0"/>
+          <ComboBox Grid.Row="1" Grid.Column="1" x:Name="CharacterList" HorizontalAlignment="Stretch"
+                    Margin="0,6,0,0" SelectionChanged="OnCharacterSelected" MaxDropDownHeight="240"
+                    PlaceholderText="Choose a character">
+            <ComboBox.ItemTemplate>
+              <DataTemplate>
+                <StackPanel>
+                  <TextBlock Text="{Binding DisplayName}" FontWeight="Bold"/>
+                  <TextBlock Text="{Binding Role}" FontSize="12"/>
+                </StackPanel>
+              </DataTemplate>
+            </ComboBox.ItemTemplate>
+          </ComboBox>
+        </Grid>
+        <TextBlock x:Name="SaveTitle" Text="No save open" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource HeaderTextBrush}" TextWrapping="Wrap"/>
+        <TextBlock x:Name="BackupNoteText" FontSize="11" Foreground="{DynamicResource HeaderMutedBrush}" TextWrapping="Wrap"/>
+        <TextBlock x:Name="FolderText" IsVisible="False"/>
+      </StackPanel>
+    </Border>
+
+    <Border DockPanel.Dock="Bottom" Background="{DynamicResource BottomBarBrush}" CornerRadius="8" Padding="10" Margin="0,8,0,0">
+      <StackPanel Spacing="6">
+        <DockPanel>
+          <Border x:Name="PendingBadge" DockPanel.Dock="Left" Background="{DynamicResource AccentBrush}" CornerRadius="10"
+                  Padding="8,2" Margin="0,0,8,0" IsVisible="False" VerticalAlignment="Center">
+            <TextBlock x:Name="PendingBadgeText" Text="0" FontWeight="Bold" Foreground="{DynamicResource WindowBackgroundBrush}"/>
+          </Border>
+          <TextBlock x:Name="PendingSummaryText" Text="No pending changes." FontSize="13" FontWeight="Bold" TextWrapping="Wrap"
+                     Foreground="{DynamicResource PrimaryTextBrush}" VerticalAlignment="Center"/>
+        </DockPanel>
+        <DockPanel>
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <Button Content="Keep these changes" Click="OnKeepChanges" Padding="12,6"
+                    ToolTip.Tip="Hold the current character edits until you save an edited copy."/>
+            <Button Content="Reset pending changes" Click="OnDiscard" Padding="12,6"
+                    ToolTip.Tip="Drop unwritten edits and read the open save again. The original file stays as it is."/>
+            <Button x:Name="SaveButton" Content="Save Edited Copy" Click="OnSaveCopy"
+                    IsEnabled="False" FontSize="14" Padding="14,7"
+                    ToolTip.Tip="Write a new edited save. Ctrl+S does the same. The original save is never overwritten."/>
+          </StackPanel>
+        </DockPanel>
+        <ProgressBar x:Name="SaveProgress" IsIndeterminate="True" IsVisible="False" Height="8"/>
+        <TextBlock x:Name="StatusText" Text="Choose a save to begin." FontSize="12" TextWrapping="Wrap"
+                   Foreground="{DynamicResource PrimaryTextBrush}"/>
+      </StackPanel>
+    </Border>
+
+    <TabControl x:Name="EditorPanel" IsEnabled="False" Padding="0">
+      <TabItem x:Name="CharacterTab">
+        <TabItem.Header>
+          <StackPanel Classes="tabHeader" Orientation="Horizontal" Spacing="6">
+            <TextBlock Text="Character" VerticalAlignment="Center"/>
+            <Ellipse x:Name="CharacterPendingDot" Width="8" Height="8" Fill="{DynamicResource PendingDotBrush}" IsVisible="False" VerticalAlignment="Center"/>
+          </StackPanel>
+        </TabItem.Header>
+        <ScrollViewer x:Name="CharacterScroll" Padding="4,6,6,6" VerticalScrollBarVisibility="Auto">
+          <StackPanel Spacing="8" Margin="6">
+            <TextBlock x:Name="CharacterTitle" Text="Choose a character" FontSize="16" FontWeight="Bold"
+                       Foreground="{DynamicResource PrimaryTextBrush}"/>
+            <Border Classes="card">
+              <StackPanel Spacing="6">
+                <TextBlock Text="Level and experience" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                <WrapPanel>
+                  <StackPanel Width="220" Margin="0,0,12,6">
+                    <TextBlock Text="Experience" FontWeight="Bold" Foreground="{DynamicResource PrimaryTextBrush}"
+                               ToolTip.Tip="Experience is the total stored on the character. Changing experience alone does not level the character up."/>
+                    <TextBox x:Name="XpBox"/>
+                  </StackPanel>
+                  <StackPanel Width="220" Margin="0,0,12,6">
+                    <TextBlock Text="Level (1 to 12)" FontWeight="Bold" Foreground="{DynamicResource PrimaryTextBrush}"
+                               ToolTip.Tip="This is the level the game should offer. The current level stays until the level-up choices are made."/>
+                    <TextBox x:Name="LevelBox"/>
+                  </StackPanel>
+                </WrapPanel>
+                <TextBlock x:Name="LevelHint" Classes="secondary"/>
+              </StackPanel>
+            </Border>
+            <Border Classes="card">
+              <StackPanel Spacing="6">
+                <TextBlock Text="Final ability scores (1 to 30)" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource PrimaryTextBrush}"
+                           ToolTip.Tip="Final scores are the numbers the character sheet shows, after racial and background bonuses."/>
+                <WrapPanel x:Name="FinalAbilityPanel">
+                  <StackPanel Width="150" Margin="0,0,10,6"><TextBlock Text="Strength" Foreground="{DynamicResource PrimaryTextBrush}"/><TextBox x:Name="StrBox"/></StackPanel>
+                  <StackPanel Width="150" Margin="0,0,10,6"><TextBlock Text="Dexterity" Foreground="{DynamicResource PrimaryTextBrush}"/><TextBox x:Name="DexBox"/></StackPanel>
+                  <StackPanel Width="150" Margin="0,0,10,6"><TextBlock Text="Constitution" Foreground="{DynamicResource PrimaryTextBrush}"/><TextBox x:Name="ConBox"/></StackPanel>
+                  <StackPanel Width="150" Margin="0,0,10,6"><TextBlock Text="Intelligence" Foreground="{DynamicResource PrimaryTextBrush}"/><TextBox x:Name="IntBox"/></StackPanel>
+                  <StackPanel Width="150" Margin="0,0,10,6"><TextBlock Text="Wisdom" Foreground="{DynamicResource PrimaryTextBrush}"/><TextBox x:Name="WisBox"/></StackPanel>
+                  <StackPanel Width="150" Margin="0,0,10,6"><TextBlock Text="Charisma" Foreground="{DynamicResource PrimaryTextBrush}"/><TextBox x:Name="ChaBox"/></StackPanel>
+                </WrapPanel>
+                <TextBlock Classes="secondary" Text="Final scores are the numbers the character sheet shows. A change moves the points put into that ability by the same amount, and the bonuses stay as they are."/>
+                <TextBlock Text="Base ability scores (8 to 30)" FontWeight="Bold" FontSize="14" Margin="0,4,0,0" Foreground="{DynamicResource PrimaryTextBrush}"
+                           ToolTip.Tip="Base scores are the points before racial and background bonuses. The game adds those bonuses on top."/>
+                <WrapPanel>
+                  <StackPanel Width="150" Margin="0,0,10,6"><TextBlock Text="Strength" Foreground="{DynamicResource PrimaryTextBrush}"/><TextBox x:Name="BaseStrBox"/></StackPanel>
+                  <StackPanel Width="150" Margin="0,0,10,6"><TextBlock Text="Dexterity" Foreground="{DynamicResource PrimaryTextBrush}"/><TextBox x:Name="BaseDexBox"/></StackPanel>
+                  <StackPanel Width="150" Margin="0,0,10,6"><TextBlock Text="Constitution" Foreground="{DynamicResource PrimaryTextBrush}"/><TextBox x:Name="BaseConBox"/></StackPanel>
+                  <StackPanel Width="150" Margin="0,0,10,6"><TextBlock Text="Intelligence" Foreground="{DynamicResource PrimaryTextBrush}"/><TextBox x:Name="BaseIntBox"/></StackPanel>
+                  <StackPanel Width="150" Margin="0,0,10,6"><TextBlock Text="Wisdom" Foreground="{DynamicResource PrimaryTextBrush}"/><TextBox x:Name="BaseWisBox"/></StackPanel>
+                  <StackPanel Width="150" Margin="0,0,10,6"><TextBlock Text="Charisma" Foreground="{DynamicResource PrimaryTextBrush}"/><TextBox x:Name="BaseChaBox"/></StackPanel>
+                </WrapPanel>
+                <TextBlock x:Name="AbilityBonusHint" Classes="secondary"/>
+              </StackPanel>
+            </Border>
+            <Border Classes="card">
+              <StackPanel Spacing="6">
+                <TextBlock Text="Spell slots and class resources" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                <TextBlock x:Name="ResourceHint" Classes="secondary"/>
+                <StackPanel x:Name="ResourcePanel"/>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+
+      <TabItem x:Name="InventoryTab">
+        <TabItem.Header>
+          <StackPanel Classes="tabHeader" Orientation="Horizontal" Spacing="6">
+            <TextBlock Text="Inventory" VerticalAlignment="Center"/>
+            <Ellipse x:Name="InventoryPendingDot" Width="8" Height="8" Fill="{DynamicResource PendingDotBrush}" IsVisible="False" VerticalAlignment="Center"/>
+          </StackPanel>
+        </TabItem.Header>
+        <DockPanel Margin="6" VerticalAlignment="Stretch" ClipToBounds="True">
+          <Border Classes="card" DockPanel.Dock="Top" Margin="0,0,0,6" Padding="8">
+            <Grid ColumnDefinitions="Auto,Auto,*,Auto">
+              <TextBlock Text="Gold" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,10,0" Foreground="{DynamicResource PrimaryTextBrush}"
+                         ToolTip.Tip="Character gold is the pile this character carries. Party gold is the total carried by the party."/>
+              <TextBlock Grid.Column="1" Text="Character gold" VerticalAlignment="Center" Margin="0,0,8,0" Foreground="{DynamicResource PrimaryTextBrush}"/>
+              <TextBox Grid.Column="2" x:Name="GoldBox" Width="90" HorizontalAlignment="Left"/>
+              <TextBlock Grid.Column="3" x:Name="PartyGoldText" Classes="secondary" VerticalAlignment="Center" Margin="10,0,0,0"/>
+              <TextBlock x:Name="GoldHint" IsVisible="False"/>
+            </Grid>
+          </Border>
+          <Grid x:Name="InventoryLayout" ColumnDefinitions="*,6,*" RowDefinitions="*" VerticalAlignment="Stretch" HorizontalAlignment="Stretch">
+            <Border x:Name="CarriedCard" Classes="card" Grid.Column="0">
+              <DockPanel>
+                <TextBlock DockPanel.Dock="Top" Text="Equipped and carried items" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                <TextBlock DockPanel.Dock="Top" x:Name="CarriedText" Classes="secondary" Margin="0,2,0,4"/>
+                <TextBox DockPanel.Dock="Top" x:Name="CarriedSearchBox" Watermark="Filter carried items" Margin="0,0,0,4"/>
+                <ScrollViewer DockPanel.Dock="Bottom" MaxHeight="44" VerticalScrollBarVisibility="Auto">
+                  <StackPanel x:Name="StackPanel"/>
+                </ScrollViewer>
+                <TextBlock DockPanel.Dock="Bottom" Text="Item counts" FontWeight="Bold" Margin="0,4,0,2" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                <ListBox x:Name="CarriedList" MinHeight="48" ScrollViewer.VerticalScrollBarVisibility="Visible"/>
+              </DockPanel>
+            </Border>
+            <GridSplitter x:Name="InventorySplitter" Grid.Column="1" Width="6" Background="{DynamicResource BottomBarBrush}"/>
+            <Border x:Name="LibraryCard" Classes="card" Grid.Column="2">
+              <DockPanel>
+                <TextBlock DockPanel.Dock="Top" Text="Item library" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                <TextBlock DockPanel.Dock="Top" x:Name="CatalogNote" Classes="secondary" Margin="0,2,0,4" MaxHeight="32"/>
+                <DockPanel DockPanel.Dock="Top" Margin="0,0,0,4">
+                  <Button DockPanel.Dock="Right" Content="Find game folder..." Click="OnFindGame" Margin="8,0,0,0"/>
+                  <TextBox x:Name="ItemSearchBox" Watermark="Search items, such as Potion of Healing"/>
+                </DockPanel>
+                <ScrollViewer DockPanel.Dock="Top" Height="28" MinHeight="28" Margin="0,0,0,4" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled">
+                  <StackPanel x:Name="CategoryChipPanel" Orientation="Horizontal"/>
+                </ScrollViewer>
+                <DockPanel DockPanel.Dock="Bottom" Margin="0,4,0,0">
+                  <ListBox DockPanel.Dock="Top" x:Name="QueuedItemsList" Height="28" Margin="0,0,0,4" IsVisible="False" ScrollViewer.VerticalScrollBarVisibility="Visible"/>
+                  <Grid ColumnDefinitions="Auto,60,Auto,*">
+                    <TextBlock Text="Quantity" VerticalAlignment="Center" Margin="0,0,8,0" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                    <TextBox Grid.Column="1" x:Name="ItemAmountBox" Text="1"/>
+                    <Button Grid.Column="2" Content="Add selected items" Click="OnAddItem" Margin="8,0,0,0" Padding="10,4"/>
+                    <Button Grid.Column="3" Content="Remove queued" Click="OnRemoveQueuedItem" Margin="8,0,0,0" HorizontalAlignment="Right" Padding="10,4"/>
+                  </Grid>
+                </DockPanel>
+                <TextBlock DockPanel.Dock="Bottom" Text="Queued items" FontWeight="Bold" Margin="0,4,0,2" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                <ListBox x:Name="ItemResults" MinHeight="40" SelectionMode="Multiple,Toggle" ScrollViewer.VerticalScrollBarVisibility="Visible">
+                  <ListBox.ItemTemplate>
+                    <DataTemplate>
+                      <TextBlock>
+                        <Run Text="{Binding DisplayName}"/>
+                        <Run Text="  ·  "/>
+                        <Run Text="{Binding StackLabel}"/>
+                      </TextBlock>
+                    </DataTemplate>
+                  </ListBox.ItemTemplate>
+                </ListBox>
+              </DockPanel>
+            </Border>
+          </Grid>
+        </DockPanel>
+      </TabItem>
+
+      <TabItem x:Name="FeatsTab">
+        <TabItem.Header>
+          <StackPanel Classes="tabHeader" Orientation="Horizontal" Spacing="6">
+            <TextBlock Text="Feats &amp; Magic" VerticalAlignment="Center"/>
+            <Ellipse x:Name="FeatsPendingDot" Width="8" Height="8" Fill="{DynamicResource PendingDotBrush}" IsVisible="False" VerticalAlignment="Center"/>
+          </StackPanel>
+        </TabItem.Header>
+        <ScrollViewer x:Name="FeatsScroll" Padding="4,6,6,6" VerticalScrollBarVisibility="Auto">
+          <StackPanel Spacing="8" Margin="6">
+            <Border Classes="card">
+              <DockPanel>
+                <TextBlock DockPanel.Dock="Top" Text="Feats" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                <TextBlock DockPanel.Dock="Top" x:Name="FeatHint" Classes="secondary" Margin="0,4,0,6"/>
+                <TextBox DockPanel.Dock="Top" x:Name="FeatSearchBox" Watermark="Search feats" Margin="0,0,0,6"
+                         ToolTip.Tip="A bonus feat writes the feat's passive names, the same way the game stored a console grant."/>
+                <ScrollViewer MaxHeight="220" VerticalScrollBarVisibility="Visible">
+                  <StackPanel x:Name="FeatPanel"/>
+                </ScrollViewer>
+              </DockPanel>
+            </Border>
+            <Border Classes="card">
+              <StackPanel Spacing="6">
+                <TextBlock Text="Known and prepared spells" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                <TextBlock Text="Read-only. Known spells are shown and are not rewritten." FontWeight="Bold" Foreground="{DynamicResource AccentBrush}"/>
+                <TextBlock x:Name="SpellHint" Classes="secondary"/>
+                <TextBox x:Name="SpellSearchBox" Watermark="Search spells"/>
+                <ListBox x:Name="SpellList" MaxHeight="180" ScrollViewer.VerticalScrollBarVisibility="Visible"/>
+              </StackPanel>
+            </Border>
+            <Border Classes="card">
+              <StackPanel Spacing="6">
+                <TextBlock Text="Passives and story buffs" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                <TextBlock x:Name="PassiveHint" Classes="secondary"/>
+                <StackPanel x:Name="PassivePanel"/>
+                <Grid ColumnDefinitions="*,Auto">
+                  <TextBox x:Name="PassiveNameBox" Watermark="Passive name already stored in this save"/>
+                  <Button Grid.Column="1" Content="Add passive" Click="OnAddPassive" Margin="8,0,0,0"/>
+                </Grid>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+
+      <TabItem x:Name="PartyTab">
+        <TabItem.Header>
+          <StackPanel Classes="tabHeader" Orientation="Horizontal" Spacing="6">
+            <TextBlock Text="Party &amp; Save" VerticalAlignment="Center"/>
+            <Ellipse x:Name="PartyPendingDot" Width="8" Height="8" Fill="{DynamicResource PendingDotBrush}" IsVisible="False" VerticalAlignment="Center"/>
+          </StackPanel>
+        </TabItem.Header>
+        <ScrollViewer x:Name="PartyScroll" Padding="4,6,6,6" VerticalScrollBarVisibility="Auto">
+          <StackPanel x:Name="PartyPanel" IsEnabled="False" Spacing="8" Margin="6">
+            <Border Classes="card">
+              <StackPanel Spacing="6">
+                <TextBlock Text="Party resources" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                <WrapPanel>
+                  <StackPanel Width="240" Margin="0,0,12,6">
+                    <TextBlock Text="Inspiration (0 to 4)" FontWeight="Bold" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                    <TextBox x:Name="InspirationBox"/>
+                  </StackPanel>
+                  <StackPanel Width="240" Margin="0,0,12,6">
+                    <TextBlock Text="Unspent Illithid Tadpoles" FontWeight="Bold" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                    <TextBox x:Name="TadpoleBox"/>
+                  </StackPanel>
+                </WrapPanel>
+                <TextBlock x:Name="PartyResourceHint" Classes="secondary"/>
+              </StackPanel>
+            </Border>
+            <Border Classes="card">
+              <StackPanel Spacing="6">
+                <TextBlock Text="Companion approval" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                <Grid ColumnDefinitions="Auto,*">
+                  <TextBlock Text="Approval (-50 to 100)" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,8,0" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                  <TextBox Grid.Column="1" x:Name="ApprovalBox"/>
+                </Grid>
+                <TextBlock x:Name="ApprovalHint" Classes="secondary"/>
+              </StackPanel>
+            </Border>
+            <Border Classes="card">
+              <StackPanel Spacing="6">
+                <TextBlock Text="Difficulty and Honour Ruleset" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                <WrapPanel>
+                  <StackPanel Width="220" Margin="0,0,12,6">
+                    <TextBlock Text="Difficulty" FontWeight="Bold" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                    <ComboBox x:Name="DifficultyBox"/>
+                  </StackPanel>
+                  <StackPanel Width="280" Margin="0,0,12,6">
+                    <TextBlock Text="Honour Ruleset" FontWeight="Bold" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                    <CheckBox x:Name="HonourBox" Content="Legendary actions and Honour rules"/>
+                  </StackPanel>
+                </WrapPanel>
+                <TextBlock x:Name="DifficultyHint" Classes="secondary"/>
+                <Button Content="Restore failed Honour Mode..." Click="OnRestoreHonour" HorizontalAlignment="Left"/>
+              </StackPanel>
+            </Border>
+            <Border Classes="card">
+              <StackPanel Spacing="6">
+                <TextBlock Text="Save header repair" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                <TextBlock x:Name="HeaderText" Classes="secondary"/>
+                <WrapPanel>
+                  <StackPanel Width="180" Margin="0,0,12,6">
+                    <TextBlock Text="Playtime hours" FontWeight="Bold" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                    <TextBox x:Name="PlayHoursBox"/>
+                  </StackPanel>
+                  <StackPanel Width="140" Margin="0,0,12,6">
+                    <TextBlock Text="Minutes" FontWeight="Bold" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                    <TextBox x:Name="PlayMinutesBox"/>
+                  </StackPanel>
+                </WrapPanel>
+                <Button Content="Repair save header" Click="OnRepairHeader" HorizontalAlignment="Left"/>
+                <TextBlock x:Name="HeaderHint" Classes="secondary"/>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+
+      <TabItem x:Name="RepairTab">
+        <TabItem.Header>
+          <StackPanel Classes="tabHeader" Orientation="Horizontal" Spacing="6">
+            <TextBlock Text="Repair (Beta)" VerticalAlignment="Center"/>
+          </StackPanel>
+        </TabItem.Header>
+        <ScrollViewer x:Name="RepairScroll" Padding="4,6,6,6" VerticalScrollBarVisibility="Auto">
+          <StackPanel x:Name="RepairPanel" Spacing="8" Margin="6">
+            <Border Classes="card">
+              <StackPanel Spacing="6">
+                <TextBlock Text="Repair (Beta)" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                <TextBlock Classes="secondary" Text="These tools inspect a save and write a new repaired copy. The original save is never overwritten. A backup is made first. This does not need the Baldur's Gate 3 install folder."/>
+                <Button Content="Run save health check" Click="OnRepairHealthCheck" HorizontalAlignment="Left"
+                        ToolTip.Tip="Read-only check of the archive, SaveInfo.json, meta.lsf, Globals.lsf, LevelCache, and the mod list."/>
+                <ItemsControl x:Name="RepairHealthList"/>
+                <TextBlock x:Name="RepairHealthText" Classes="secondary"/>
+              </StackPanel>
+            </Border>
+            <Border Classes="card">
+              <StackPanel Spacing="6">
+                <TextBlock Text="Header and SaveInfo.json repair" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                <TextBlock Classes="secondary" Text="Fixes mismatched header fields, a missing or damaged display name, and playtime. Leave playtime blank to keep the stored value, or enter hours and minutes to replace it."/>
+                <WrapPanel>
+                  <StackPanel Width="180" Margin="0,0,12,6">
+                    <TextBlock Text="Playtime hours" FontWeight="Bold" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                    <TextBox x:Name="RepairPlayHoursBox"/>
+                  </StackPanel>
+                  <StackPanel Width="140" Margin="0,0,12,6">
+                    <TextBlock Text="Minutes" FontWeight="Bold" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                    <TextBox x:Name="RepairPlayMinutesBox"/>
+                  </StackPanel>
+                </WrapPanel>
+                <Button Content="Write repaired header copy" Click="OnRepairHeaderCopy" HorizontalAlignment="Left"
+                        ToolTip.Tip="Write a new repaired copy with header and SaveInfo.json fixes. The original save is not changed."/>
+              </StackPanel>
+            </Border>
+            <Border Classes="card">
+              <StackPanel Spacing="6">
+                <TextBlock Text="LevelCache cleanup" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                <TextBlock Classes="secondary" Text="Removes LevelCache files from a new copy of the save so the game can rebuild them. This is a common recovery step for a save that stops at 60%, 75%, or 100%."/>
+                <Button Content="Write copy without LevelCache" Click="OnRepairLevelCache" HorizontalAlignment="Left"
+                        ToolTip.Tip="Remove LevelCache files from a new repaired copy so the game can rebuild them."/>
+              </StackPanel>
+            </Border>
+            <Border Classes="card">
+              <StackPanel Spacing="6">
+                <TextBlock Text="meta.lsf missing-mod cleanup" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                <TextBlock Classes="secondary" Text="Base-game modules stay in the save and cannot be removed. Tick a user mod only when that mod is missing or stale."/>
+                <StackPanel x:Name="RepairModPanel" Spacing="4"/>
+                <Button Content="Write copy without selected mods" Click="OnRepairMods" HorizontalAlignment="Left"
+                        ToolTip.Tip="Remove only the ticked user mod references. Base-game modules stay in the save."/>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+    </TabControl>
+  </DockPanel>
+</Window>

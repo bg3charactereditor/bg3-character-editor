@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>Bg3Editor.Core</RootNamespace>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Bg3Editor.Tests" />
+    <InternalsVisibleTo Include="BG3CharacterEditor" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="ItemLibrary.json" />
+    <EmbeddedResource Include="BuiltInItemCatalog.json" />
+    <EmbeddedResource Include="ItemKindMap.json" />
+    <EmbeddedResource Include="ItemKeyMap.json" />
+    <EmbeddedResource Include="ItemBlastMap.json" />
+    <EmbeddedResource Include="ItemVariableMap.json" />
+    <EmbeddedResource Include="ItemRowDefaults.json" />
+    <EmbeddedResource Include="ItemTableHash.json" />
+    <EmbeddedResource Include="ItemContainerRefuse.json" />
+    <EmbeddedResource Include="ItemComponentRules.json" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="K4os.Compression.LZ4" Version="1.3.8" />
+    <PackageReference Include="K4os.Compression.LZ4.Streams" Version="1.3.8" />
+    <PackageReference Include="ZstdSharp.Port" Version="0.8.5" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\third_party\LSLib\LSLibSubset.csproj" />
+  </ItemGroup>
+</Project>

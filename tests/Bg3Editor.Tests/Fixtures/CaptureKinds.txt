@@ -1,0 +1,58 @@
+uuid	stats	icon	kind
+1c3c9c74-34a1-4685-989e-410dc080be6f	OBJ_GoldPile	Item_LOOT_COINS_Gold_Pile_Small_A	gold
+e32a200c-5b63-414d-ae57-00e7b38f125b	OBJ_Kit_ThievesTools	Item_TOOL_GEN_ThievesTools_A_Closed_A	tool
+22c74b5e-bef2-41b1-b9ed-f4acc766d4ee	OBJ_Kit_TrapDisarm	Item_TOOL_GEN_Disam_Toolkit_A	tool
+d47006e9-8a51-453d-b200-9e0d42e9bbab	OBJ_Potion_Healing	Item_CONS_Potion_Healing_A	potion
+c69fb092-2f4f-4688-82b6-7d92405626b1	OBJ_Potion_Of_Hill_Giant_Strength	Item_CONS_Potion_Hill_Giant_Strength_2	consumable
+945cd4f0-991b-4663-b72e-790d49fee27e	OBJ_Scroll_MagicMissile	Item_LOOT_SCROLL_MagicMissile	scroll
+e8bbe73a-e1dc-4d2e-910f-318db7aee382	CONS_FOOD_Fruit_Apple	Item_CONS_FOOD_Fruit_Apple_A	food
+398e7328-ce90-4c02-94a2-93341fac499a	OBJ_Camp_Pack	Item_LOOT_Camp_Pack	camp
+9a142fae-bcea-4e88-a407-16d3b27468b9	OBJ_ArrowOfFire	Item_ARR_Arrow_Of_Fire	arrow
+0b1aa718-fe45-4e4c-8811-ced51c581075	OBJ_FireBottle	Item_GRN_FireFlask_A	grenade
+6cbbe9f6-c346-4d6c-b1f1-4cbe6aaf99ef	OBJ_Onyx	Item_LOOT_GEM_Onyx_A	object
+ecfb9f69-5bc3-402e-acd8-c91d57e28403	WPN_Greatsword		weapon-greatsword
+1865323f-b428-4791-a0a9-578841e57463	WPN_Longsword		weapon-longsword
+467ddb4f-6791-41fa-99f7-ee8620d63bbe	WPN_Shortsword		weapon-shortsword
+868217db-9dcb-414c-bb88-e321ab3e0349	WPN_Scimitar		weapon-scimitar
+7061f489-4b13-4982-aa09-cf0ad961e75f	WPN_Rapier		weapon-rapier
+569b0f3d-abcd-4b01-aaf0-979091288163	WPN_Dagger		weapon-dagger
+d5712e24-ce9e-42ce-8fad-6e049b62c28c	WPN_Greataxe		weapon-greataxe
+a086b825-8f17-4f0e-855b-178f8cdc515a	WPN_Battleaxe		weapon-battleaxe
+46b64a36-8446-45bd-98e8-ee81e3136baa	WPN_Handaxe		weapon-handaxe
+6b17998d-2e79-405d-8b1f-beb53658312f	WPN_Warhammer		weapon-warhammer
+5487ceb4-b009-46ae-8ed6-cd3baaf0a18d	WPN_Maul		weapon-maul
+3186796d-3ab3-4d49-bfc2-cba1aff0cf5a	WPN_Mace		weapon-mace
+26a9fba6-1a60-4691-84ea-da7ffcb304e0	WPN_Morningstar		weapon-morningstar
+9f0f1c0e-012d-44e1-9b29-86c64d2bf675	WPN_Spear		weapon-spear
+baa5b139-42ad-40fd-b6c3-6b52b092c48e	WPN_Pike		weapon-pike
+f928a70d-5b23-4605-9cae-5342f9ed206e	WPN_Halberd		weapon-halberd
+99f3b2d9-e03d-4cd5-9a67-5435a95682da	WPN_Glaive		weapon-glaive
+d3807461-7c32-44ae-9aba-49ef4d3bf35e	WPN_Trident		weapon-trident
+0a7adc8d-b561-4f81-a8f2-ec07b5d54955	WPN_Javelin	Item_WPN_HUM_Javelin_A_0	weapon-javelin
+96e2abaf-78ff-4dcb-a6a3-a5f0c348bd9f	WPN_Quarterstaff		weapon-quarterstaff
+d9c87013-1f41-4c17-b71d-f353ec0d64e8	WPN_Club	Item_WPN_HUM_Club_A_0	weapon-club
+19ce6720-03b6-4d22-bf35-4963b510d1da	WPN_Greatclub		weapon-greatclub
+9eadef92-5dd0-408e-9b55-1cf791cafe9d	WPN_Flail		weapon-flail
+50d677ed-3a0e-40e9-8291-ee6823af5672	WPN_Sickle		weapon-sickle
+a088775a-8f75-42f2-aa74-76a3f80701fa	WPN_WarPick		weapon-warpick
+494f21ac-5a1b-4e91-bd30-551b79532516	WPN_LightHammer		weapon-lighthammer
+049173ec-636a-487e-a9ed-bfafeadf6bb7	WPN_Longbow_1	Item_WPN_HUM_Longbow_A_1	weapon-longbow
+c5403c1d-f372-43e1-927a-9189e9e3545d	WPN_Shortbow		weapon-shortbow
+43b7fbf5-7f6e-4e9e-bce7-c679eea44593	WPN_LightCrossbow	Item_WPN_HUM_LightCrossbow_A_0	weapon-lightcrossbow
+04622e3d-5b3f-4f2c-a0db-513a717d911f	WPN_HeavyCrossbow		weapon-heavycrossbow
+a5d843ab-c3af-4e60-a925-bb2e15828938	WPN_HandCrossbow		weapon-handcrossbow
+c069f1f2-1040-4c71-b796-5a95eecfa711	ARM_Shield_D	Item_WPN_HUM_Shield_D_0	shield
+02ae5d88-8044-43df-8363-02a2900776db	ARM_Leather_Body		armor-light
+ca0aafad-0f1e-4d76-8e3b-925397bb436b	ARM_ScaleMail_Body		armor-medium
+b973e3cb-c18d-4514-ba01-ebcabbf26968	ARM_ChainMail_Body		armor-heavy
+95b4e2c4-759a-4d33-a2d1-4e0ee6ed4f29	ARM_Plate_Body		armor-heavy
+f369f4fa-2da7-4693-a147-16cfaf02bca5	ARM_Camp_Body		clothing
+c58a1f91-ec1b-49c8-96ab-d94d4be4b584	ARM_Helmet_Leather		helmet
+602f62dd-0fba-4438-ad68-b846f17ac538	MAG_PHB_CloakOfProtection_Cloak	Generated_MAG_PHB_CloakOfProtection_Cloak_Magic	cloak
+8e34fd76-8b6d-48a5-89e3-942289bec31e	ARM_Gloves_Leather		gloves
+969bab00-b269-46a5-a7e9-dd4887814719	ARM_Boots_Leather	Item_ARM_Boots_Leather_2	boots
+338848e7-b2c6-4f97-879b-cb3439b4f959	GOB_DrowCommander_Amulet		amulet
+1352a999-76cc-46c5-a67a-26edc2011911	MAG_PHB_Ring_Of_Protection	Item_MAG_PHB_Ring_Of_Protection	ring
+8f98a7e7-c773-4b58-9127-5cf79b9206e9	ARM_Instrument_Lute		instrument
+fab86448-9438-47dc-a035-1735012efda9	BOOK_GEN_Gods_AforAzuth1	Item_BOOK_GEN_Book_B	book
+47805d79-88f1-4933-86eb-f78f67cbc33f	OBJ_Backpack		container

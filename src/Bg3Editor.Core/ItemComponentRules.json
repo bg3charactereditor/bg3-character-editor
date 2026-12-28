@@ -1,0 +1,4076 @@
+{
+  "26b77cf7-8722-4e61-a820-555de653e8ab": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "ca0aafad-0f1e-4d76-8e3b-925397bb436b": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "02ae5d88-8044-43df-8363-02a2900776db": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "b973e3cb-c18d-4514-ba01-ebcabbf26968": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "95b4e2c4-759a-4d33-a2d1-4e0ee6ed4f29": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "bf59b289-5603-479f-8fd3-7cb258d31ba5": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "4f313dde-14bb-43a2-abdd-07b2eb38b33a": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "09e5d397-bcf6-456a-be6e-e6b474721f1c": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "f107cc6a-3a6e-4a58-be16-fbe73b3f7ae8": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "29a31736-6f9d-46ef-880d-ac3157187202": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "69e57d02-44a2-4e39-8b2a-502413761219": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "c0c0534c-b7fc-4d0b-a335-b8f4c548852d": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "6cb88e48-70ce-4304-b3b6-db52d1880bec": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "53b3e771-5835-4703-8845-28169b836b8c": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "19451420-13f6-444c-a15b-7abb6dde3f91": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "c58a1f91-ec1b-49c8-96ab-d94d4be4b584": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "556de2bd-99a6-4d62-b78c-d4681ce5bdfa": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "0d0d9c0f-e9aa-4ba4-a0a9-1a0b7b7069ca": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "edcc4d57-ba17-4470-ad78-bc2b967b524c": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "5d3b434b-4448-47c3-8dc3-92e1ca946e29": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "f91623dd-7dcd-4d05-b353-6a15f5caa921": {
+    "shoot": "1E",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "58d7927f-c6eb-4635-85b6-70265c621b3d": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "ac71c753-c207-465c-b28b-c10f95ed0745": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "cb2d6c27-ec29-4555-adf2-41e8c1952439": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "4814825e-23ee-41ed-9784-d9963434150d": {
+    "shoot": "3D",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "d2af60ea-1b72-4d25-a188-6d8bc4fe255b": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "4491fcaf-03bf-4087-baf3-b638657080f6": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "9410a467-3e49-4b14-b067-ea8ad6a0d431": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "97f37571-35e8-4cc8-8b0d-ff92d20ae0bb": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "b307af36-a2da-4c01-aac3-a31771edd407": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "54de4a07-c57c-421e-912c-7e8bd93ca0c4": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "38c63f49-3c50-46d0-90d3-68b247542c36": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "319c625a-cfb7-4e44-ac3f-370a00c0d4ef": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "e92e4dad-8e96-4f27-aacb-cc430df0bc75": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "7062410b-439c-4f2f-bc48-1c16ab1ace20": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "437aede9-dea6-46fd-ade2-fc9cfef16c3d": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "0c0c1031-4a04-4e8f-ba8a-8aafa2a396e8": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "969bab00-b269-46a5-a7e9-dd4887814719": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "8ee5bdde-c22f-452f-add9-2d82ec3dc390": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "bf4700bb-f1db-4586-8332-4e3e0c3e0fe0": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "216f0362-f77b-420c-84cb-d84853aa173d": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "5a0ee632-9145-48b2-9b92-97c32c2ccbd9": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "aa0917ea-5f66-4a22-97de-654228484128": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "4700fad1-769e-4831-9b3f-4ead08c49cfa": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "b7392453-6569-4c24-9a1b-cbaea7cebac8": {
+    "shoot": "0C",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "397dbd19-efed-4507-85f9-66daebad5258": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "cb28ea7d-2838-43e7-a807-11277c44facb": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "c56bbf29-2315-415e-a488-fada851828ea": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "168b9099-19f5-44e4-b55c-e64ceb60b71f": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "b8f42945-a42e-46cb-a424-3a0a5e97157a": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "5c79e518-2c59-41c5-84a7-d43a58e76d09": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "20f935fc-c55b-4841-9f14-1bd71c4bf3c8": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "2e3a2651-18ce-44b0-b7bd-3e2565bf666c": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "836e13ab-78a6-4ca3-ba8e-adc4c25205f1": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "42ff9d36-849d-4777-968c-8cf9ca7d8027": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "ca7faba9-aafb-4a04-b838-17b5d4eadee6": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "be29b42a-e3ab-4a41-b4c2-7443cf65162f": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "e3a5099a-397a-4bbc-932c-cd0a00043b79": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "42de5102-7a39-44d2-b1d8-645ec4d8b0ce": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "dc74db6c-14b2-44fa-8415-0dd1194e90e2": {
+    "shoot": "16",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "eb99ce71-8ef2-4ff6-a94a-a7b9cff3d45b": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "7de51e0b-cb9d-4279-9bc5-b0d85dce4cf6": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "79741a3c-730a-4e9d-a3fe-ec39df64af0f": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "3b498702-834f-4989-a9d1-c0f3b38fbcfc": {
+    "shoot": "1B",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "67a87879-533e-4f9b-8274-f5bd37748ace": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "ab10f66f-6e93-43f5-9384-82565f14124a": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "637f2b2f-9947-406e-b942-8b3b884172c0": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "48408219-2ab9-4f08-8cb8-2d955fb3dae8": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "8b868b78-320b-43d0-b5a8-5e52669fc11e": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "34a71679-0ab5-4fd4-bba8-d6ad341ee490": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "6bb7a595-7646-48a9-9c44-d39f16c1c5cb": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "f369f4fa-2da7-4693-a147-16cfaf02bca5": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "a81be340-0706-4201-bb4c-da52920574cf": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "fdb8ce53-51dc-4ccb-9e29-d1d99040e60b": {
+    "shoot": "27",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "35c0a291-fe35-4a3e-94d5-adbf31b269d4": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "520666df-5f1b-4fd9-983e-c0753f224855": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "a5d843ab-c3af-4e60-a925-bb2e15828938": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "467ddb4f-6791-41fa-99f7-ee8620d63bbe": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "c5403c1d-f372-43e1-927a-9189e9e3545d": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "3186614b-537e-44f1-82bc-c9edba59e593": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "569b0f3d-abcd-4b01-aaf0-979091288163": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "86e3d864-309c-4c17-ba38-877ce487d481": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "19ce6720-03b6-4d22-bf35-4963b510d1da": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "43b7fbf5-7f6e-4e9e-bce7-c679eea44593": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "96e2abaf-78ff-4dcb-a6a3-a5f0c348bd9f": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "01da5a5b-97cd-4989-9ae3-af646eb35bc9": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "04622e3d-5b3f-4f2c-a0db-513a717d911f": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "1865323f-b428-4791-a0a9-578841e57463": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "d5712e24-ce9e-42ce-8fad-6e049b62c28c": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "ecfb9f69-5bc3-402e-acd8-c91d57e28403": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "8693aa7e-cd47-4990-80e7-51041f036400": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "7061f489-4b13-4982-aa09-cf0ad961e75f": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "0a7adc8d-b561-4f81-a8f2-ec07b5d54955": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "6b17998d-2e79-405d-8b1f-beb53658312f": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "494f21ac-5a1b-4e91-bd30-551b79532516": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "9f0f1c0e-012d-44e1-9b29-86c64d2bf675": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "868217db-9dcb-414c-bb88-e321ab3e0349": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "d9c87013-1f41-4c17-b71d-f353ec0d64e8": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "0d5e17a5-510d-468a-8607-77a326bc453c": {
+    "shoot": "29",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "f554e750-4a86-45d7-b1a5-027e27df55ef": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "3186796d-3ab3-4d49-bfc2-cba1aff0cf5a": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "b5c85eb7-ed4f-4e90-a317-5547ddaf3650": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "c8274575-61a2-43a7-bde0-65a278dde287": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "b7543ff4-5010-4c01-9bcd-4da1047aebfc": {
+    "shoot": "00",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "efcb70b7-868b-4214-968a-e23f6ad586bc": {
+    "shoot": "00",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "ee329627-dbee-405f-b9a6-b260de9ad34c": {
+    "shoot": "45",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "e8b3a769-151d-4224-829e-36748bb18890": {
+    "shoot": "70",
+    "health": false,
+    "use": null,
+    "combat": false,
+    "turn": true
+  },
+  "0ae83daa-1096-4b38-9b8c-fc610a9306aa": {
+    "shoot": "FF",
+    "health": true,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "337f4251-92a6-4adf-9dd6-23280e69d1fc": {
+    "shoot": "00",
+    "health": true,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "326324f9-0920-8f0f-3e85-3781fbf48282": {
+    "shoot": "FF",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "769adbf8-d3bf-48f7-8c2b-21fb892b1d33": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "4b0131e0-875a-4f3c-8b41-dbf653857d00": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "f601bac2-16a7-4da0-854a-ae4132ca448f": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "8a17f2b1-5c5d-4bb0-8b2e-408e837c4d1f": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "8770f821-38bc-41cc-aae9-02988d46df02": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "d47006e9-8a51-453d-b200-9e0d42e9bbab": {
+    "shoot": "01",
+    "health": true,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "e32a200c-5b63-414d-ae57-00e7b38f125b": {
+    "shoot": "FF",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "e2968a2e-bc83-4d50-99ef-39ce78d2d630": {
+    "shoot": null,
+    "health": true,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "dfafe6b2-fa8a-49c2-bf93-1966736a7ce9": {
+    "shoot": null,
+    "health": true,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "a0b56e94-bd59-4cfd-af1b-bb07ff95f931": {
+    "shoot": null,
+    "health": true,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "dfb0bd5d-e4ed-4bd3-bcfe-45195260e7dc": {
+    "shoot": "FF",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "447ee8a9-9319-4758-9dc7-2d8ba94e45b5": {
+    "shoot": "FF",
+    "health": true,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "8b870692-8491-4f1b-9b5c-58cb0b47a62b": {
+    "shoot": "FF",
+    "health": true,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "91da7fe8-a5f7-4132-9096-e8da4916a42e": {
+    "shoot": "FF",
+    "health": true,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "179cfdd4-40ef-4f5c-ba6e-8c13f20aadc9": {
+    "shoot": "FF",
+    "health": true,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "c69fb092-2f4f-4688-82b6-7d92405626b1": {
+    "shoot": "00",
+    "health": true,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "0b1aa718-fe45-4e4c-8811-ced51c581075": {
+    "shoot": null,
+    "health": true,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "6f41c4eb-ce25-47f9-8702-ae81a3da7cb8": {
+    "shoot": "FF",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "e5544395-3752-463c-80a8-e9b9b7ed1263": {
+    "shoot": null,
+    "health": true,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "f36d0687-46e4-4899-930e-8f635e50948e": {
+    "shoot": null,
+    "health": true,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "5865caed-4a5d-45b7-b365-1113334a8e7b": {
+    "shoot": "FF",
+    "health": true,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "28645376-e6e8-436a-8e9a-c62877fae07d": {
+    "shoot": "FF",
+    "health": true,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "278271f9-3fbc-4cf7-a5dc-b36527f521b2": {
+    "shoot": null,
+    "health": true,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "de6b186e-839e-41d0-87af-a1a9d9327785": {
+    "shoot": "00",
+    "health": true,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "56e531e9-78e4-430b-bc98-611c1b1ccd08": {
+    "shoot": "00",
+    "health": true,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "f528a334-bdb3-4cf1-b74c-0e08942daeb1": {
+    "shoot": "FF",
+    "health": true,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "d990fefe-e0f3-46ba-915e-35aebc6c6599": {
+    "shoot": "FF",
+    "health": true,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "3525b96e-81ef-4411-960a-b1b305e139c6": {
+    "shoot": "FF",
+    "health": true,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "6f5c2259-c522-4892-a14f-f74015afd88d": {
+    "shoot": "FF",
+    "health": true,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "bb27cc17-5af9-4d53-818b-3e620f3f59f2": {
+    "shoot": "FF",
+    "health": true,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "d05e26c0-49a9-4e94-af79-5fcb9f1c3fa9": {
+    "shoot": "40",
+    "health": true,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "809d5026-4896-4b3a-986e-95da58da77e2": {
+    "shoot": "FF",
+    "health": true,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "e3b95c96-dc26-40fe-bfc0-baa05e1abd20": {
+    "shoot": "FF",
+    "health": true,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "7d78f227-e8d4-486d-8121-25cf0bee751d": {
+    "shoot": "1D",
+    "health": true,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "ad9f3f24-d755-48b6-aa7b-c34da068209f": {
+    "shoot": "FF",
+    "health": true,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "1b0f095b-cb22-4bf9-aecf-4e5a26504ec8": {
+    "shoot": "00",
+    "health": true,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "9a142fae-bcea-4e88-a407-16d3b27468b9": {
+    "shoot": "FF",
+    "health": true,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "0bfb72d2-0e8e-4d16-aeae-3159b0d4b195": {
+    "shoot": "FF",
+    "health": true,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "a0985797-4ec7-475c-8e11-0361e387f39a": {
+    "shoot": "00",
+    "health": true,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "9cbdc729-696e-4cda-a155-51f02a94d012": {
+    "shoot": "FF",
+    "health": true,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "cd4b8a8f-762e-441e-bd95-f951a32b8b76": {
+    "shoot": "FF",
+    "health": true,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "43068f7e-0f5c-4826-9443-17f8aeac9ce4": {
+    "shoot": "1A",
+    "health": true,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "cb54cf9c-9762-4179-ad3a-71ecc6db4f23": {
+    "shoot": "00",
+    "health": true,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "decaffc3-1d8c-44a8-bc49-3bd05858f58b": {
+    "shoot": "00",
+    "health": true,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "78016091-632f-42eb-81bd-f7223da8ee5a": {
+    "shoot": "00",
+    "health": true,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "02987bd0-554a-4cfc-af3f-78129c281618": {
+    "shoot": "4B",
+    "health": true,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "ecb02247-a407-445e-8046-856133d198bf": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "ed8c8311-fb23-4620-95a9-8f2b24e10c91": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "cf42b0d0-89d8-4756-b6d7-1e258dceeab0": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "c31d6b30-2377-4e3c-a602-d5d527defc11": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "1f8252a3-3227-48a3-b500-996e571cac68": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "b9656931-da39-4024-92a2-f45264593b14": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "b0ff8d30-5825-49d4-8cd4-ebf3a3d0a024": {
+    "shoot": "00",
+    "health": true,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "df4f3495-abaf-4732-b82f-55bcccd561db": {
+    "shoot": "FF",
+    "health": true,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "31d1a9c1-bac0-4738-87ef-23f67b492051": {
+    "shoot": "FF",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "20626173-dd4d-497e-94f9-b2000a86def9": {
+    "shoot": "2D",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "1c3c9c74-34a1-4685-989e-410dc080be6f": {
+    "shoot": "FF",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "9ab9c085-4d24-4b78-85ac-e16b19107ba7": {
+    "shoot": "00",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "276f2902-308d-4efe-9144-226c73f3edaa": {
+    "shoot": "FF",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "3850ec1a-d951-45b7-9363-dc82e20bd28a": {
+    "shoot": null,
+    "health": true,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "398e7328-ce90-4c02-94a2-93341fac499a": {
+    "shoot": null,
+    "health": true,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "c1c3e4fb-d68c-4e10-afdc-d4550238d50e": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "e454329b-b8ce-4318-b2b6-c54638b8d857": {
+    "shoot": "32",
+    "health": true,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "c97edbc4-66ce-442d-8f61-d406f6c176bf": {
+    "shoot": "00",
+    "health": true,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "a845453d-5078-479d-9ec4-d7953e6da8c9": {
+    "shoot": "00",
+    "health": true,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "d2f718aa-3b3e-474c-85d2-7bf05a9b2edb": {
+    "shoot": "00",
+    "health": true,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "2fb236a2-0714-4a66-9e4d-a031b680d6e2": {
+    "shoot": "FF",
+    "health": true,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "1cb3fb1b-2dfc-446a-9c9b-666eb0de05d6": {
+    "shoot": "47",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "5cdc0fe0-dbda-4f31-89f8-9e16782daef1": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "4b30a649-fd88-4f64-a57b-1149d7b9ac41": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "185ab1be-e93d-4518-b053-d6d4d7168d68": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "b460bd0c-58fe-4a56-831c-af92fd4ba7e2": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "e865db4c-4df3-48e9-8cf3-5abad75510ba": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "48a3ffbe-f14e-4cfe-b45e-ebadb3af0fd4": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "91259e65-dd71-4312-ba3c-c55757978788": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "9ebb9117-a0ae-46f2-a243-8d67650e9586": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "73874ef8-a3c4-4a68-8d2a-ed3d580dfb52": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "b5d480b0-a0f2-4b69-a9a6-f4bbf7f7279f": {
+    "shoot": "00",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "12710611-6c85-4280-a597-8286e18f5740": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "158e6f29-89e9-4279-8f8f-85078f047225": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "56316970-8adb-4936-8c73-9d8a7c41a8a4": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "049173ec-636a-487e-a9ed-bfafeadf6bb7": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "b3ed22d9-dd32-46c3-928a-e7253a843dfc": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "9a81cb70-6a5c-465b-b4b9-0931d544095c": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "37a29c63-3fcd-43bd-8021-c363dcc852bc": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "06fbf04c-41be-4709-91df-76b4cbc9ccf5": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "45d888b5-e002-4bb8-85d7-6df569aceaa4": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "1eab180b-5bf9-48ea-aece-7ba20d1deb78": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "5a6cea10-b3f6-4370-8eed-0b69b4ba531a": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "3fc2ba50-3070-4caa-abe8-3bf885969bde": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "d1082e88-b1e2-479d-913f-1413784d95a1": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "ff63ca4a-a990-43dc-a28b-c6bed7bfa617": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "1a2a58b7-4bd5-44d5-b1fe-8cd7e5b53def": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "2384a69e-7d7d-4052-84ee-2f53fa45320f": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "e8eca87d-e01f-40d3-8097-a787602f1dc9": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "7cc7a0e1-d0b8-4569-afb2-d538e8941894": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "907a794b-b089-406b-880d-6f2df2bb3f13": {
+    "shoot": null,
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "b674ea52-2b6f-4977-b6d5-98810304a98b": {
+    "shoot": null,
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "f01c3f5d-c542-420f-86c5-bdddf7819e29": {
+    "shoot": null,
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "4b54911a-a32d-48ad-8691-ff28801e1275": {
+    "shoot": null,
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "0eadec28-a9ce-4dbf-be86-63f58a49b902": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "5d66776d-0650-4512-b300-b2ac38e2be3a": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "8a1f5dc0-3f13-47ed-b238-50fdcaa2f680": {
+    "shoot": "06",
+    "health": true,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "be8f2382-576f-426f-ae90-45544b507e07": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "d7696865-e8c2-4c44-a890-a43f5b6f9752": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "35a38ec0-8902-46bf-ae84-f2361e713b7e": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "caa812b9-9362-4c38-aef0-e3f6eb288dba": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "7634cc33-d16b-4640-ba7c-8c6a26653591": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "79d2bb95-53fc-4e41-a004-5e1b83db8de7": {
+    "shoot": "05",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "094c9b7f-0b7d-4813-92ea-7267afb62b07": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "36d01b98-1702-4d00-81a9-1b8469dd67a5": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "a8b34fd5-d643-49ad-98d3-d5841492b338": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "c7c92bc3-e856-4403-b509-9b0491f455cd": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "fdfe5d75-0e8b-47f8-b128-d57081cb8981": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "f6cbfbb3-7eab-4f78-afde-073756c4e26d": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "126cc673-1151-4113-b1bf-98457233441b": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "f2487101-548f-4494-9ec8-b20fa3ad6f7b": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "6853e585-e9c7-4f26-918e-995342b19d1a": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "846d27b5-c247-4049-9872-86171c172015": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "2e297d80-823b-4200-926e-6ca23f488090": {
+    "shoot": "03",
+    "health": true,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "a61c8248-1595-450f-bcc9-2ed1d9853739": {
+    "shoot": "00",
+    "health": true,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "910f4e5c-cba9-43f1-a28a-664c52b53a3c": {
+    "shoot": "FF",
+    "health": true,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "bd2ac836-5584-41e5-b4ff-01782c0dec6d": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "63cc7723-245d-4b62-b9e6-5a47283cf777": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "a086b825-8f17-4f0e-855b-178f8cdc515a": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "b6b4ac25-e54b-441f-b6d3-423ea728cfb1": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "46b64a36-8446-45bd-98e8-ee81e3136baa": {
+    "shoot": "22",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "1930ceec-4a50-43d9-8589-94593c449be4": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "69e2d2d1-3617-4f8b-8c40-3eb0ad71f521": {
+    "shoot": "00",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "9a35caa4-86f4-4542-b46d-9550e815618d": {
+    "shoot": "00",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "f3f194fc-7a13-4e01-89fd-cf1cafb17297": {
+    "shoot": "00",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "a9ef5d89-a2e0-49b4-b9ab-8a3b75e85a45": {
+    "shoot": "00",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "ec632c57-bc8a-4f01-940b-b985adc58336": {
+    "shoot": "00",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "60dcc511-946e-4bc0-9127-ac7fefab7df2": {
+    "shoot": "00",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "a9023a22-3d82-414a-aefc-e29fc5ca9f67": {
+    "shoot": "00",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "6f7be25a-a0eb-4b98-81e6-56f35c25b2c1": {
+    "shoot": "00",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "8fc068d8-7a56-42a6-8a48-91f0b9fbf303": {
+    "shoot": "00",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "9047c28f-7eee-4268-94e0-9144a4864175": {
+    "shoot": "00",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "ea8bc956-7834-4618-af70-0ea0c8f9ea37": {
+    "shoot": "00",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "a2f0c692-183f-42dd-8ee5-545f18820a7e": {
+    "shoot": "01",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "b651dd4e-121f-4cb1-9bb0-975e07ab7df1": {
+    "shoot": "41",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "8d1080b3-e1d8-4c71-9dfb-459c4600fef5": {
+    "shoot": "00",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "75f47914-f32c-4845-876d-e152ddfc3014": {
+    "shoot": "00",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "a1e2a4f8-7af0-4379-a2c2-f0ab5ee84b05": {
+    "shoot": "B8",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "c5e1a9c9-a691-494b-ae3d-d290198b3f6d": {
+    "shoot": "A0",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "e922193d-916c-4f70-9ec6-15e29e6f5314": {
+    "shoot": "2D",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "10db3d0b-b798-471f-81b6-58395adff3fa": {
+    "shoot": "40",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "4ee2434e-ca76-4e96-926b-49f7a20004c3": {
+    "shoot": "00",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "bde5ba94-db83-4855-adcb-ba585416d37f": {
+    "shoot": "00",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "b342d1bf-2c36-40e4-bd29-1d5b7fb25c5a": {
+    "shoot": "80",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "d08620da-0fa0-413a-88e7-631f901c568e": {
+    "shoot": "3F",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "081204a7-83e3-4d8d-8609-cb70008d8736": {
+    "shoot": "00",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "b707f039-af1d-456d-a606-1604f1d776c1": {
+    "shoot": "00",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "824f8096-3bcd-4c2e-aff7-3aa07c396ae1": {
+    "shoot": "80",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "921111eb-7ae5-466f-b9ff-4ad66ffcc2d6": {
+    "shoot": "3F",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "83b2f9b8-9f69-41c3-a2b8-d3b34fea9f33": {
+    "shoot": "00",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "d0886ef5-a9a3-4e2a-af6c-753f757dce6a": {
+    "shoot": "00",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "a85d14c0-7144-49bd-8664-b24ba4ef0fff": {
+    "shoot": "80",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "36e1bfca-e983-458c-8eb7-597af32f7644": {
+    "shoot": "3F",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "73b78376-2690-4f14-bc68-e1f52a9004b1": {
+    "shoot": "00",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "d85f7014-8063-4eaa-a904-f51cbf59cff6": {
+    "shoot": "00",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "8994ae94-f6a4-479f-9dbd-75b6913a3a0e": {
+    "shoot": "00",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "a602b074-9743-4ef8-b9ed-e8ba9aa68949": {
+    "shoot": "00",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "a6015724-3ee4-4398-b157-a33b1024a7d4": {
+    "shoot": "36",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "8f392687-af6e-491d-891f-0c3e6627a7c5": {
+    "shoot": "89",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "c335c7b7-7495-48ec-b1cb-b2218e1dc6f3": {
+    "shoot": "3D",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "50b5475a-7f63-45d5-8158-6cdc8c6de31c": {
+    "shoot": "32",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "cecf2e17-8922-45b7-8841-f49415b9a688": {
+    "shoot": "E0",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "79eba88f-c3a8-481a-84e3-304354b6725c": {
+    "shoot": "59",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "8d9e5180-6120-45a5-a464-7b9a461a4343": {
+    "shoot": "B2",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "95356040-914c-4efa-8e5c-6555ce56db50": {
+    "shoot": "30",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "19d0c788-596c-4893-ac4a-bd609ed69753": {
+    "shoot": "14",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "36e2ac7a-5799-4949-8cc6-0d9ea1818dbe": {
+    "shoot": "30",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "fdf1889d-ae81-43a9-8848-74c6edea2b37": {
+    "shoot": "07",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "c838bd3d-9943-44dc-8903-35d30ae6e385": {
+    "shoot": "32",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "b00e1d1b-4421-4711-8de3-6ef15d0117b5": {
+    "shoot": "D2",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "5f98a738-6249-418f-b50a-e478477962a0": {
+    "shoot": "7E",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "4416dcc3-c469-4e59-90db-ba9a3ac05846": {
+    "shoot": "11",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "b2730900-61b4-4ffe-9fbe-c77f128d7f17": {
+    "shoot": "30",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "09bf68c6-db55-4405-b6dd-ba2d9a38e1ca": {
+    "shoot": "A8",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "1d4227ab-0f38-48fe-bee0-e15b0118fc55": {
+    "shoot": "DA",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "0970e30e-f26a-4050-9f48-13923163d7b9": {
+    "shoot": "F8",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "001f36eb-a95b-455c-9fb7-ed6ae5f071b8": {
+    "shoot": "2E",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "a31d379e-b7fa-4d2b-bf16-80347e9f4a23": {
+    "shoot": "92",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "fc04bc03-be3e-4cdb-901a-f6d33a537967": {
+    "shoot": "8D",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "ea7e0cc0-fe51-43b0-ba8b-4d955ec58941": {
+    "shoot": "99",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "290c1dbc-08e8-45dc-bfb0-f45dc5bb87e2": {
+    "shoot": "2E",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "eb9ac491-ef6b-4163-9819-b91d11a7d6f2": {
+    "shoot": "C5",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "3bb0fa56-00e5-4a22-b6d5-641d7fd811d3": {
+    "shoot": "35",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "e30f5da5-3195-4105-84de-4054f48e2ec2": {
+    "shoot": "8E",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "3b31efae-7361-4ccc-a9e3-bf8b82e9f36d": {
+    "shoot": "30",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "314a234e-549d-41c0-992a-5a3765215eec": {
+    "shoot": "CF",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "13aa0c56-538e-4a7c-a4d1-115e2704a274": {
+    "shoot": "D6",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "3d01cf80-2d13-4225-a520-6558a7f407cd": {
+    "shoot": "D6",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "d31af642-ae35-4f22-b7a6-100f3048be33": {
+    "shoot": "2E",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "28373d60-893f-411c-a029-35c31665c821": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "11ae855e-c30b-4cb1-b1c7-9f71d9252f5d": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "82d1c904-861b-4c76-8df6-2643b46dbb81": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "fb08eef6-f6a0-454e-ab14-c1470f3ba18d": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "f746397f-c489-4121-8499-40017981e290": {
+    "shoot": "40",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "72207448-c6b6-42fc-b9ef-a34fdd3c1265": {
+    "shoot": "68",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "025e162a-45ec-4f4c-89da-04d8e8dfe606": {
+    "shoot": "01",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "5908898d-5d9e-40de-ab07-3f8fb5f0174c": {
+    "shoot": "27",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "5557cbf6-ce24-48de-beed-3be1a77e1c82": {
+    "shoot": "C6",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "e292c502-b116-4a46-a232-dd53f7838f6f": {
+    "shoot": "01",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "e082f373-81ec-4f4b-818b-9ee86952e2fa": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "3383e241-4d1c-41ad-bc81-fc548fa9062d": {
+    "shoot": "00",
+    "health": true,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "e4f7cb7f-1cb3-411b-b078-f4ac25b750a8": {
+    "shoot": "40",
+    "health": true,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "b0385b93-f525-4740-8126-471a76fa31a2": {
+    "shoot": "54",
+    "health": true,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "eca393b0-3f8e-4862-814b-9e236a0d4129": {
+    "shoot": "01",
+    "health": true,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "8b5f7965-6cd1-42c1-8449-c6562a270ad9": {
+    "shoot": "27",
+    "health": true,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "01985597-fceb-47d1-93ae-9cc9928ed9e7": {
+    "shoot": "C6",
+    "health": true,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "3e4ce3e8-fbae-4e78-9198-e4c15485a928": {
+    "shoot": "01",
+    "health": true,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "bd118cc0-eb90-412d-8229-6749f42df5c6": {
+    "shoot": "00",
+    "health": true,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "84eedc44-3b1b-49c4-9417-9e5a99ea6e56": {
+    "shoot": "00",
+    "health": true,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "a61f62e4-fbf2-44aa-95c6-f0f0884e9023": {
+    "shoot": "40",
+    "health": true,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "6db9ed3d-2d72-43ad-a2b8-02365728f29f": {
+    "shoot": "54",
+    "health": true,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "5272e57c-7ea0-4bda-aac5-449304f4f011": {
+    "shoot": "01",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "212bf756-b237-4ede-9c67-e871fd60e788": {
+    "shoot": "27",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "8779b30f-dc6f-4264-b7af-9dc0eff51bb0": {
+    "shoot": "C6",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "799fd23a-8e18-4642-8650-521dd7880c2b": {
+    "shoot": "01",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "ef840839-3516-43b1-823f-103b1e0b04bf": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "db2f2945-debc-4b18-b4f5-6456a11ecddb": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "b61e283d-eba5-4fd2-86a3-21e490ad16bf": {
+    "shoot": "FD",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "3462aa18-bb93-403c-b28d-9841c147787f": {
+    "shoot": "40",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "b18ef236-44dc-43cd-8f6e-51ae785fae4d": {
+    "shoot": "09",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "48215bcb-b4a2-48cb-bfbe-8b601e678032": {
+    "shoot": "59",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "e36702e9-10e5-4964-b254-7ff0659f9bb5": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "c7a58f48-f24f-4139-b0f0-8b12e1bf074e": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "16a8aee6-568c-458e-b006-cb3344cac4fb": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "0629b687-0f66-4555-9612-0a787e14545c": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "1b4d85b9-eefd-4629-9985-db3cb5365e8f": {
+    "shoot": "01",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "046598e3-8cb4-497c-bfd2-866ff88b50db": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "2071b74c-95b4-4490-91b7-cf5e250f22ab": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "47af23c3-7eb0-4a49-a4a4-f2ee5ab521c0": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "e419b771-2ea2-439d-a9e9-c2796398dd09": {
+    "shoot": "BC",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "8494f6d9-d588-4d18-bb0d-c5a58e911771": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "6afe0665-ef74-44bb-916a-fb00a267b4b9": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "9fecf84d-911f-4986-9454-0429ac437f45": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "d19364cf-18f9-4841-919b-1e3f0ba2c58c": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "0ec7d956-e65f-4bfa-b677-22f399f81a32": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "bf974183-9bf5-4086-9742-a2deef9e7675": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "f328179e-f5e1-4fd4-bd41-efad411223e8": {
+    "shoot": "01",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "6d076cab-f23a-4a80-89b6-107be7f345bd": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "1dc7ff19-a089-4289-8a4f-77c4be1c229d": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "d692d48f-9a39-4001-8a38-c01e397953dc": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "50a2cef0-8e1b-4166-ac15-06f8bde59e29": {
+    "shoot": "48",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "3caad2f1-719f-4070-b7f0-887c49c773d3": {
+    "shoot": "42",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "7d989a9c-ab69-43e0-8fca-02b13d254ae2": {
+    "shoot": "9F",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "78063154-288f-41aa-a99f-e56cbf601129": {
+    "shoot": "04",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "305718fa-de30-474f-97a8-41ae79b4919e": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "d40b567d-6b66-447e-8923-2bbd0d7aea00": {
+    "shoot": "56",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "e1797af7-5459-4db2-99da-5703fa203edb": {
+    "shoot": "03",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "f6af55dd-a75a-46ea-87f0-89ebf4e7b74e": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "7efbf614-e004-4e64-b39e-c7928e703b8b": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "5fa043bf-0445-49ad-9e82-0df77c639fe2": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "82c84433-0464-442a-8e5a-0891d829f99a": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "498c155f-8675-4a55-9cb0-89dd7270469f": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "def9e410-c2a3-4132-a38c-f7dc436679ad": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "209c50b2-1e39-4484-905d-588741eba320": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "6d02f3e8-9c0e-49ce-993e-035e433d02b2": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "8b5fb90f-f957-4a1a-b8eb-2baff0c3b40b": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "be745c7b-f5a0-48cb-a7bd-3b7713f6e702": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "d22e2679-aff0-4244-9ed2-7aac981b82cf": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "8f4876f1-44d9-4bb8-802e-907c6b0a0dba": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "652c5cb5-b03b-4bd4-8993-3d4f07ed215c": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "c5a627ff-7fc5-4cde-81ca-e4fb57cb38d6": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "ea3cf349-19ab-4104-9253-8e182bdbf538": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "fef0dda1-1d06-45b5-a302-a31e545b8ede": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "139a436b-120a-413e-a36e-c0e2c970439c": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "11efdb40-8246-4707-b40c-1e57635dfbc1": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "5fc2fcce-810d-47d2-824c-f6acf7b81a22": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "13739f15-7366-4d7f-9926-991e98b9e964": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "3542b820-713a-4dd3-9cc8-35586f4e7f46": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "25fea821-5ec1-4052-bd6c-60c249e72a79": {
+    "shoot": "00",
+    "health": true,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "a46558fe-54a8-4720-a12e-7470e072a9d7": {
+    "shoot": "00",
+    "health": true,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "2a507888-cf2b-425a-8920-dc0ca35cfa2e": {
+    "shoot": "00",
+    "health": true,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "520d3f36-af72-4385-89af-f585c8edc9cf": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "ee5d2d95-7451-4c4e-b58e-6c211e7fc96b": {
+    "shoot": null,
+    "health": true,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "91947f48-4368-4794-8429-2f57172dc53d": {
+    "shoot": null,
+    "health": true,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "5ffe11b1-4949-47cd-ab49-80053db261f9": {
+    "shoot": "00",
+    "health": true,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "212ca846-4766-4370-8847-454e59751598": {
+    "shoot": "00",
+    "health": true,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "9220d896-4ff3-430f-9523-00d2a4dfbc17": {
+    "shoot": null,
+    "health": true,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "db1675d9-5147-4201-b243-a9ee9540cbb8": {
+    "shoot": null,
+    "health": true,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "8cc1c07f-398c-42fb-9cdf-76ef052bdaa6": {
+    "shoot": null,
+    "health": true,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "2f900203-cbe9-4b6c-8d63-1a9a873a13ff": {
+    "shoot": null,
+    "health": true,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "1fd5d25c-806e-44ea-9f52-20df63a44e98": {
+    "shoot": null,
+    "health": true,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "10b6acda-aa4e-46b1-aa9a-e45ab914a28d": {
+    "shoot": null,
+    "health": true,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "07259e5d-53c1-413d-ab8d-c7b8dd9a8331": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "0e74cc0c-efd5-4865-b0f3-327c8b87a269": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "0ec20c3d-a446-40ac-aaed-8b973cae075f": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "0fba5f64-67dd-463b-9b01-db1259bb523c": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "25e4f2e5-115d-4350-8f96-56955fb4026a": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "60d6429b-eb12-4654-988d-911e2fab3b93": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "73bb434e-c6c1-465f-a389-78148ac2584d": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "a5d9d1dd-38eb-41f8-ae01-c1bd092d05f9": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "bc817e28-0266-4453-8f79-aaa1ed6e1a2f": {
+    "shoot": "3A",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "bcaf919a-f644-41f0-92c3-cb033fff27f7": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "d4f00c34-9bb8-4175-9c1c-7487010e7f9d": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "edcfcd84-55ad-4b3c-a15f-70c587f2609b": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "fb6cf351-6071-4575-b3aa-22fa553cb210": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "b3720630-15ba-4384-87c6-56392097e02c": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "251ff7e1-412e-4804-b8b3-8b9e3aad06be": {
+    "shoot": "01",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "0be6c453-8150-49df-b5ea-ba1eaea16fb7": {
+    "shoot": "27",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "c330eaf6-1616-42a6-b6aa-0fe9d6194d0f": {
+    "shoot": "C6",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "78e4a3ef-eb0f-4beb-b95f-895ab4d38362": {
+    "shoot": "01",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "b1b872db-43f0-45f7-b34f-d814ef9cb64c": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "7fe2b8bb-473a-4a1b-96a6-840a629c2444": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000010000",
+    "combat": true,
+    "turn": true
+  },
+  "0ce43ef6-7ff1-4c26-b38d-5c72f5494c2b": {
+    "shoot": "00",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "1607a9fb-99b8-4790-8afd-a7a16ebe1af7": {
+    "shoot": "00",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "2e93b9cc-f5a1-4520-be74-4ca8e99484bf": {
+    "shoot": "00",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "da726b8f-ebdf-4b56-8f1f-17139ac6a578": {
+    "shoot": "FF",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "5c801098-a72b-43f2-ac1f-e8d3f6ccfaba": {
+    "shoot": "FF",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "b37c96da-816d-42cd-a839-af7b94b0cee9": {
+    "shoot": "FF",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "03f0e9fc-7df2-4599-8764-5c5e4003e52d": {
+    "shoot": "FF",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "0416d50f-a41a-4ba3-b201-d8fc6fed91f9": {
+    "shoot": "2B",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "15b05b8f-3a8f-485f-9e22-97b54d899b08": {
+    "shoot": "00",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "17f6e173-e58e-4e25-81c2-783ca3ca98df": {
+    "shoot": "00",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "1a00cf0b-e8ea-467f-b122-0bea5f0c3ff2": {
+    "shoot": "00",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "21727b7b-1ed0-40e8-a329-1daa1cec511a": {
+    "shoot": "FF",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "21dbfaab-6274-46b1-bdf9-203c3d6ac984": {
+    "shoot": "FF",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "2561ddc7-2ca4-409d-aea4-0dcf481722eb": {
+    "shoot": "FF",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "291662b7-f0f1-404f-9de5-54e308748d64": {
+    "shoot": "FF",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "3576ad38-6d0d-4e22-b5b4-4cabb937a167": {
+    "shoot": "FF",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "443a4b1a-92d4-4a62-816e-d7437eee0a0e": {
+    "shoot": "FF",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "44f8f5c2-4e42-48ee-9eb7-9c1773a7d769": {
+    "shoot": "FF",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "4feea24d-ebe3-4140-8944-624dedf2a01c": {
+    "shoot": "FF",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "5121d4a2-10c7-45e6-a46f-b279cd554bce": {
+    "shoot": "FF",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "59578cc3-b49f-4355-a860-d86225e95d5d": {
+    "shoot": "FF",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "6651afbd-fdc6-474b-aa25-5db6f35b532b": {
+    "shoot": "FF",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "6d0d9e73-a922-47e8-88b8-842b977ecb20": {
+    "shoot": "FF",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "71bd8602-ea3e-4f6d-95b0-7c77298561e0": {
+    "shoot": "FF",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "7f414907-9faf-4330-9741-9444e1df158d": {
+    "shoot": "FF",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "837fd379-2765-4436-a1d7-f0535a69effe": {
+    "shoot": "FF",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "84ca1d52-252d-4a86-b9aa-10d5181e7bbc": {
+    "shoot": "FF",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "890fcf9e-2dbf-45ad-955e-853d9b511f45": {
+    "shoot": "FF",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "8baa6d5d-ad19-4328-a1ca-2074c7b7732e": {
+    "shoot": "FF",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "9a4382e3-6b8d-40b9-b92b-824f9c4ea9ca": {
+    "shoot": "FF",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "a179ff42-5430-4ac4-869c-c52d4907e02a": {
+    "shoot": "FF",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "a8e5a8bf-cf3f-4716-ba09-0eb1f48a89a8": {
+    "shoot": "04",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "ac578c5e-d568-4a42-b419-216e0587da6e": {
+    "shoot": "00",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "afda0da3-ed3e-4464-b305-e9399a9ed455": {
+    "shoot": "00",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "bf2622bb-f521-4cc0-bdf1-a719eee63d33": {
+    "shoot": "FF",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "c41ae0f5-7936-49de-8739-b33399b92e20": {
+    "shoot": "FF",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "d49d9c13-4c1c-42eb-8a90-0dd70a381ba1": {
+    "shoot": "FF",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "94988aa9-03e9-491a-9861-462ebc758364": {
+    "shoot": "FF",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "d4d4c5a2-84e2-4b8f-bbf1-d6ce72316cc5": {
+    "shoot": "FF",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "d6622a6a-47a5-4fd3-8dc1-4fae24099ecb": {
+    "shoot": "FF",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "d7fdb70e-75b3-487a-8ece-3e7d4b3a8370": {
+    "shoot": "FF",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "ede89af4-5416-406b-a2d2-2fdf261f98bc": {
+    "shoot": "FF",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "f102a0d6-3d9b-4c13-b805-22aa8947a841": {
+    "shoot": "FF",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "ff40388c-579e-452c-9d5a-4ec7d11c4625": {
+    "shoot": "FF",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "592a4157-1b4d-483c-a86b-9900f980e961": {
+    "shoot": "FF",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "179c4e2f-a568-40be-b9c6-25c2541aeb12": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "a06c5fe3-3149-4972-8ca0-b584a461d57c": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "b0a0af0b-6642-4713-b884-6e09fd79d2c9": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "b5382ac4-4055-4acf-b3fe-9c20d54957f9": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "fa28af9d-f179-4eeb-9780-a4cde893ac1f": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "73807c08-d2cf-4858-8aa2-4bf88e4ac257": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "fad9fc4b-cf23-446b-8098-163a1042e45f": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "9030e638-b086-4e0d-aeb9-365b03470679": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "ed82c14d-f047-4c4a-866e-836f33e74e40": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "f4bef44e-57f1-47b5-ab2d-2457ff21c707": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "0c44ae4e-4ac9-45fd-bf01-4407213036bb": {
+    "shoot": "FF",
+    "health": true,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "f2a13db1-1dd7-4b5e-9d22-549d4cb803c6": {
+    "shoot": "FF",
+    "health": true,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "215dc202-2b77-4825-b6d1-c72954f6394a": {
+    "shoot": "FF",
+    "health": true,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "feecea9b-c091-46fd-9795-738e9c0e3019": {
+    "shoot": "31",
+    "health": true,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "87918b9b-8551-476b-8544-68a2a3ce9e2e": {
+    "shoot": "00",
+    "health": true,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "e0b3e78b-102e-4f2a-92dd-c66bc1533824": {
+    "shoot": "00",
+    "health": true,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "35a4fb2e-fdf2-40d0-98a0-a0a67a37248b": {
+    "shoot": "00",
+    "health": true,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "79f752d4-1680-4eaa-acfa-1c92c9b9477b": {
+    "shoot": "36",
+    "health": true,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "ac9145d1-31d0-4aa3-8755-62cc85dad22b": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "369c04b5-992b-4bde-8451-1eac0a3376ea": {
+    "shoot": null,
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "46b1d5d4-34e0-467e-b1b8-a43ae33f7541": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "9ff968d4-08ff-4da1-a288-959ac8d7abe1": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "544e81be-cc28-4fdf-aea7-9a31940af4d0": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "4c1143b7-1f07-465a-90a0-64df5c00717d": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "f7d87a7a-e5aa-4bc9-ba51-4e2df3e0bae0": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "16a632e2-45b1-4ff1-8250-513eb271abea": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "6f7d15a8-9bcb-45de-94c5-8c77424aaf42": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "30c5721d-bdc3-4150-8cd1-d99197eb4870": {
+    "shoot": "FF",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "f3b79dc6-aa5e-46a9-828e-6f6ce0021c48": {
+    "shoot": "FF",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "784843e5-e89a-4ffb-a556-417ba2018287": {
+    "shoot": "1F",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "0ecfe9e6-f7f9-45a4-89b0-1db1ed8e8c56": {
+    "shoot": "00",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "196d2a3c-0d12-4930-bff1-e6244b0ecb2e": {
+    "shoot": "00",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "bdcee896-e7bd-484f-8818-44a68749db1c": {
+    "shoot": "00",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "fffed42d-f849-47ad-9931-3f7fe72e364c": {
+    "shoot": "FF",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "157b3cd4-c446-4523-a0a8-8bdb8d40a76e": {
+    "shoot": "FF",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "94af8697-bee3-4f35-90c0-801fdcb6ee03": {
+    "shoot": "FF",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "1d0137cc-2735-4ba1-8e33-67537848c0fe": {
+    "shoot": "FF",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "90b745f4-5166-49a5-9225-1234dde533ae": {
+    "shoot": "FF",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "219a9d40-41b3-4225-a187-64bbc8e96525": {
+    "shoot": "FF",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "9cfae0fb-ef7a-430c-a6aa-6efffae4a690": {
+    "shoot": "FF",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "0e38339f-bf26-4218-95ba-a80fd3b5cb0e": {
+    "shoot": "FF",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "4977e2b7-7b0b-4a8e-8452-55d5ddb1789d": {
+    "shoot": "02",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "59525fac-387c-4c24-8f19-ef817940273c": {
+    "shoot": "00",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "6f02fb92-21da-439b-a00c-ed9888aa5f0e": {
+    "shoot": "00",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "33483035-c9ee-497c-8e05-e2150021946a": {
+    "shoot": "00",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "55249c82-7b97-4f8b-8fc2-ba0053aa6621": {
+    "shoot": "FF",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "78f9c440-f21b-49ef-b800-4419640ea63f": {
+    "shoot": "FF",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "d888727b-07cb-482b-84a6-70757ddfcf77": {
+    "shoot": "FF",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "506b9031-008b-400e-8102-ef6ef7dbc23f": {
+    "shoot": "FF",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "1a36a3e0-5a03-4736-9869-5f98fe76b524": {
+    "shoot": "FF",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "066f033e-b2b6-4349-afd1-9865bd8c34a3": {
+    "shoot": "FF",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "5c90f6c2-80ef-4640-9fbb-aa89fb89ba43": {
+    "shoot": "FF",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "0cccc96d-ad0e-4329-8079-c0c9a35ced59": {
+    "shoot": "FF",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "c115ee19-9281-41cb-b2a4-28e2e81696ba": {
+    "shoot": "FF",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "d76b561b-4122-4f98-bae4-06691f804046": {
+    "shoot": "FF",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "2a11a29e-ee3e-4ad7-9d06-beb79efea4e5": {
+    "shoot": "FF",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "fd3fd8a9-a5fc-4726-9b6e-77f5ecf54cea": {
+    "shoot": "FF",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "5fe3fe62-3b1c-4cb2-aaed-5b3381ff5c8d": {
+    "shoot": "00",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "6acd3cfa-3dcc-4b42-ad25-ca898ce237f7": {
+    "shoot": "00",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "91dcff74-81db-4d14-9242-7f38c3f6b011": {
+    "shoot": "00",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "99d576b9-46b5-4da6-b9c4-197d17c668a4": {
+    "shoot": "00",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "bbf64afc-a02d-4186-a3be-d6579735c018": {
+    "shoot": "1E",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "b9b087a8-0cb8-4e65-ba26-5c6469ad4669": {
+    "shoot": "02",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "c554df25-a6dd-4a30-b99d-27ae556dfe41": {
+    "shoot": "00",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "09d63912-2a69-499e-9497-dc832487e426": {
+    "shoot": "00",
+    "health": true,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "0c356479-9f2c-413c-8fed-cab3a6fae19b": {
+    "shoot": "01",
+    "health": true,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "5279460a-2021-408f-b82d-593478ce3cde": {
+    "shoot": "00",
+    "health": true,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "9be43b61-6cd4-42d7-ad3b-a7febcd68bfc": {
+    "shoot": "00",
+    "health": true,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "b4d60093-28b0-4076-b2f4-c7c3d3aa9d50": {
+    "shoot": "00",
+    "health": true,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "0a172d65-748c-4ff1-bf66-200fceb5ca79": {
+    "shoot": "00",
+    "health": true,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "0abb9873-a07e-486b-bf50-60ccd5f8a0a3": {
+    "shoot": "00",
+    "health": true,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "4ece815c-aff2-45c3-8b07-dd3a04454243": {
+    "shoot": "00",
+    "health": true,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "711d3410-e033-4cc1-b3e2-0e3b3abc9a85": {
+    "shoot": "A0",
+    "health": true,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "77cd8eaa-2cde-4a53-bc76-71fb48624406": {
+    "shoot": "36",
+    "health": true,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "ffc6092a-58a1-4446-a226-84456e87f79b": {
+    "shoot": "DD",
+    "health": true,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "9fb3fddb-fa52-40cd-9be4-c17eebc86b8b": {
+    "shoot": "E6",
+    "health": true,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "08712231-9c7c-4a83-8125-289a419e210f": {
+    "shoot": "1E",
+    "health": true,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "88be0257-cd9a-4922-85c9-178ad8579af2": {
+    "shoot": "02",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "4a82e6f2-839f-434e-addf-b07dd1578194": {
+    "shoot": "00",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "a8243e08-714a-4dcc-b995-aee56669c3dc": {
+    "shoot": "00",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "2adf497b-2e26-47d6-962c-91ded0c79aea": {
+    "shoot": "44",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "2c99f1f1-776b-45dd-a9d7-06e6a8e14b3f": {
+    "shoot": "00",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "a313a568-9b27-4b94-8ad8-50fcc374179f": {
+    "shoot": null,
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "e35c066c-00ac-41dd-8e78-a836f0da91c9": {
+    "shoot": null,
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "dbc5b484-26d6-41f3-bd50-dc74b8f9cc9b": {
+    "shoot": "00",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "1c14fa1e-ca83-4f38-8d25-8e9104c84109": {
+    "shoot": "00",
+    "health": true,
+    "use": null,
+    "combat": false,
+    "turn": true
+  },
+  "1ec327be-3b7f-4502-9586-860e057e09ae": {
+    "shoot": "00",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "d1f2b294-fdf8-43df-8d11-19743077cb68": {
+    "shoot": "00",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "48c679c1-b713-4d2f-9bba-1c43ed654404": {
+    "shoot": null,
+    "health": true,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "d41a9f59-bf00-46c6-81eb-b38d9a588fdc": {
+    "shoot": null,
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "96c02591-b827-4c05-b12b-a1c67464a6f9": {
+    "shoot": "00",
+    "health": true,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "c97a9198-0dff-4dca-b2f0-75e680446a4a": {
+    "shoot": "00",
+    "health": true,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "827df830-08c1-4a7a-8201-8cf7faa6736b": {
+    "shoot": "00",
+    "health": true,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "9e6fbe35-e0fd-4b3a-be5b-b75935e17fc0": {
+    "shoot": "00",
+    "health": true,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "f57ad063-af4c-411c-9c91-9ca02cd57dd4": {
+    "shoot": "00",
+    "health": true,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "c021c3e7-a363-42b3-8a28-56a994198530": {
+    "shoot": null,
+    "health": false,
+    "use": null,
+    "combat": false,
+    "turn": true
+  },
+  "374111f7-6756-4f5f-b6e3-e45e8d25def0": {
+    "shoot": "00",
+    "health": true,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "32119033-c810-45d1-8507-210f92a24053": {
+    "shoot": "1E",
+    "health": true,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "377620bf-b923-4311-a219-d28e4eb7afaa": {
+    "shoot": "02",
+    "health": true,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "e2b52df4-c8f0-4c65-88c7-24339458a291": {
+    "shoot": "00",
+    "health": true,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "e9e3ec79-f1af-4e06-9811-4aafeeead3f0": {
+    "shoot": "00",
+    "health": true,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "ea99e006-80e1-414a-8995-c03d92eaf170": {
+    "shoot": "00",
+    "health": true,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "fdb5fac5-92ca-40a2-a3af-57de25054802": {
+    "shoot": "00",
+    "health": true,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "d43f569e-af7b-44f6-9a70-615ceb786b78": {
+    "shoot": null,
+    "health": true,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "8f6b0c08-d1b1-4ae7-ade2-da3c679ce323": {
+    "shoot": "00",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "a049e7f9-0cbc-4efe-8ec5-4c353d9b1a9b": {
+    "shoot": null,
+    "health": true,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "6774f642-6aa3-4756-a07d-a6be51ad6f06": {
+    "shoot": "00",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "414956be-4aa5-447f-99c0-fb6382881ff5": {
+    "shoot": "00",
+    "health": false,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "70ad7889-e1e2-4c2f-980f-28eaa02c2022": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "9046e0e3-1e70-4267-9430-3901201e8cbd": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "776324ed-a368-4994-b5f6-fd9112a10c9b": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "98282bec-aeaa-4490-ae43-0c27bed58c74": {
+    "shoot": "80",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "d0e9a8cd-ca87-42bc-bc48-8bf20975a927": {
+    "shoot": "0C",
+    "health": true,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "987b5a8d-1300-4f32-9e01-c07313b17a11": {
+    "shoot": "6B",
+    "health": true,
+    "use": null,
+    "combat": true,
+    "turn": true
+  },
+  "9aca1109-a59d-47d3-8f35-f248b70518f9": {
+    "shoot": "E7",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "b1f0dd4c-cc5d-4cdb-892c-7ad05fafad5a": {
+    "shoot": "1E",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "c9ebcfae-8c9a-4acc-8a30-da7830b32121": {
+    "shoot": "02",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "04838ed0-5989-4dc3-a9f8-f76402371a8f": {
+    "shoot": "00",
+    "health": false,
+    "use": "0000000000020000",
+    "combat": true,
+    "turn": true
+  },
+  "8706eab3-e05b-478d-833e-308379972dad": {
+    "shoot": "00",
+    "health": true,
+    "use": "0000000001020000",
+    "combat": true,
+    "turn": true
+  }
+}

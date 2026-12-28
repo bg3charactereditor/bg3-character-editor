@@ -1,0 +1,26 @@
+stats	template	icon	slot	type	proficiency	shield	armor	object	group	stack	container
+ARM_Helmet_Leather	c58a1f91-ec1b-49c8-96ab-d94d4be4b584	Item_ARM_Helmet_Leather	Helmet	Armor	LightArmor	No	Leather			0	0
+MAG_PHB_CloakOfProtection_Cloak	602f62dd-0fba-4438-ad68-b846f17ac538	Generated_MAG_PHB_CloakOfProtection_Cloak_Magic	Cloak	Armor		No	Cloth			0	0
+ARM_Gloves_Leather	8e34fd76-8b6d-48a5-89e3-942289bec31e	Item_ARM_Gloves_Leather_3	Gloves	Armor		No	None		Gloves	0	0
+ARM_Boots_Leather	969bab00-b269-46a5-a7e9-dd4887814719	Item_ARM_Boots_Leather_2	Boots	Armor		No	Leather			0	0
+GOB_DrowCommander_Amulet	338848e7-b2c6-4f97-879b-cb3439b4f959	Item_LOOT_GEN_Amulet_Necklace_B_Silver_A_1	Amulet	Armor		No	None			0	0
+MAG_PHB_Ring_Of_Protection	1352a999-76cc-46c5-a67a-26edc2011911	Item_MAG_PHB_Ring_Of_Protection	Ring	Armor		No	None			0	0
+ARM_Instrument_Lute	8f98a7e7-c773-4b58-9127-5cf79b9206e9	Item_TOOL_GEN_Music_Guitar_Lute_A	MusicalInstrument	Armor	MusicalInstrument					0	0
+BOOK_GEN_Gods_AforAzuth1	fab86448-9438-47dc-a035-1735012efda9	Item_BOOK_GEN_Book_B		Object				BookChildren		1	0
+ORI_Wyll_Infernal_Rapier	e925fb75-96a5-4634-9e0b-a239e48da115	Item_ORI_Wyll_Infernal_Rapier	Melee Main Weapon	Weapon	Rapiers;MartialWeapons					0	0
+MAG_StrongString_Longbow	13236988-83df-4bf2-8005-b4ac31f21ff4	Item_WPN_HUM_Longbow_A_1	Ranged Main Weapon	Weapon	Longbows;MartialWeapons					0	0
+MAG_Infernal_Plate_Armor	7ae705fd-1cfd-4482-a584-d2e68f9c1262	Item_MAG_Infernal_Plate_Armor	Breast	Armor		No	Plate			0	0
+MAG_Infernal_Metal_Helmet	1c198060-6b6a-41c5-82ce-a3d3c3d76404	Item_ARM_Helmet_Demon_A	Helmet	Armor		No	Plate			0	0
+MAG_Infernal_Metal_Gloves	ad219a90-ab3d-4821-8206-011293f5837b	Item_ARM_Gloves_Demon_A	Gloves	Armor		No	None		Gloves	0	0
+MAG_Infernal_Metal_Boots	bc82f909-ade5-4ada-9b94-cec7ca1d4a68	Generated_MAG_Infernal_Metal_Boots_Magic	Boots	Armor		No	Plate			0	0
+MAG_ofGreaterHealth_Amulet	5ed63342-30c9-456d-9a57-a88c8596c0c9	Item_MAG_ofGreaterHealth_Amulet	Amulet	Armor		No	None			0	0
+MAG_RiskyAttack_Ring	6fa51fb6-0c99-4e2e-bf3c-f4fe18fd64a7	Item_LOOT_GEN_Ring_E_Gold_A_1	Ring	Armor		No	None			0	0
+MAG_WYR_Hellrider_Longbow	75c90d55-c262-446d-937c-8adbef1e3e93	Item_WPN_HUM_Longbow_A_1	Ranged Main Weapon	Weapon	Longbows;MartialWeapons					0	0
+CRE_BloodOfLathander	96a35552-0c05-4df0-9974-2a8f142e4be6	Item_WPN_HUM_Sun_Mace_A	Melee Main Weapon	Weapon	Maces;SimpleWeapons					0	0
+MAG_TheBulwark_Shield	4f313dde-14bb-43a2-abdd-07b2eb38b33a	Item_MAG_TheBulwark_Shield	Melee Offhand Weapon	Armor	Shields	Yes	None			0	0
+UNI_DarkJusticiarArmor_HalfPlate	742d43ff-b74d-4cbe-9554-51773bbccdc2	Item_ARM_ChainShirt_Justiciar	Breast	Armor	MediumArmor	No	HalfPlate			0	0
+UNI_DarkJusticiar_Helmet	3523b640-e9da-4d89-b031-6ffe1d5fd3ed	Item_ARM_Helmet_Metal_Dark_Justiciar_A_Magic	Helmet	Armor	MediumArmor	No	Plate			0	0
+MAG_JusticiarArmor_Gloves	518a925b-eb77-44e7-999d-e8c195b2261d	Generated_UNI_SHA_JusticiarArmor_Gloves_Magic	Gloves	Armor		No	None		Gloves	0	0
+UNI_SHA_DarkJusticiar_Boots	e33850ba-f697-40f5-abec-2951077f2cef	Item_ARM_Boots_Metal_1	Boots	Armor	MediumArmor	No	Plate			0	0
+MAG_OfTheDevout_Amulet	1acf71e6-6bca-4d9b-9d24-739823e10723	Item_MAG_OfTheDevout_Amulet	Amulet	Armor		No	None			0	0
+MAG_Radiant_RadiatingOrb_Ring	3bd041cf-bff5-4464-9002-5c17b957b3c7	Item_LOOT_GEN_Ring_A_Simple_Gold_1	Ring	Armor		No	None			0	0

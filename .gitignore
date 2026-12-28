@@ -1,0 +1,10 @@
+bin/
+obj/
+dist/
+.avalonia-build-tasks/
+*.user
+.vs/
+BG3 Editor Backups/
+*.lsv
+*.pak
+*.loca

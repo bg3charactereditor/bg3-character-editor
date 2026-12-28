@@ -1,0 +1,3434 @@
+[
+  {
+    "Template": "69e2d2d1-3617-4f8b-8c40-3eb0ad71f521",
+    "Stats": "ALCH_Extract_AcornTruffle",
+    "DisplayName": "ALCH Extract AcornTruffle",
+    "Stackable": true,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "9a35caa4-86f4-4542-b46d-9550e815618d",
+    "Stats": "ALCH_Extract_AutumnCrocus",
+    "DisplayName": "ALCH Extract AutumnCrocus",
+    "Stackable": true,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "a31d379e-b7fa-4d2b-bf16-80347e9f4a23",
+    "Stats": "ALCH_Extract_Balsam",
+    "DisplayName": "ALCH Extract Balsam",
+    "Stackable": true,
+    "Kind": "verified-shape-02"
+  },
+  {
+    "Template": "f3f194fc-7a13-4e01-89fd-cf1cafb17297",
+    "Stats": "ALCH_Extract_BehirScales",
+    "DisplayName": "ALCH Extract BehirScales",
+    "Stackable": true,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "a9ef5d89-a2e0-49b4-b9ab-8a3b75e85a45",
+    "Stats": "ALCH_Extract_BeholderEye",
+    "DisplayName": "ALCH Extract BeholderEye",
+    "Stackable": true,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "ec632c57-bc8a-4f01-940b-b985adc58336",
+    "Stats": "ALCH_Extract_Belladonna",
+    "DisplayName": "ALCH Extract Belladonna",
+    "Stackable": true,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "60dcc511-946e-4bc0-9127-ac7fefab7df2",
+    "Stats": "ALCH_Extract_BlackOleander",
+    "DisplayName": "ALCH Extract BlackOleander",
+    "Stackable": true,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "a9023a22-3d82-414a-aefc-e29fc5ca9f67",
+    "Stats": "ALCH_Extract_Bonecap",
+    "DisplayName": "ALCH Extract Bonecap",
+    "Stackable": true,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "c838bd3d-9943-44dc-8903-35d30ae6e385",
+    "Stats": "ALCH_Extract_BullywugTrumpet",
+    "DisplayName": "ALCH Extract BullywugTrumpet",
+    "Stackable": true,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "6f7be25a-a0eb-4b98-81e6-56f35c25b2c1",
+    "Stats": "ALCH_Extract_CarrionCrawler",
+    "DisplayName": "ALCH Extract CarrionCrawler",
+    "Stackable": true,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "8fc068d8-7a56-42a6-8a48-91f0b9fbf303",
+    "Stats": "ALCH_Extract_ChasmCreeper",
+    "DisplayName": "ALCH Extract ChasmCreeper",
+    "Stackable": true,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "9047c28f-7eee-4268-94e0-9144a4864175",
+    "Stats": "ALCH_Extract_CloudGiantFinger",
+    "DisplayName": "ALCH Extract CloudGiantFinger",
+    "Stackable": true,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "ea8bc956-7834-4618-af70-0ea0c8f9ea37",
+    "Stats": "ALCH_Extract_ConstructPart",
+    "DisplayName": "ALCH Extract ConstructPart",
+    "Stackable": true,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "a2f0c692-183f-42dd-8ee5-545f18820a7e",
+    "Stats": "ALCH_Extract_CorpseRose",
+    "DisplayName": "ALCH Extract CorpseRose",
+    "Stackable": true,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "fc04bc03-be3e-4cdb-901a-f6d33a537967",
+    "Stats": "ALCH_Extract_Daggeroot",
+    "DisplayName": "ALCH Extract Daggeroot",
+    "Stackable": true,
+    "Kind": "verified-shape-02"
+  },
+  {
+    "Template": "b651dd4e-121f-4cb1-9bb0-975e07ab7df1",
+    "Stats": "ALCH_Extract_DivineBoneShard",
+    "DisplayName": "ALCH Extract DivineBoneShard",
+    "Stackable": true,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "ea7e0cc0-fe51-43b0-ba8b-4d955ec58941",
+    "Stats": "ALCH_Extract_DragonEggMushroom",
+    "DisplayName": "ALCH Extract DragonEggMushroom",
+    "Stackable": true,
+    "Kind": "verified-shape-02"
+  },
+  {
+    "Template": "8d1080b3-e1d8-4c71-9dfb-459c4600fef5",
+    "Stats": "ALCH_Extract_EagleFeather",
+    "DisplayName": "ALCH Extract EagleFeather",
+    "Stackable": true,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "290c1dbc-08e8-45dc-bfb0-f45dc5bb87e2",
+    "Stats": "ALCH_Extract_FireAmber",
+    "DisplayName": "ALCH Extract FireAmber",
+    "Stackable": true,
+    "Kind": "verified-shape-02"
+  },
+  {
+    "Template": "b00e1d1b-4421-4711-8de3-6ef15d0117b5",
+    "Stats": "ALCH_Extract_FrostSalamander",
+    "DisplayName": "ALCH Extract FrostSalamander",
+    "Stackable": true,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "5f98a738-6249-418f-b50a-e478477962a0",
+    "Stats": "ALCH_Extract_GauthEye",
+    "DisplayName": "ALCH Extract GauthEye",
+    "Stackable": true,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "75f47914-f32c-4845-876d-e152ddfc3014",
+    "Stats": "ALCH_Extract_GremishkaTail",
+    "DisplayName": "ALCH Extract GremishkaTail",
+    "Stackable": true,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "a1e2a4f8-7af0-4379-a2c2-f0ab5ee84b05",
+    "Stats": "ALCH_Extract_HillGiantFinger",
+    "DisplayName": "ALCH Extract HillGiantFinger",
+    "Stackable": true,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "c5e1a9c9-a691-494b-ae3d-d290198b3f6d",
+    "Stats": "ALCH_Extract_HookHorrorClaw",
+    "DisplayName": "ALCH Extract HookHorrorClaw",
+    "Stackable": true,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "eb9ac491-ef6b-4163-9819-b91d11a7d6f2",
+    "Stats": "ALCH_Extract_HyenaEar",
+    "DisplayName": "ALCH Extract HyenaEar",
+    "Stackable": true,
+    "Kind": "verified-shape-02"
+  },
+  {
+    "Template": "e922193d-916c-4f70-9ec6-15e29e6f5314",
+    "Stats": "ALCH_Extract_IceMephitHeart",
+    "DisplayName": "ALCH Extract IceMephitHeart",
+    "Stackable": true,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "3bb0fa56-00e5-4a22-b6d5-641d7fd811d3",
+    "Stats": "ALCH_Extract_ImpPatagium",
+    "DisplayName": "ALCH Extract ImpPatagium",
+    "Stackable": true,
+    "Kind": "verified-shape-02"
+  },
+  {
+    "Template": "10db3d0b-b798-471f-81b6-58395adff3fa",
+    "Stats": "ALCH_Extract_IntellectDevourer",
+    "DisplayName": "ALCH Extract IntellectDevourer",
+    "Stackable": true,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "4ee2434e-ca76-4e96-926b-49f7a20004c3",
+    "Stats": "ALCH_Extract_KiRinHair",
+    "DisplayName": "ALCH Extract KiRinHair",
+    "Stackable": true,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "bde5ba94-db83-4855-adcb-ba585416d37f",
+    "Stats": "ALCH_Extract_Laculite",
+    "DisplayName": "ALCH Extract Laculite",
+    "Stackable": true,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "b342d1bf-2c36-40e4-bd29-1d5b7fb25c5a",
+    "Stats": "ALCH_Extract_LolthsCandle",
+    "DisplayName": "ALCH Extract LolthsCandle",
+    "Stackable": true,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "e30f5da5-3195-4105-84de-4054f48e2ec2",
+    "Stats": "ALCH_Extract_MagmaMephitHeart",
+    "DisplayName": "ALCH Extract MagmaMephitHeart",
+    "Stackable": true,
+    "Kind": "verified-shape-02"
+  },
+  {
+    "Template": "d08620da-0fa0-413a-88e7-631f901c568e",
+    "Stats": "ALCH_Extract_Mergrass",
+    "DisplayName": "ALCH Extract Mergrass",
+    "Stackable": true,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "081204a7-83e3-4d8d-8609-cb70008d8736",
+    "Stats": "ALCH_Extract_MudMephitWing",
+    "DisplayName": "ALCH Extract MudMephitWing",
+    "Stackable": true,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "b707f039-af1d-456d-a606-1604f1d776c1",
+    "Stats": "ALCH_Extract_Mugwort",
+    "DisplayName": "ALCH Extract Mugwort",
+    "Stackable": true,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "824f8096-3bcd-4c2e-aff7-3aa07c396ae1",
+    "Stats": "ALCH_Extract_MyconidSpore_Haste",
+    "DisplayName": "ALCH Extract MyconidSpore Haste",
+    "Stackable": true,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "921111eb-7ae5-466f-b9ff-4ad66ffcc2d6",
+    "Stats": "ALCH_Extract_MyconidSpore_Poison",
+    "DisplayName": "ALCH Extract MyconidSpore Poison",
+    "Stackable": true,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "83b2f9b8-9f69-41c3-a2b8-d3b34fea9f33",
+    "Stats": "ALCH_Extract_Nightlight",
+    "DisplayName": "ALCH Extract Nightlight",
+    "Stackable": true,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "4416dcc3-c469-4e59-90db-ba9a3ac05846",
+    "Stats": "ALCH_Extract_NightOrchid",
+    "DisplayName": "ALCH Extract NightOrchid",
+    "Stackable": true,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "b2730900-61b4-4ffe-9fbe-c77f128d7f17",
+    "Stats": "ALCH_Extract_NothicEye",
+    "DisplayName": "ALCH Extract NothicEye",
+    "Stackable": true,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "d0886ef5-a9a3-4e2a-af6c-753f757dce6a",
+    "Stats": "ALCH_Extract_OchreJellySlime",
+    "DisplayName": "ALCH Extract OchreJellySlime",
+    "Stackable": true,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "a85d14c0-7144-49bd-8664-b24ba4ef0fff",
+    "Stats": "ALCH_Extract_PegasusFeather",
+    "DisplayName": "ALCH Extract PegasusFeather",
+    "Stackable": true,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "36e1bfca-e983-458c-8eb7-597af32f7644",
+    "Stats": "ALCH_Extract_PlanetarFeather",
+    "DisplayName": "ALCH Extract PlanetarFeather",
+    "Stackable": true,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "73b78376-2690-4f14-bc68-e1f52a9004b1",
+    "Stats": "ALCH_Extract_PurpleWorm",
+    "DisplayName": "ALCH Extract PurpleWorm",
+    "Stackable": true,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "3b31efae-7361-4ccc-a9e3-bf8b82e9f36d",
+    "Stats": "ALCH_Extract_RegenerationPreventionGrenade",
+    "DisplayName": "ALCH Extract RegenerationPreventionGrenade",
+    "Stackable": true,
+    "Kind": "verified-shape-02"
+  },
+  {
+    "Template": "d85f7014-8063-4eaa-a904-f51cbf59cff6",
+    "Stats": "ALCH_Extract_RoguesMorsel",
+    "DisplayName": "ALCH Extract RoguesMorsel",
+    "Stackable": true,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "8994ae94-f6a4-479f-9dbd-75b6913a3a0e",
+    "Stats": "ALCH_Extract_ScryingEye",
+    "DisplayName": "ALCH Extract ScryingEye",
+    "Stackable": true,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "a602b074-9743-4ef8-b9ed-e8ba9aa68949",
+    "Stats": "ALCH_Extract_Shadowcursed",
+    "DisplayName": "ALCH Extract Shadowcursed",
+    "Stackable": true,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "a6015724-3ee4-4398-b157-a33b1024a7d4",
+    "Stats": "ALCH_Extract_ShadowrootSac",
+    "DisplayName": "ALCH Extract ShadowrootSac",
+    "Stackable": true,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "09bf68c6-db55-4405-b6dd-ba2d9a38e1ca",
+    "Stats": "ALCH_Extract_SnakeFang",
+    "DisplayName": "ALCH Extract SnakeFang",
+    "Stackable": true,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "1d4227ab-0f38-48fe-bee0-e15b0118fc55",
+    "Stats": "ALCH_Extract_SpiderGland",
+    "DisplayName": "ALCH Extract SpiderGland",
+    "Stackable": true,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "8f392687-af6e-491d-891f-0c3e6627a7c5",
+    "Stats": "ALCH_Extract_SwarmingToadstool",
+    "DisplayName": "ALCH Extract SwarmingToadstool",
+    "Stackable": true,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "c335c7b7-7495-48ec-b1cb-b2218e1dc6f3",
+    "Stats": "ALCH_Extract_SylvanStone",
+    "DisplayName": "ALCH Extract SylvanStone",
+    "Stackable": true,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "50b5475a-7f63-45d5-8158-6cdc8c6de31c",
+    "Stats": "ALCH_Extract_TongueOfMadness",
+    "DisplayName": "ALCH Extract TongueOfMadness",
+    "Stackable": true,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "cecf2e17-8922-45b7-8841-f49415b9a688",
+    "Stats": "ALCH_Extract_UnicornHorn",
+    "DisplayName": "ALCH Extract UnicornHorn",
+    "Stackable": true,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "79eba88f-c3a8-481a-84e3-304354b6725c",
+    "Stats": "ALCH_Extract_ViridianCrystal",
+    "DisplayName": "ALCH Extract ViridianCrystal",
+    "Stackable": true,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "8d9e5180-6120-45a5-a464-7b9a461a4343",
+    "Stats": "ALCH_Extract_Weavemoss",
+    "DisplayName": "ALCH Extract Weavemoss",
+    "Stackable": true,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "95356040-914c-4efa-8e5c-6555ce56db50",
+    "Stats": "ALCH_Extract_Wispweed",
+    "DisplayName": "ALCH Extract Wispweed",
+    "Stackable": true,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "19d0c788-596c-4893-ac4a-bd609ed69753",
+    "Stats": "ALCH_Extract_WoodBark",
+    "DisplayName": "ALCH Extract WoodBark",
+    "Stackable": true,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "314a234e-549d-41c0-992a-5a3765215eec",
+    "Stats": "ALCH_Extract_WorgFang",
+    "DisplayName": "ALCH Extract WorgFang",
+    "Stackable": true,
+    "Kind": "verified-shape-02"
+  },
+  {
+    "Template": "13aa0c56-538e-4a7c-a4d1-115e2704a274",
+    "Stats": "ALCH_Extract_WyvernStinger",
+    "DisplayName": "ALCH Extract WyvernStinger",
+    "Stackable": true,
+    "Kind": "verified-shape-02"
+  },
+  {
+    "Template": "36e2ac7a-5799-4949-8cc6-0d9ea1818dbe",
+    "Stats": "ALCH_Extract_XornScales",
+    "DisplayName": "ALCH Extract XornScales",
+    "Stackable": true,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "fdf1889d-ae81-43a9-8848-74c6edea2b37",
+    "Stats": "ALCH_Extract_YellowMuskCreeper",
+    "DisplayName": "ALCH Extract YellowMuskCreeper",
+    "Stackable": true,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "0970e30e-f26a-4050-9f48-13923163d7b9",
+    "Stats": "ALCH_Ingredient_Loot_BehirScales",
+    "DisplayName": "ALCH Ingredient Loot BehirScales",
+    "Stackable": true,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "001f36eb-a95b-455c-9fb7-ed6ae5f071b8",
+    "Stats": "ALCH_Ingredient_Loot_FireAmber",
+    "DisplayName": "ALCH Ingredient Loot FireAmber",
+    "Stackable": true,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "3383e241-4d1c-41ad-bc81-fc548fa9062d",
+    "Stats": "ALCH_Solution_Oil_AttackBuff",
+    "DisplayName": "ALCH Solution Oil AttackBuff",
+    "Stackable": true,
+    "Kind": "verified-shape-03"
+  },
+  {
+    "Template": "3e4ce3e8-fbae-4e78-9198-e4c15485a928",
+    "Stats": "ALCH_Solution_Oil_Frost",
+    "DisplayName": "ALCH Solution Oil Frost",
+    "Stackable": true,
+    "Kind": "verified-shape-03"
+  },
+  {
+    "Template": "01985597-fceb-47d1-93ae-9cc9928ed9e7",
+    "Stats": "ALCH_Solution_Oil_Reduce",
+    "DisplayName": "ALCH Solution Oil Reduce",
+    "Stackable": true,
+    "Kind": "verified-shape-03"
+  },
+  {
+    "Template": "bd118cc0-eb90-412d-8229-6749f42df5c6",
+    "Stats": "ALCH_Solution_Oil_RemoveResistanceFire",
+    "DisplayName": "ALCH Solution Oil RemoveResistanceFire",
+    "Stackable": true,
+    "Kind": "verified-shape-03"
+  },
+  {
+    "Template": "e4f7cb7f-1cb3-411b-b078-f4ac25b750a8",
+    "Stats": "ALCH_Solution_Oil_Wizardsbane",
+    "DisplayName": "ALCH Solution Oil Wizardsbane",
+    "Stackable": true,
+    "Kind": "verified-shape-03"
+  },
+  {
+    "Template": "f3b79dc6-aa5e-46a9-828e-6f6ce0021c48",
+    "Stats": "OBJ_Amethyst",
+    "DisplayName": "Amethyst",
+    "Stackable": false,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "179c4e2f-a568-40be-b9c6-25c2541aeb12",
+    "Stats": "ARM_Amulet",
+    "DisplayName": "Amulet",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "a06c5fe3-3149-4972-8ca0-b584a461d57c",
+    "Stats": "ARM_Amulet",
+    "DisplayName": "Amulet",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "b0a0af0b-6642-4713-b884-6e09fd79d2c9",
+    "Stats": "ARM_Amulet",
+    "DisplayName": "Amulet",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "b5382ac4-4055-4acf-b3fe-9c20d54957f9",
+    "Stats": "ARM_Amulet",
+    "DisplayName": "Amulet",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "fa28af9d-f179-4eeb-9780-a4cde893ac1f",
+    "Stats": "ARM_Amulet",
+    "DisplayName": "Amulet",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "9a142fae-bcea-4e88-a407-16d3b27468b9",
+    "Stats": "OBJ_ArrowOfFire",
+    "DisplayName": "ArrowOfFire",
+    "Stackable": true,
+    "Kind": "",
+    "Icon": "Item_ARR_Arrow_Of_Fire",
+    "Slot": "",
+    "StatsType": "Object"
+  },
+  {
+    "Template": "ee5d2d95-7451-4c4e-b58e-6c211e7fc96b",
+    "Stats": "OBJ_AssassinsBlood",
+    "DisplayName": "AssassinsBlood",
+    "Stackable": false,
+    "Kind": "verified-shape-24"
+  },
+  {
+    "Template": "47805d79-88f1-4933-86eb-f78f67cbc33f",
+    "Stats": "OBJ_Backpack",
+    "DisplayName": "Backpack",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "",
+    "Slot": "",
+    "StatsType": "Object"
+  },
+  {
+    "Template": "efcb70b7-868b-4214-968a-e23f6ad586bc",
+    "Stats": "OBJ_Backpack_CampSupplies",
+    "DisplayName": "Backpack CampSupplies",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "",
+    "Slot": "",
+    "StatsType": "Object"
+  },
+  {
+    "Template": "b7543ff4-5010-4c01-9bcd-4da1047aebfc",
+    "Stats": "OBJ_Bag_AlchemyPouch",
+    "DisplayName": "Bag AlchemyPouch",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "",
+    "Slot": "",
+    "StatsType": "Object"
+  },
+  {
+    "Template": "a086b825-8f17-4f0e-855b-178f8cdc515a",
+    "Stats": "WPN_Battleaxe",
+    "DisplayName": "Battleaxe",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "",
+    "Slot": "Melee Main Weapon",
+    "StatsType": "Weapon"
+  },
+  {
+    "Template": "0e38339f-bf26-4218-95ba-a80fd3b5cb0e",
+    "Stats": "OBJ_BodyPart_Generic_Head",
+    "DisplayName": "BodyPart Generic Head",
+    "Stackable": false,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "33483035-c9ee-497c-8e05-e2150021946a",
+    "Stats": "OBJ_BodyPart_Generic_Head",
+    "DisplayName": "BodyPart Generic Head",
+    "Stackable": false,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "55249c82-7b97-4f8b-8fc2-ba0053aa6621",
+    "Stats": "OBJ_BodyPart_Generic_Head",
+    "DisplayName": "BodyPart Generic Head",
+    "Stackable": false,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "5fe3fe62-3b1c-4cb2-aaed-5b3381ff5c8d",
+    "Stats": "OBJ_BodyPart_Generic_Head",
+    "DisplayName": "BodyPart Generic Head",
+    "Stackable": false,
+    "Kind": "verified-shape-04"
+  },
+  {
+    "Template": "6acd3cfa-3dcc-4b42-ad25-ca898ce237f7",
+    "Stats": "OBJ_BodyPart_Generic_Head",
+    "DisplayName": "BodyPart Generic Head",
+    "Stackable": false,
+    "Kind": "verified-shape-04"
+  },
+  {
+    "Template": "784843e5-e89a-4ffb-a556-417ba2018287",
+    "Stats": "OBJ_BodyPart_Generic_Head",
+    "DisplayName": "BodyPart Generic Head",
+    "Stackable": false,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "78f9c440-f21b-49ef-b800-4419640ea63f",
+    "Stats": "OBJ_BodyPart_Generic_Head",
+    "DisplayName": "BodyPart Generic Head",
+    "Stackable": false,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "b9b087a8-0cb8-4e65-ba26-5c6469ad4669",
+    "Stats": "OBJ_BodyPart_Generic_Leg",
+    "DisplayName": "BodyPart Generic Leg",
+    "Stackable": false,
+    "Kind": "verified-shape-06"
+  },
+  {
+    "Template": "c554df25-a6dd-4a30-b99d-27ae556dfe41",
+    "Stats": "OBJ_BodyPart_Generic_Leg",
+    "DisplayName": "BodyPart Generic Leg",
+    "Stackable": false,
+    "Kind": "verified-shape-06"
+  },
+  {
+    "Template": "d888727b-07cb-482b-84a6-70757ddfcf77",
+    "Stats": "OBJ_BodyPart_Generic_Leg",
+    "DisplayName": "BodyPart Generic Leg",
+    "Stackable": false,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "506b9031-008b-400e-8102-ef6ef7dbc23f",
+    "Stats": "OBJ_BodyPart_Generic_Torso",
+    "DisplayName": "BodyPart Generic Torso",
+    "Stackable": false,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "09d63912-2a69-499e-9497-dc832487e426",
+    "Stats": "OBJ_Book",
+    "DisplayName": "Book",
+    "Stackable": false,
+    "Kind": "verified-book"
+  },
+  {
+    "Template": "0c356479-9f2c-413c-8fed-cab3a6fae19b",
+    "Stats": "OBJ_Book",
+    "DisplayName": "Book",
+    "Stackable": false,
+    "Kind": "verified-book"
+  },
+  {
+    "Template": "337f4251-92a6-4adf-9dd6-23280e69d1fc",
+    "Stats": "OBJ_Book",
+    "DisplayName": "Book",
+    "Stackable": false,
+    "Kind": "verified-book"
+  },
+  {
+    "Template": "5279460a-2021-408f-b82d-593478ce3cde",
+    "Stats": "OBJ_Book",
+    "DisplayName": "Book",
+    "Stackable": false,
+    "Kind": "verified-book"
+  },
+  {
+    "Template": "9be43b61-6cd4-42d7-ad3b-a7febcd68bfc",
+    "Stats": "OBJ_Book",
+    "DisplayName": "Book",
+    "Stackable": false,
+    "Kind": "verified-book"
+  },
+  {
+    "Template": "9fb3fddb-fa52-40cd-9be4-c17eebc86b8b",
+    "Stats": "OBJ_Book",
+    "DisplayName": "Book",
+    "Stackable": false,
+    "Kind": "verified-book"
+  },
+  {
+    "Template": "b4d60093-28b0-4076-b2f4-c7c3d3aa9d50",
+    "Stats": "OBJ_Book",
+    "DisplayName": "Book",
+    "Stackable": false,
+    "Kind": "verified-book"
+  },
+  {
+    "Template": "fab86448-9438-47dc-a035-1735012efda9",
+    "Stats": "BOOK_GEN_Gods_AforAzuth1",
+    "DisplayName": "BOOK GEN Gods AforAzuth1",
+    "Stackable": true,
+    "Kind": "",
+    "Icon": "Item_BOOK_GEN_Book_B",
+    "Slot": "",
+    "StatsType": "Object"
+  },
+  {
+    "Template": "969bab00-b269-46a5-a7e9-dd4887814719",
+    "Stats": "ARM_Boots_Leather",
+    "DisplayName": "Boots Leather",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "Item_ARM_Boots_Leather_2",
+    "Slot": "Boots",
+    "StatsType": "Armor"
+  },
+  {
+    "Template": "f369f4fa-2da7-4693-a147-16cfaf02bca5",
+    "Stats": "ARM_Camp_Body",
+    "DisplayName": "Camp Body",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "",
+    "Slot": "VanityBody",
+    "StatsType": "Armor"
+  },
+  {
+    "Template": "398e7328-ce90-4c02-94a2-93341fac499a",
+    "Stats": "OBJ_Camp_Pack",
+    "DisplayName": "Camp Pack",
+    "Stackable": true,
+    "Kind": "",
+    "Icon": "Item_LOOT_Camp_Pack",
+    "Slot": "",
+    "StatsType": "Object"
+  },
+  {
+    "Template": "5272e57c-7ea0-4bda-aac5-449304f4f011",
+    "Stats": "ARM_Camp_Shoes_E",
+    "DisplayName": "Camp Shoes E",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "16a8aee6-568c-458e-b006-cb3344cac4fb",
+    "Stats": "ARM_Camp_Shoes_F",
+    "DisplayName": "Camp Shoes F",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "212bf756-b237-4ede-9c67-e871fd60e788",
+    "Stats": "ARM_Camp_Shoes_Laezel",
+    "DisplayName": "Camp Shoes Laezel",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "8b5fb90f-f957-4a1a-b8eb-2baff0c3b40b",
+    "Stats": "CHA_OutpostJewelry",
+    "DisplayName": "CHA OutpostJewelry",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "b973e3cb-c18d-4514-ba01-ebcabbf26968",
+    "Stats": "ARM_ChainMail_Body",
+    "DisplayName": "ChainMail Body",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "",
+    "Slot": "Breast",
+    "StatsType": "Armor"
+  },
+  {
+    "Template": "28373d60-893f-411c-a029-35c31665c821",
+    "Stats": "WPN_Club",
+    "DisplayName": "Club",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "d9c87013-1f41-4c17-b71d-f353ec0d64e8",
+    "Stats": "WPN_Club",
+    "DisplayName": "Club",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "Item_WPN_HUM_Club_A_0",
+    "Slot": "Melee Main Weapon",
+    "StatsType": "Weapon"
+  },
+  {
+    "Template": "e8bbe73a-e1dc-4d2e-910f-318db7aee382",
+    "Stats": "CONS_FOOD_Fruit_Apple",
+    "DisplayName": "CONS FOOD Fruit Apple",
+    "Stackable": true,
+    "Kind": "",
+    "Icon": "Item_CONS_FOOD_Fruit_Apple_A",
+    "Slot": "",
+    "StatsType": "Object"
+  },
+  {
+    "Template": "96a35552-0c05-4df0-9974-2a8f142e4be6",
+    "Stats": "CRE_BloodOfLathander",
+    "DisplayName": "CRE BloodOfLathander",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "Item_WPN_HUM_Sun_Mace_A",
+    "Slot": "Melee Main Weapon",
+    "StatsType": "Weapon"
+  },
+  {
+    "Template": "3462aa18-bb93-403c-b28d-9841c147787f",
+    "Stats": "CRE_Hatchery_AcidPoisonImmunity_Boots",
+    "DisplayName": "CRE Hatchery AcidPoisonImmunity Boots",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "4977e2b7-7b0b-4a8e-8452-55d5ddb1789d",
+    "Stats": "OBJ_CrownController_Ketheric",
+    "DisplayName": "CrownController Ketheric",
+    "Stackable": false,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "59525fac-387c-4c24-8f19-ef817940273c",
+    "Stats": "OBJ_CrownController_Ketheric",
+    "DisplayName": "CrownController Ketheric",
+    "Stackable": false,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "5c90f6c2-80ef-4640-9fbb-aa89fb89ba43",
+    "Stats": "OBJ_CrownController_Ketheric",
+    "DisplayName": "CrownController Ketheric",
+    "Stackable": false,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "6f02fb92-21da-439b-a00c-ed9888aa5f0e",
+    "Stats": "OBJ_CrownController_Ketheric",
+    "DisplayName": "CrownController Ketheric",
+    "Stackable": false,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "91dcff74-81db-4d14-9242-7f38c3f6b011",
+    "Stats": "OBJ_CrownController_Ketheric",
+    "DisplayName": "CrownController Ketheric",
+    "Stackable": false,
+    "Kind": "verified-shape-04"
+  },
+  {
+    "Template": "99d576b9-46b5-4da6-b9c4-197d17c668a4",
+    "Stats": "OBJ_CrownController_Ketheric",
+    "DisplayName": "CrownController Ketheric",
+    "Stackable": false,
+    "Kind": "verified-shape-04"
+  },
+  {
+    "Template": "bbf64afc-a02d-4186-a3be-d6579735c018",
+    "Stats": "OBJ_CrownController_Ketheric",
+    "DisplayName": "CrownController Ketheric",
+    "Stackable": false,
+    "Kind": "verified-shape-04"
+  },
+  {
+    "Template": "3d01cf80-2d13-4225-a520-6558a7f407cd",
+    "Stats": "WPN_Dagger",
+    "DisplayName": "Dagger",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "569b0f3d-abcd-4b01-aaf0-979091288163",
+    "Stats": "WPN_Dagger",
+    "DisplayName": "Dagger",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "",
+    "Slot": "Melee Main Weapon",
+    "StatsType": "Weapon"
+  },
+  {
+    "Template": "be745c7b-f5a0-48cb-a7bd-3b7713f6e702",
+    "Stats": "DEN_Arabella_Locket",
+    "DisplayName": "DEN Arabella Locket",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "520d3f36-af72-4385-89af-f585c8edc9cf",
+    "Stats": "DEN_CapturedGoblin_MurderDagger",
+    "DisplayName": "DEN CapturedGoblin MurderDagger",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "d22e2679-aff0-4244-9ed2-7aac981b82cf",
+    "Stats": "DEN_RaidingParty_GoblinCaptain_Gloves",
+    "DisplayName": "DEN RaidingParty GoblinCaptain Gloves",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "0b1aa718-fe45-4e4c-8811-ced51c581075",
+    "Stats": "OBJ_FireBottle",
+    "DisplayName": "FireBottle",
+    "Stackable": true,
+    "Kind": "",
+    "Icon": "Item_GRN_FireFlask_A",
+    "Slot": "",
+    "StatsType": "Object"
+  },
+  {
+    "Template": "9eadef92-5dd0-408e-9b55-1cf791cafe9d",
+    "Stats": "WPN_Flail",
+    "DisplayName": "Flail",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "",
+    "Slot": "Melee Main Weapon",
+    "StatsType": "Weapon"
+  },
+  {
+    "Template": "0c44ae4e-4ac9-45fd-bf01-4407213036bb",
+    "Stats": "FOR_DangerousBook",
+    "DisplayName": "FOR DangerousBook",
+    "Stackable": false,
+    "Kind": "verified-book"
+  },
+  {
+    "Template": "215dc202-2b77-4825-b6d1-c72954f6394a",
+    "Stats": "FOR_DangerousBook",
+    "DisplayName": "FOR DangerousBook",
+    "Stackable": false,
+    "Kind": "verified-shape-05"
+  },
+  {
+    "Template": "35a4fb2e-fdf2-40d0-98a0-a0a67a37248b",
+    "Stats": "FOR_DangerousBook",
+    "DisplayName": "FOR DangerousBook",
+    "Stackable": false,
+    "Kind": "verified-book"
+  },
+  {
+    "Template": "79f752d4-1680-4eaa-acfa-1c92c9b9477b",
+    "Stats": "FOR_DangerousBook",
+    "DisplayName": "FOR DangerousBook",
+    "Stackable": false,
+    "Kind": "verified-shape-05"
+  },
+  {
+    "Template": "87918b9b-8551-476b-8544-68a2a3ce9e2e",
+    "Stats": "FOR_DangerousBook",
+    "DisplayName": "FOR DangerousBook",
+    "Stackable": false,
+    "Kind": "verified-book"
+  },
+  {
+    "Template": "e0b3e78b-102e-4f2a-92dd-c66bc1533824",
+    "Stats": "FOR_DangerousBook",
+    "DisplayName": "FOR DangerousBook",
+    "Stackable": false,
+    "Kind": "verified-book"
+  },
+  {
+    "Template": "f2a13db1-1dd7-4b5e-9d22-549d4cb803c6",
+    "Stats": "FOR_DangerousBook",
+    "DisplayName": "FOR DangerousBook",
+    "Stackable": false,
+    "Kind": "verified-book"
+  },
+  {
+    "Template": "feecea9b-c091-46fd-9795-738e9c0e3019",
+    "Stats": "FOR_DangerousBook",
+    "DisplayName": "FOR DangerousBook",
+    "Stackable": false,
+    "Kind": "verified-shape-05"
+  },
+  {
+    "Template": "ac9145d1-31d0-4aa3-8755-62cc85dad22b",
+    "Stats": "FOR_NightWalkers",
+    "DisplayName": "FOR NightWalkers",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "8f4876f1-44d9-4bb8-802e-907c6b0a0dba",
+    "Stats": "FOR_OgresForHire_HeadbandOfIntellect",
+    "DisplayName": "FOR OgresForHire HeadbandOfIntellect",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "1a36a3e0-5a03-4736-9869-5f98fe76b524",
+    "Stats": "OBJ_GenericImmutableObject",
+    "DisplayName": "GenericImmutableObject",
+    "Stackable": false,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "e8b3a769-151d-4224-829e-36748bb18890",
+    "Stats": "OBJ_GenericLootItem",
+    "DisplayName": "GenericLootItem",
+    "Stackable": false,
+    "Kind": "verified-shape-23"
+  },
+  {
+    "Template": "0cccc96d-ad0e-4329-8079-c0c9a35ced59",
+    "Stats": "OBJ_GenericLootItem",
+    "DisplayName": "GenericLootItem",
+    "Stackable": false,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "0ce43ef6-7ff1-4c26-b38d-5c72f5494c2b",
+    "Stats": "OBJ_GenericLootItem",
+    "DisplayName": "GenericLootItem",
+    "Stackable": false,
+    "Kind": "verified-shape-01"
+  },
+  {
+    "Template": "0ecfe9e6-f7f9-45a4-89b0-1db1ed8e8c56",
+    "Stats": "OBJ_GenericLootItem",
+    "DisplayName": "GenericLootItem",
+    "Stackable": false,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "1607a9fb-99b8-4790-8afd-a7a16ebe1af7",
+    "Stats": "OBJ_GenericLootItem",
+    "DisplayName": "GenericLootItem",
+    "Stackable": false,
+    "Kind": "verified-shape-01"
+  },
+  {
+    "Template": "196d2a3c-0d12-4930-bff1-e6244b0ecb2e",
+    "Stats": "OBJ_GenericLootItem",
+    "DisplayName": "GenericLootItem",
+    "Stackable": false,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "2e93b9cc-f5a1-4520-be74-4ca8e99484bf",
+    "Stats": "OBJ_GenericLootItem",
+    "DisplayName": "GenericLootItem",
+    "Stackable": false,
+    "Kind": "verified-shape-01"
+  },
+  {
+    "Template": "4a82e6f2-839f-434e-addf-b07dd1578194",
+    "Stats": "OBJ_GenericLootItem",
+    "DisplayName": "GenericLootItem",
+    "Stackable": false,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "a313a568-9b27-4b94-8ad8-50fcc374179f",
+    "Stats": "OBJ_GenericLootItem",
+    "DisplayName": "GenericLootItem",
+    "Stackable": false,
+    "Kind": "verified-shape-08"
+  },
+  {
+    "Template": "a8243e08-714a-4dcc-b995-aee56669c3dc",
+    "Stats": "OBJ_GenericLootItem",
+    "DisplayName": "GenericLootItem",
+    "Stackable": false,
+    "Kind": "verified-shape-04"
+  },
+  {
+    "Template": "bdcee896-e7bd-484f-8818-44a68749db1c",
+    "Stats": "OBJ_GenericLootItem",
+    "DisplayName": "GenericLootItem",
+    "Stackable": false,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "c115ee19-9281-41cb-b2a4-28e2e81696ba",
+    "Stats": "OBJ_GenericLootItem",
+    "DisplayName": "GenericLootItem",
+    "Stackable": false,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "d76b561b-4122-4f98-bae4-06691f804046",
+    "Stats": "OBJ_GenericLootItem",
+    "DisplayName": "GenericLootItem",
+    "Stackable": false,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "da726b8f-ebdf-4b56-8f1f-17139ac6a578",
+    "Stats": "OBJ_GenericLootItem",
+    "DisplayName": "GenericLootItem",
+    "Stackable": false,
+    "Kind": "verified-shape-01"
+  },
+  {
+    "Template": "dbc5b484-26d6-41f3-bd50-dc74b8f9cc9b",
+    "Stats": "OBJ_GenericLootItem",
+    "DisplayName": "GenericLootItem",
+    "Stackable": false,
+    "Kind": "verified-shape-15"
+  },
+  {
+    "Template": "e35c066c-00ac-41dd-8e78-a836f0da91c9",
+    "Stats": "OBJ_GenericLootItem",
+    "DisplayName": "GenericLootItem",
+    "Stackable": false,
+    "Kind": "verified-shape-08"
+  },
+  {
+    "Template": "2e40240b-77d3-400b-bd6a-caff66a85833",
+    "Stats": "OBJ_GenericLootItem",
+    "DisplayName": "GenericLootItem",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "",
+    "Slot": "",
+    "StatsType": "Object"
+  },
+  {
+    "Template": "1c14fa1e-ca83-4f38-8d25-8e9104c84109",
+    "Stats": "OBJ_GithyankiEgg",
+    "DisplayName": "GithyankiEgg",
+    "Stackable": false,
+    "Kind": "verified-shape-16"
+  },
+  {
+    "Template": "99f3b2d9-e03d-4cd5-9a67-5435a95682da",
+    "Stats": "WPN_Glaive",
+    "DisplayName": "Glaive",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "",
+    "Slot": "Melee Main Weapon",
+    "StatsType": "Weapon"
+  },
+  {
+    "Template": "369c04b5-992b-4bde-8451-1eac0a3376ea",
+    "Stats": "GLO_CursedIronFlask",
+    "DisplayName": "GLO CursedIronFlask",
+    "Stackable": false,
+    "Kind": "verified-shape-12"
+  },
+  {
+    "Template": "8e34fd76-8b6d-48a5-89e3-942289bec31e",
+    "Stats": "ARM_Gloves_Leather",
+    "DisplayName": "Gloves Leather",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "Item_ARM_Gloves_Leather_3",
+    "Slot": "Gloves",
+    "StatsType": "Armor"
+  },
+  {
+    "Template": "338848e7-b2c6-4f97-879b-cb3439b4f959",
+    "Stats": "GOB_DrowCommander_Amulet",
+    "DisplayName": "GOB DrowCommander Amulet",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "Item_LOOT_GEN_Amulet_Necklace_B_Silver_A_1",
+    "Slot": "Amulet",
+    "StatsType": "Armor"
+  },
+  {
+    "Template": "1c3c9c74-34a1-4685-989e-410dc080be6f",
+    "Stats": "OBJ_GoldPile",
+    "DisplayName": "GoldPile",
+    "Stackable": true,
+    "Kind": "",
+    "Icon": "Item_LOOT_COINS_Gold_Pile_Small_A",
+    "Slot": "",
+    "StatsType": "Object"
+  },
+  {
+    "Template": "d5712e24-ce9e-42ce-8fad-6e049b62c28c",
+    "Stats": "WPN_Greataxe",
+    "DisplayName": "Greataxe",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "",
+    "Slot": "Melee Main Weapon",
+    "StatsType": "Weapon"
+  },
+  {
+    "Template": "19ce6720-03b6-4d22-bf35-4963b510d1da",
+    "Stats": "WPN_Greatclub",
+    "DisplayName": "Greatclub",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "",
+    "Slot": "Melee Main Weapon",
+    "StatsType": "Weapon"
+  },
+  {
+    "Template": "ecfb9f69-5bc3-402e-acd8-c91d57e28403",
+    "Stats": "WPN_Greatsword",
+    "DisplayName": "Greatsword",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "",
+    "Slot": "Melee Main Weapon",
+    "StatsType": "Weapon"
+  },
+  {
+    "Template": "139a436b-120a-413e-a36e-c0e2c970439c",
+    "Stats": "HAG_HagsRing",
+    "DisplayName": "HAG HagsRing",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "a46558fe-54a8-4720-a12e-7470e072a9d7",
+    "Stats": "HAG_Lost_Time",
+    "DisplayName": "HAG Lost Time",
+    "Stackable": false,
+    "Kind": "verified-shape-09"
+  },
+  {
+    "Template": "6d02f3e8-9c0e-49ce-993e-035e433d02b2",
+    "Stats": "ARM_HAG_Phylactery",
+    "DisplayName": "HAG Phylactery",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "2a507888-cf2b-425a-8920-dc0ca35cfa2e",
+    "Stats": "HAG_Wilted_Dreams",
+    "DisplayName": "HAG Wilted Dreams",
+    "Stackable": false,
+    "Kind": "verified-shape-09"
+  },
+  {
+    "Template": "f928a70d-5b23-4605-9cae-5342f9ed206e",
+    "Stats": "WPN_Halberd",
+    "DisplayName": "Halberd",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "",
+    "Slot": "Melee Main Weapon",
+    "StatsType": "Weapon"
+  },
+  {
+    "Template": "46b64a36-8446-45bd-98e8-ee81e3136baa",
+    "Stats": "WPN_Handaxe",
+    "DisplayName": "Handaxe",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "",
+    "Slot": "Melee Main Weapon",
+    "StatsType": "Weapon"
+  },
+  {
+    "Template": "a5d843ab-c3af-4e60-a925-bb2e15828938",
+    "Stats": "WPN_HandCrossbow",
+    "DisplayName": "HandCrossbow",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "",
+    "Slot": "Ranged Main Weapon",
+    "StatsType": "Weapon"
+  },
+  {
+    "Template": "8779b30f-dc6f-4264-b7af-9dc0eff51bb0",
+    "Stats": "ARM_HeadbandOfIntellect",
+    "DisplayName": "HeadbandOfIntellect",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "04622e3d-5b3f-4f2c-a0db-513a717d911f",
+    "Stats": "WPN_HeavyCrossbow",
+    "DisplayName": "HeavyCrossbow",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "",
+    "Slot": "Ranged Main Weapon",
+    "StatsType": "Weapon"
+  },
+  {
+    "Template": "c58a1f91-ec1b-49c8-96ab-d94d4be4b584",
+    "Stats": "ARM_Helmet_Leather",
+    "DisplayName": "Helmet Leather",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "Item_ARM_Helmet_Leather",
+    "Slot": "Helmet",
+    "StatsType": "Armor"
+  },
+  {
+    "Template": "8f98a7e7-c773-4b58-9127-5cf79b9206e9",
+    "Stats": "ARM_Instrument_Lute",
+    "DisplayName": "Instrument Lute",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "Item_TOOL_GEN_Music_Guitar_Lute_A",
+    "Slot": "MusicalInstrument",
+    "StatsType": "Armor"
+  },
+  {
+    "Template": "13739f15-7366-4d7f-9926-991e98b9e964",
+    "Stats": "ARM_Instrument_Lyre",
+    "DisplayName": "Instrument Lyre",
+    "Stackable": false,
+    "Kind": "verified-instrument"
+  },
+  {
+    "Template": "0a7adc8d-b561-4f81-a8f2-ec07b5d54955",
+    "Stats": "WPN_Javelin",
+    "DisplayName": "Javelin",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "Item_WPN_HUM_Javelin_A_0",
+    "Slot": "Melee Main Weapon",
+    "StatsType": "Weapon"
+  },
+  {
+    "Template": "73807c08-d2cf-4858-8aa2-4bf88e4ac257",
+    "Stats": "ARM_KeepsakeLocket_A",
+    "DisplayName": "KeepsakeLocket A",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "fad9fc4b-cf23-446b-8098-163a1042e45f",
+    "Stats": "ARM_KeepsakeLocket_A",
+    "DisplayName": "KeepsakeLocket A",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "ee329627-dbee-405f-b9a6-b260de9ad34c",
+    "Stats": "OBJ_Keychain",
+    "DisplayName": "Keychain",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "",
+    "Slot": "",
+    "StatsType": "Object"
+  },
+  {
+    "Template": "e32a200c-5b63-414d-ae57-00e7b38f125b",
+    "Stats": "OBJ_Kit_ThievesTools",
+    "DisplayName": "Kit ThievesTools",
+    "Stackable": true,
+    "Kind": "",
+    "Icon": "Item_TOOL_GEN_ThievesTools_A_Closed_A",
+    "Slot": "",
+    "StatsType": "Object"
+  },
+  {
+    "Template": "22c74b5e-bef2-41b1-b9ed-f4acc766d4ee",
+    "Stats": "OBJ_Kit_TrapDisarm",
+    "DisplayName": "Kit TrapDisarm",
+    "Stackable": true,
+    "Kind": "",
+    "Icon": "Item_TOOL_GEN_Disam_Toolkit_A",
+    "Slot": "",
+    "StatsType": "Object"
+  },
+  {
+    "Template": "02ae5d88-8044-43df-8363-02a2900776db",
+    "Stats": "ARM_Leather_Body",
+    "DisplayName": "Leather Body",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "",
+    "Slot": "Breast",
+    "StatsType": "Armor"
+  },
+  {
+    "Template": "43b7fbf5-7f6e-4e9e-bce7-c679eea44593",
+    "Stats": "WPN_LightCrossbow",
+    "DisplayName": "LightCrossbow",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "Item_WPN_HUM_LightCrossbow_A_0",
+    "Slot": "Ranged Main Weapon",
+    "StatsType": "Weapon"
+  },
+  {
+    "Template": "494f21ac-5a1b-4e91-bd30-551b79532516",
+    "Stats": "WPN_LightHammer",
+    "DisplayName": "LightHammer",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "",
+    "Slot": "Melee Main Weapon",
+    "StatsType": "Weapon"
+  },
+  {
+    "Template": "049173ec-636a-487e-a9ed-bfafeadf6bb7",
+    "Stats": "WPN_Longbow_1",
+    "DisplayName": "Longbow 1",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "Item_WPN_HUM_Longbow_A_1",
+    "Slot": "Ranged Main Weapon",
+    "StatsType": "Weapon"
+  },
+  {
+    "Template": "1865323f-b428-4791-a0a9-578841e57463",
+    "Stats": "WPN_Longsword",
+    "DisplayName": "Longsword",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "Item_WPN_HUM_Longsword_A_0",
+    "Slot": "Melee Main Weapon",
+    "StatsType": "Weapon"
+  },
+  {
+    "Template": "46b1d5d4-34e0-467e-b1b8-a43ae33f7541",
+    "Stats": "LOW_GuildRing",
+    "DisplayName": "LOW GuildRing",
+    "Stackable": false,
+    "Kind": "verified-shape-13"
+  },
+  {
+    "Template": "9ff968d4-08ff-4da1-a288-959ac8d7abe1",
+    "Stats": "LOW_OrphicHammer",
+    "DisplayName": "LOW OrphicHammer",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "88be0257-cd9a-4922-85c9-178ad8579af2",
+    "Stats": "LOW_OskarsBeloved_TorchOfRevocation",
+    "DisplayName": "LOW OskarsBeloved TorchOfRevocation",
+    "Stackable": false,
+    "Kind": "verified-shape-14"
+  },
+  {
+    "Template": "4c1143b7-1f07-465a-90a0-64df5c00717d",
+    "Stats": "LOW_PendulumOfMalagard",
+    "DisplayName": "LOW PendulumOfMalagard",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "066f033e-b2b6-4349-afd1-9865bd8c34a3",
+    "Stats": "OBJ_CrownController_Ketheric",
+    "DisplayName": "ls::TranslatedStringRepository::s_HandleUnknown;0",
+    "Stackable": false,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "3186796d-3ab3-4d49-bfc2-cba1aff0cf5a",
+    "Stats": "WPN_Mace",
+    "DisplayName": "Mace",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "",
+    "Slot": "Melee Main Weapon",
+    "StatsType": "Weapon"
+  },
+  {
+    "Template": "b18ef236-44dc-43cd-8f6e-51ae785fae4d",
+    "Stats": "MAG_BarbMonk_Defensive_Cloth",
+    "DisplayName": "MAG BarbMonk Defensive Cloth",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "48215bcb-b4a2-48cb-bfbe-8b601e678032",
+    "Stats": "MAG_BarbMonk_Offensive_Cloth",
+    "DisplayName": "MAG BarbMonk Offensive Cloth",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "f3775096-0055-4d35-8cc0-f5765284bc7d",
+    "Stats": "MAG_BG_OfDexterity_Gloves",
+    "DisplayName": "MAG BG OfDexterity Gloves",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "",
+    "Slot": "Gloves",
+    "StatsType": "Armor"
+  },
+  {
+    "Template": "c9ea7679-d30a-481f-b45b-c0427d569ec7",
+    "Stats": "MAG_BG_OfTheMasters_Legacy_Gauntlet",
+    "DisplayName": "MAG BG OfTheMasters Legacy Gauntlet",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "",
+    "Slot": "Gloves",
+    "StatsType": "Armor"
+  },
+  {
+    "Template": "443b2caf-8d36-42cf-b389-d774229ed18c",
+    "Stats": "MAG_Bhaalist_Armor",
+    "DisplayName": "MAG Bhaalist Armor",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "",
+    "Slot": "Breast",
+    "StatsType": "Armor"
+  },
+  {
+    "Template": "afd74d05-7c24-45ec-8033-84f365e6ea5f",
+    "Stats": "MAG_Bhaalist_Gloves",
+    "DisplayName": "MAG Bhaalist Gloves",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "",
+    "Slot": "Gloves",
+    "StatsType": "Armor"
+  },
+  {
+    "Template": "d5d22dfc-bba4-4e2c-ba71-c804d3b47919",
+    "Stats": "MAG_Bhaalist_Hat",
+    "DisplayName": "MAG Bhaalist Hat",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "",
+    "Slot": "Helmet",
+    "StatsType": "Armor"
+  },
+  {
+    "Template": "2f2d4bf3-6a14-43f5-81fe-e14aa9871215",
+    "Stats": "MAG_Critical_CriticalExecution_Ring",
+    "DisplayName": "MAG Critical CriticalExecution Ring",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "",
+    "Slot": "Ring",
+    "StatsType": "Armor"
+  },
+  {
+    "Template": "269b2b03-aaaf-4635-98e2-e9b32dab5ffa",
+    "Stats": "MAG_DeadShot_Longbow",
+    "DisplayName": "MAG DeadShot Longbow",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "",
+    "Slot": "Ranged Main Weapon",
+    "StatsType": "Weapon"
+  },
+  {
+    "Template": "652c5cb5-b03b-4bd4-8993-3d4f07ed215c",
+    "Stats": "MAG_Drunken_Cloth",
+    "DisplayName": "MAG Drunken Cloth",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "025e162a-45ec-4f4c-89da-04d8e8dfe606",
+    "Stats": "MAG_Duergar_Sword_KingsKnife",
+    "DisplayName": "MAG Duergar Sword KingsKnife",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "5908898d-5d9e-40de-ab07-3f8fb5f0174c",
+    "Stats": "MAG_Duergar_Sword_KingsKnife",
+    "DisplayName": "MAG Duergar Sword KingsKnife",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "42e6357a-4c05-4eda-9415-6b6b4c7d44c5",
+    "Stats": "MAG_EndGame_HalfPlate",
+    "DisplayName": "MAG EndGame HalfPlate",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "",
+    "Slot": "Breast",
+    "StatsType": "Armor"
+  },
+  {
+    "Template": "f3d8ff49-eaac-4c10-9421-3fd2180c7b39",
+    "Stats": "MAG_EndGame_Metal_Boots",
+    "DisplayName": "MAG EndGame Metal Boots",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "",
+    "Slot": "Boots",
+    "StatsType": "Armor"
+  },
+  {
+    "Template": "fb2ff6d1-3096-4904-813c-a448e3fbec4d",
+    "Stats": "MAG_EndGame_Plate_Armor",
+    "DisplayName": "MAG EndGame Plate Armor",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "",
+    "Slot": "Breast",
+    "StatsType": "Armor"
+  },
+  {
+    "Template": "c5a627ff-7fc5-4cde-81ca-e4fb57cb38d6",
+    "Stats": "MAG_EndGameCaster_Hood",
+    "DisplayName": "MAG EndGameCaster Hood",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "56906f41-61a3-4c23-aa46-2295e08d9add",
+    "Stats": "MAG_EndGameCaster_Robe",
+    "DisplayName": "MAG EndGameCaster Robe",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "Generated_MAG_EndGameCaster_Robe_A_Magic",
+    "Slot": "Breast",
+    "StatsType": "Armor"
+  },
+  {
+    "Template": "7219fca3-5f41-43a0-8253-f4c09d8b6308",
+    "Stats": "MAG_Giantslayer_Greatsword",
+    "DisplayName": "MAG Giantslayer Greatsword",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "",
+    "Slot": "Melee Main Weapon",
+    "StatsType": "Weapon"
+  },
+  {
+    "Template": "f7d87a7a-e5aa-4bc9-ba51-4e2df3e0bae0",
+    "Stats": "MAG_Gortash_Gloves",
+    "DisplayName": "MAG Gortash Gloves",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "ecb02247-a407-445e-8046-856133d198bf",
+    "Stats": "MAG_GreaterNecromancy_Staff",
+    "DisplayName": "MAG GreaterNecromancy Staff",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "Item_WPN_HUM_Staff_Carrion_A",
+    "Slot": "Melee Main Weapon",
+    "StatsType": "Weapon"
+  },
+  {
+    "Template": "bc82f909-ade5-4ada-9b94-cec7ca1d4a68",
+    "Stats": "MAG_Infernal_Metal_Boots",
+    "DisplayName": "MAG Infernal Metal Boots",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "Generated_MAG_Infernal_Metal_Boots_Magic",
+    "Slot": "Boots",
+    "StatsType": "Armor"
+  },
+  {
+    "Template": "ad219a90-ab3d-4821-8206-011293f5837b",
+    "Stats": "MAG_Infernal_Metal_Gloves",
+    "DisplayName": "MAG Infernal Metal Gloves",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "Item_ARM_Gloves_Demon_A",
+    "Slot": "Gloves",
+    "StatsType": "Armor"
+  },
+  {
+    "Template": "1c198060-6b6a-41c5-82ce-a3d3c3d76404",
+    "Stats": "MAG_Infernal_Metal_Helmet",
+    "DisplayName": "MAG Infernal Metal Helmet",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "Item_ARM_Helmet_Demon_A",
+    "Slot": "Helmet",
+    "StatsType": "Armor"
+  },
+  {
+    "Template": "7ae705fd-1cfd-4482-a584-d2e68f9c1262",
+    "Stats": "MAG_Infernal_Plate_Armor",
+    "DisplayName": "MAG Infernal Plate Armor",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "Item_MAG_Infernal_Plate_Armor",
+    "Slot": "Breast",
+    "StatsType": "Armor"
+  },
+  {
+    "Template": "518a925b-eb77-44e7-999d-e8c195b2261d",
+    "Stats": "MAG_JusticiarArmor_Gloves",
+    "DisplayName": "MAG JusticiarArmor Gloves",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "Generated_UNI_SHA_JusticiarArmor_Gloves_Magic",
+    "Slot": "Gloves",
+    "StatsType": "Armor"
+  },
+  {
+    "Template": "e36702e9-10e5-4964-b254-7ff0659f9bb5",
+    "Stats": "MAG_LC_Umberlee_Protection_Cape",
+    "DisplayName": "MAG LC Umberlee Protection Cape",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "ea3cf349-19ab-4104-9253-8e182bdbf538",
+    "Stats": "MAG_MeleeDebuff_AttackDebuff2_OnDamage_SplintMail",
+    "DisplayName": "MAG MeleeDebuff AttackDebuff2 OnDamage SplintMail",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "5ed63342-30c9-456d-9a57-a88c8596c0c9",
+    "Stats": "MAG_ofGreaterHealth_Amulet",
+    "DisplayName": "MAG ofGreaterHealth Amulet",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "Item_MAG_ofGreaterHealth_Amulet",
+    "Slot": "Amulet",
+    "StatsType": "Armor"
+  },
+  {
+    "Template": "1acf71e6-6bca-4d9b-9d24-739823e10723",
+    "Stats": "MAG_OfTheDevout_Amulet",
+    "DisplayName": "MAG OfTheDevout Amulet",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "Item_MAG_OfTheDevout_Amulet",
+    "Slot": "Amulet",
+    "StatsType": "Armor"
+  },
+  {
+    "Template": "0629b687-0f66-4555-9612-0a787e14545c",
+    "Stats": "MAG_Orin_Cloth",
+    "DisplayName": "MAG Orin Cloth",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "257aed3e-370d-40b3-b464-de10257dd82b",
+    "Stats": "MAG_PHB_CloakOfDisplacement_Cloak",
+    "DisplayName": "MAG PHB CloakOfDisplacement Cloak",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "",
+    "Slot": "Cloak",
+    "StatsType": "Armor"
+  },
+  {
+    "Template": "602f62dd-0fba-4438-ad68-b846f17ac538",
+    "Stats": "MAG_PHB_CloakOfProtection_Cloak",
+    "DisplayName": "MAG PHB CloakOfProtection Cloak",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "Generated_MAG_PHB_CloakOfProtection_Cloak_Magic",
+    "Slot": "Cloak",
+    "StatsType": "Armor"
+  },
+  {
+    "Template": "1352a999-76cc-46c5-a67a-26edc2011911",
+    "Stats": "MAG_PHB_Ring_Of_Protection",
+    "DisplayName": "MAG PHB Ring Of Protection",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "Item_MAG_PHB_Ring_Of_Protection",
+    "Slot": "Ring",
+    "StatsType": "Armor"
+  },
+  {
+    "Template": "1b4d85b9-eefd-4629-9985-db3cb5365e8f",
+    "Stats": "MAG_Psychic_MentalFatigue_Cape",
+    "DisplayName": "MAG Psychic MentalFatigue Cape",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "5b3c40c5-b0c0-44b5-9b75-e642069fd2cc",
+    "Stats": "MAG_Radiant_Radiating_Helmet",
+    "DisplayName": "MAG Radiant Radiating Helmet",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "",
+    "Slot": "Helmet",
+    "StatsType": "Armor"
+  },
+  {
+    "Template": "e8a72355-b81f-484e-bc7d-945ec81c04a3",
+    "Stats": "MAG_Radiant_RadiatingOrb_Gloves",
+    "DisplayName": "MAG Radiant RadiatingOrb Gloves",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "",
+    "Slot": "Gloves",
+    "StatsType": "Armor"
+  },
+  {
+    "Template": "3bd041cf-bff5-4464-9002-5c17b957b3c7",
+    "Stats": "MAG_Radiant_RadiatingOrb_Ring",
+    "DisplayName": "MAG Radiant RadiatingOrb Ring",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "Item_LOOT_GEN_Ring_A_Simple_Gold_1",
+    "Slot": "Ring",
+    "StatsType": "Armor"
+  },
+  {
+    "Template": "ba147dc7-98bc-4bfb-9fbc-efa1735d0841",
+    "Stats": "MAG_Restoration_SpellSlotRestoration_Amulet",
+    "DisplayName": "MAG Restoration SpellSlotRestoration Amulet",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "",
+    "Slot": "Amulet",
+    "StatsType": "Armor"
+  },
+  {
+    "Template": "6fa51fb6-0c99-4e2e-bf3c-f4fe18fd64a7",
+    "Stats": "MAG_RiskyAttack_Ring",
+    "DisplayName": "MAG RiskyAttack Ring",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "Item_LOOT_GEN_Ring_E_Gold_A_1",
+    "Slot": "Ring",
+    "StatsType": "Armor"
+  },
+  {
+    "Template": "13236988-83df-4bf2-8005-b4ac31f21ff4",
+    "Stats": "MAG_StrongString_Longbow",
+    "DisplayName": "MAG StrongString Longbow",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "Item_WPN_HUM_Longbow_A_1",
+    "Slot": "Ranged Main Weapon",
+    "StatsType": "Weapon"
+  },
+  {
+    "Template": "4f313dde-14bb-43a2-abdd-07b2eb38b33a",
+    "Stats": "MAG_TheBulwark_Shield",
+    "DisplayName": "MAG TheBulwark Shield",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "Item_MAG_TheBulwark_Shield",
+    "Slot": "Melee Offhand Weapon",
+    "StatsType": "Armor"
+  },
+  {
+    "Template": "7e39ad11-f8c3-421a-940c-05348c420c7d",
+    "Stats": "MAG_TheChromatic_Staff",
+    "DisplayName": "MAG TheChromatic Staff",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "",
+    "Slot": "Melee Main Weapon",
+    "StatsType": "Weapon"
+  },
+  {
+    "Template": "5961d027-75fd-4ad7-964c-8b786b5839fb",
+    "Stats": "MAG_TheCrimson_Shortsword",
+    "DisplayName": "MAG TheCrimson Shortsword",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "",
+    "Slot": "Melee Main Weapon",
+    "StatsType": "Weapon"
+  },
+  {
+    "Template": "daf0be7f-87d9-448a-b94e-471ffec40ac5",
+    "Stats": "MAG_TheThorns_Trident",
+    "DisplayName": "MAG TheThorns Trident",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "",
+    "Slot": "Melee Main Weapon",
+    "StatsType": "Weapon"
+  },
+  {
+    "Template": "7e81bb6a-f465-4fe9-b1db-7ce6198246ba",
+    "Stats": "MAG_TheVictory_Longbow",
+    "DisplayName": "MAG TheVictory Longbow",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "",
+    "Slot": "Ranged Main Weapon",
+    "StatsType": "Weapon"
+  },
+  {
+    "Template": "11efdb40-8246-4707-b40c-1e57635dfbc1",
+    "Stats": "MAG_Violence_LowHP_Violence_Clothes",
+    "DisplayName": "MAG Violence LowHP Violence Clothes",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "5fc2fcce-810d-47d2-824c-f6acf7b81a22",
+    "Stats": "MAG_Violence_LowHP_Violence_Clothes",
+    "DisplayName": "MAG Violence LowHP Violence Clothes",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "75c90d55-c262-446d-937c-8adbef1e3e93",
+    "Stats": "MAG_WYR_Hellrider_Longbow",
+    "DisplayName": "MAG WYR Hellrider Longbow",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "Item_WPN_HUM_Longbow_A_1",
+    "Slot": "Ranged Main Weapon",
+    "StatsType": "Weapon"
+  },
+  {
+    "Template": "5487ceb4-b009-46ae-8ed6-cd3baaf0a18d",
+    "Stats": "WPN_Maul",
+    "DisplayName": "Maul",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "",
+    "Slot": "Melee Main Weapon",
+    "StatsType": "Weapon"
+  },
+  {
+    "Template": "26a9fba6-1a60-4691-84ea-da7ffcb304e0",
+    "Stats": "WPN_Morningstar",
+    "DisplayName": "Morningstar",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "",
+    "Slot": "Melee Main Weapon",
+    "StatsType": "Weapon"
+  },
+  {
+    "Template": "fffed42d-f849-47ad-9931-3f7fe72e364c",
+    "Stats": "OBJ_Music_Horn",
+    "DisplayName": "Music Horn",
+    "Stackable": false,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "84eedc44-3b1b-49c4-9417-9e5a99ea6e56",
+    "Stats": "OBJ_Oil_Of_Sharpness",
+    "DisplayName": "Oil Of Sharpness",
+    "Stackable": false,
+    "Kind": "verified-shape-10"
+  },
+  {
+    "Template": "a61f62e4-fbf2-44aa-95c6-f0f0884e9023",
+    "Stats": "OBJ_Oil_Of_Slipperiness",
+    "DisplayName": "Oil Of Slipperiness",
+    "Stackable": false,
+    "Kind": "verified-shape-10"
+  },
+  {
+    "Template": "212ca846-4766-4370-8847-454e59751598",
+    "Stats": "OBJ_Oil_Of_The_Basilisk",
+    "DisplayName": "Oil Of The Basilisk",
+    "Stackable": false,
+    "Kind": "verified-shape-26"
+  },
+  {
+    "Template": "91947f48-4368-4794-8429-2f57172dc53d",
+    "Stats": "OBJ_OilBottle",
+    "DisplayName": "OilBottle",
+    "Stackable": false,
+    "Kind": "verified-shape-25"
+  },
+  {
+    "Template": "6cbbe9f6-c346-4d6c-b1f1-4cbe6aaf99ef",
+    "Stats": "OBJ_Onyx",
+    "DisplayName": "Onyx",
+    "Stackable": true,
+    "Kind": "",
+    "Icon": "Item_LOOT_GEM_Onyx_A",
+    "Slot": "",
+    "StatsType": "Object"
+  },
+  {
+    "Template": "e925fb75-96a5-4634-9e0b-a239e48da115",
+    "Stats": "ORI_Wyll_Infernal_Rapier",
+    "DisplayName": "ORI Wyll Infernal Rapier",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "Item_ORI_Wyll_Infernal_Rapier",
+    "Slot": "Melee Main Weapon",
+    "StatsType": "Weapon"
+  },
+  {
+    "Template": "baa5b139-42ad-40fd-b6c3-6b52b092c48e",
+    "Stats": "WPN_Pike",
+    "DisplayName": "Pike",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "",
+    "Slot": "Melee Main Weapon",
+    "StatsType": "Weapon"
+  },
+  {
+    "Template": "95b4e2c4-759a-4d33-a2d1-4e0ee6ed4f29",
+    "Stats": "ARM_Plate_Body",
+    "DisplayName": "Plate Body",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "",
+    "Slot": "Breast",
+    "StatsType": "Armor"
+  },
+  {
+    "Template": "d47006e9-8a51-453d-b200-9e0d42e9bbab",
+    "Stats": "OBJ_Potion_Healing",
+    "DisplayName": "Potion of Healing",
+    "Stackable": true,
+    "Kind": "",
+    "Icon": "Item_CONS_Potion_Healing_A",
+    "Slot": "",
+    "StatsType": "Object"
+  },
+  {
+    "Template": "c69fb092-2f4f-4688-82b6-7d92405626b1",
+    "Stats": "OBJ_Potion_Of_Hill_Giant_Strength",
+    "DisplayName": "Potion Of Hill Giant Strength",
+    "Stackable": true,
+    "Kind": "",
+    "Icon": "Item_CONS_Potion_Hill_Giant_Strength_2",
+    "Slot": "",
+    "StatsType": "Object"
+  },
+  {
+    "Template": "03f0e9fc-7df2-4599-8764-5c5e4003e52d",
+    "Stats": "PUZ_Key",
+    "DisplayName": "PUZ Key",
+    "Stackable": false,
+    "Kind": "verified-shape-01"
+  },
+  {
+    "Template": "0416d50f-a41a-4ba3-b201-d8fc6fed91f9",
+    "Stats": "PUZ_Key",
+    "DisplayName": "PUZ Key",
+    "Stackable": false,
+    "Kind": "verified-shape-01"
+  },
+  {
+    "Template": "15b05b8f-3a8f-485f-9e22-97b54d899b08",
+    "Stats": "PUZ_Key",
+    "DisplayName": "PUZ Key",
+    "Stackable": false,
+    "Kind": "verified-shape-01"
+  },
+  {
+    "Template": "17f6e173-e58e-4e25-81c2-783ca3ca98df",
+    "Stats": "PUZ_Key",
+    "DisplayName": "PUZ Key",
+    "Stackable": false,
+    "Kind": "verified-shape-01"
+  },
+  {
+    "Template": "1a00cf0b-e8ea-467f-b122-0bea5f0c3ff2",
+    "Stats": "PUZ_Key",
+    "DisplayName": "PUZ Key",
+    "Stackable": false,
+    "Kind": "verified-shape-01"
+  },
+  {
+    "Template": "21727b7b-1ed0-40e8-a329-1daa1cec511a",
+    "Stats": "PUZ_Key",
+    "DisplayName": "PUZ Key",
+    "Stackable": false,
+    "Kind": "verified-shape-01"
+  },
+  {
+    "Template": "21dbfaab-6274-46b1-bdf9-203c3d6ac984",
+    "Stats": "PUZ_Key",
+    "DisplayName": "PUZ Key",
+    "Stackable": false,
+    "Kind": "verified-shape-01"
+  },
+  {
+    "Template": "2561ddc7-2ca4-409d-aea4-0dcf481722eb",
+    "Stats": "PUZ_Key",
+    "DisplayName": "PUZ Key",
+    "Stackable": false,
+    "Kind": "verified-shape-01"
+  },
+  {
+    "Template": "291662b7-f0f1-404f-9de5-54e308748d64",
+    "Stats": "PUZ_Key",
+    "DisplayName": "PUZ Key",
+    "Stackable": false,
+    "Kind": "verified-shape-01"
+  },
+  {
+    "Template": "3576ad38-6d0d-4e22-b5b4-4cabb937a167",
+    "Stats": "PUZ_Key",
+    "DisplayName": "PUZ Key",
+    "Stackable": false,
+    "Kind": "verified-shape-01"
+  },
+  {
+    "Template": "443a4b1a-92d4-4a62-816e-d7437eee0a0e",
+    "Stats": "PUZ_Key",
+    "DisplayName": "PUZ Key",
+    "Stackable": false,
+    "Kind": "verified-shape-01"
+  },
+  {
+    "Template": "44f8f5c2-4e42-48ee-9eb7-9c1773a7d769",
+    "Stats": "PUZ_Key",
+    "DisplayName": "PUZ Key",
+    "Stackable": false,
+    "Kind": "verified-shape-01"
+  },
+  {
+    "Template": "4feea24d-ebe3-4140-8944-624dedf2a01c",
+    "Stats": "PUZ_Key",
+    "DisplayName": "PUZ Key",
+    "Stackable": false,
+    "Kind": "verified-shape-01"
+  },
+  {
+    "Template": "5121d4a2-10c7-45e6-a46f-b279cd554bce",
+    "Stats": "PUZ_Key",
+    "DisplayName": "PUZ Key",
+    "Stackable": false,
+    "Kind": "verified-shape-01"
+  },
+  {
+    "Template": "59578cc3-b49f-4355-a860-d86225e95d5d",
+    "Stats": "PUZ_Key",
+    "DisplayName": "PUZ Key",
+    "Stackable": false,
+    "Kind": "verified-shape-01"
+  },
+  {
+    "Template": "6651afbd-fdc6-474b-aa25-5db6f35b532b",
+    "Stats": "PUZ_Key",
+    "DisplayName": "PUZ Key",
+    "Stackable": false,
+    "Kind": "verified-shape-01"
+  },
+  {
+    "Template": "6d0d9e73-a922-47e8-88b8-842b977ecb20",
+    "Stats": "PUZ_Key",
+    "DisplayName": "PUZ Key",
+    "Stackable": false,
+    "Kind": "verified-shape-01"
+  },
+  {
+    "Template": "71bd8602-ea3e-4f6d-95b0-7c77298561e0",
+    "Stats": "PUZ_Key",
+    "DisplayName": "PUZ Key",
+    "Stackable": false,
+    "Kind": "verified-shape-01"
+  },
+  {
+    "Template": "7f414907-9faf-4330-9741-9444e1df158d",
+    "Stats": "PUZ_Key",
+    "DisplayName": "PUZ Key",
+    "Stackable": false,
+    "Kind": "verified-shape-01"
+  },
+  {
+    "Template": "837fd379-2765-4436-a1d7-f0535a69effe",
+    "Stats": "PUZ_Key",
+    "DisplayName": "PUZ Key",
+    "Stackable": false,
+    "Kind": "verified-shape-01"
+  },
+  {
+    "Template": "84ca1d52-252d-4a86-b9aa-10d5181e7bbc",
+    "Stats": "PUZ_Key",
+    "DisplayName": "PUZ Key",
+    "Stackable": false,
+    "Kind": "verified-shape-01"
+  },
+  {
+    "Template": "890fcf9e-2dbf-45ad-955e-853d9b511f45",
+    "Stats": "PUZ_Key",
+    "DisplayName": "PUZ Key",
+    "Stackable": false,
+    "Kind": "verified-shape-01"
+  },
+  {
+    "Template": "8baa6d5d-ad19-4328-a1ca-2074c7b7732e",
+    "Stats": "PUZ_Key",
+    "DisplayName": "PUZ Key",
+    "Stackable": false,
+    "Kind": "verified-shape-01"
+  },
+  {
+    "Template": "94988aa9-03e9-491a-9861-462ebc758364",
+    "Stats": "PUZ_Key",
+    "DisplayName": "PUZ Key",
+    "Stackable": false,
+    "Kind": "verified-shape-01"
+  },
+  {
+    "Template": "9a4382e3-6b8d-40b9-b92b-824f9c4ea9ca",
+    "Stats": "PUZ_Key",
+    "DisplayName": "PUZ Key",
+    "Stackable": false,
+    "Kind": "verified-shape-01"
+  },
+  {
+    "Template": "a179ff42-5430-4ac4-869c-c52d4907e02a",
+    "Stats": "PUZ_Key",
+    "DisplayName": "PUZ Key",
+    "Stackable": false,
+    "Kind": "verified-shape-01"
+  },
+  {
+    "Template": "a8e5a8bf-cf3f-4716-ba09-0eb1f48a89a8",
+    "Stats": "PUZ_Key",
+    "DisplayName": "PUZ Key",
+    "Stackable": false,
+    "Kind": "verified-shape-01"
+  },
+  {
+    "Template": "ac578c5e-d568-4a42-b419-216e0587da6e",
+    "Stats": "PUZ_Key",
+    "DisplayName": "PUZ Key",
+    "Stackable": false,
+    "Kind": "verified-shape-01"
+  },
+  {
+    "Template": "afda0da3-ed3e-4464-b305-e9399a9ed455",
+    "Stats": "PUZ_Key",
+    "DisplayName": "PUZ Key",
+    "Stackable": false,
+    "Kind": "verified-shape-01"
+  },
+  {
+    "Template": "b37c96da-816d-42cd-a839-af7b94b0cee9",
+    "Stats": "PUZ_Key",
+    "DisplayName": "PUZ Key",
+    "Stackable": false,
+    "Kind": "verified-shape-01"
+  },
+  {
+    "Template": "b5d480b0-a0f2-4b69-a9a6-f4bbf7f7279f",
+    "Stats": "PUZ_Key",
+    "DisplayName": "PUZ Key",
+    "Stackable": false,
+    "Kind": "verified-shape-01"
+  },
+  {
+    "Template": "bf2622bb-f521-4cc0-bdf1-a719eee63d33",
+    "Stats": "PUZ_Key",
+    "DisplayName": "PUZ Key",
+    "Stackable": false,
+    "Kind": "verified-shape-01"
+  },
+  {
+    "Template": "c41ae0f5-7936-49de-8739-b33399b92e20",
+    "Stats": "PUZ_Key",
+    "DisplayName": "PUZ Key",
+    "Stackable": false,
+    "Kind": "verified-shape-01"
+  },
+  {
+    "Template": "d49d9c13-4c1c-42eb-8a90-0dd70a381ba1",
+    "Stats": "PUZ_Key",
+    "DisplayName": "PUZ Key",
+    "Stackable": false,
+    "Kind": "verified-shape-01"
+  },
+  {
+    "Template": "d4d4c5a2-84e2-4b8f-bbf1-d6ce72316cc5",
+    "Stats": "PUZ_Key",
+    "DisplayName": "PUZ Key",
+    "Stackable": false,
+    "Kind": "verified-shape-01"
+  },
+  {
+    "Template": "d6622a6a-47a5-4fd3-8dc1-4fae24099ecb",
+    "Stats": "PUZ_Key",
+    "DisplayName": "PUZ Key",
+    "Stackable": false,
+    "Kind": "verified-shape-01"
+  },
+  {
+    "Template": "d7fdb70e-75b3-487a-8ece-3e7d4b3a8370",
+    "Stats": "PUZ_Key",
+    "DisplayName": "PUZ Key",
+    "Stackable": false,
+    "Kind": "verified-shape-01"
+  },
+  {
+    "Template": "ede89af4-5416-406b-a2d2-2fdf261f98bc",
+    "Stats": "PUZ_Key",
+    "DisplayName": "PUZ Key",
+    "Stackable": false,
+    "Kind": "verified-shape-01"
+  },
+  {
+    "Template": "f102a0d6-3d9b-4c13-b805-22aa8947a841",
+    "Stats": "PUZ_Key",
+    "DisplayName": "PUZ Key",
+    "Stackable": false,
+    "Kind": "verified-shape-01"
+  },
+  {
+    "Template": "ff40388c-579e-452c-9d5a-4ec7d11c4625",
+    "Stats": "PUZ_Key",
+    "DisplayName": "PUZ Key",
+    "Stackable": false,
+    "Kind": "verified-shape-01"
+  },
+  {
+    "Template": "96e2abaf-78ff-4dcb-a6a3-a5f0c348bd9f",
+    "Stats": "WPN_Quarterstaff",
+    "DisplayName": "Quarterstaff",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "",
+    "Slot": "Melee Main Weapon",
+    "StatsType": "Weapon"
+  },
+  {
+    "Template": "96c02591-b827-4c05-b12b-a1c67464a6f9",
+    "Stats": "QUEST_Boo",
+    "DisplayName": "QUEST Boo",
+    "Stackable": false,
+    "Kind": "verified-book"
+  },
+  {
+    "Template": "c021c3e7-a363-42b3-8a28-56a994198530",
+    "Stats": "QUEST_CRE_CaptainsBarrierKey",
+    "DisplayName": "QUEST CRE CaptainsBarrierKey",
+    "Stackable": false,
+    "Kind": "verified-shape-17"
+  },
+  {
+    "Template": "ed82c14d-f047-4c4a-866e-836f33e74e40",
+    "Stats": "Quest_DEN_ARM_LuckyBoots",
+    "DisplayName": "Quest DEN LuckyBoots",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "6774f642-6aa3-4756-a07d-a6be51ad6f06",
+    "Stats": "Quest_FOR_BrokenSpear_Head",
+    "DisplayName": "Quest FOR BrokenSpear Head",
+    "Stackable": false,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "414956be-4aa5-447f-99c0-fb6382881ff5",
+    "Stats": "Quest_FOR_BrokenSpear_Shaft",
+    "DisplayName": "Quest FOR BrokenSpear Shaft",
+    "Stackable": false,
+    "Kind": "verified-shape-06"
+  },
+  {
+    "Template": "374111f7-6756-4f5f-b6e3-e45e8d25def0",
+    "Stats": "QUEST_FOR_OwlbearEgg",
+    "DisplayName": "QUEST FOR OwlbearEgg",
+    "Stackable": false,
+    "Kind": "verified-food"
+  },
+  {
+    "Template": "ea99e006-80e1-414a-8995-c03d92eaf170",
+    "Stats": "QUEST_FOR_SussurBark",
+    "DisplayName": "QUEST FOR SussurBark",
+    "Stackable": false,
+    "Kind": "verified-book"
+  },
+  {
+    "Template": "fdb5fac5-92ca-40a2-a3af-57de25054802",
+    "Stats": "QUEST_FOR_SussurBark",
+    "DisplayName": "QUEST FOR SussurBark",
+    "Stackable": false,
+    "Kind": "verified-book"
+  },
+  {
+    "Template": "9aca1109-a59d-47d3-8f35-f248b70518f9",
+    "Stats": "Quest_GLO_Moonlantern",
+    "DisplayName": "Quest GLO Moonlantern",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "b1f0dd4c-cc5d-4cdb-892c-7ad05fafad5a",
+    "Stats": "Quest_GLO_Moonlantern",
+    "DisplayName": "Quest GLO Moonlantern",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "c9ebcfae-8c9a-4acc-8a30-da7830b32121",
+    "Stats": "Quest_GLO_Moonlantern_Gale",
+    "DisplayName": "Quest GLO Moonlantern Gale",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "2a11a29e-ee3e-4ad7-9d06-beb79efea4e5",
+    "Stats": "QUEST_GLO_Voss_GithRadar",
+    "DisplayName": "QUEST GLO Voss GithRadar",
+    "Stackable": false,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "f57ad063-af4c-411c-9c91-9ca02cd57dd4",
+    "Stats": "QUEST_GOB_SuspiciousMeat",
+    "DisplayName": "QUEST GOB SuspiciousMeat",
+    "Stackable": false,
+    "Kind": "verified-food"
+  },
+  {
+    "Template": "a0b56e94-bd59-4cfd-af1b-bb07ff95f931",
+    "Stats": "QUEST_HAG_GrenadeFire",
+    "DisplayName": "QUEST HAG GrenadeFire",
+    "Stackable": false,
+    "Kind": "verified-shape-18"
+  },
+  {
+    "Template": "d43f569e-af7b-44f6-9a70-615ceb786b78",
+    "Stats": "QUEST_HAG_GrenadeFire",
+    "DisplayName": "QUEST HAG GrenadeFire",
+    "Stackable": false,
+    "Kind": "verified-grenade"
+  },
+  {
+    "Template": "dfafe6b2-fa8a-49c2-bf93-1966736a7ce9",
+    "Stats": "QUEST_HAG_GrenadeFire",
+    "DisplayName": "QUEST HAG GrenadeFire",
+    "Stackable": false,
+    "Kind": "verified-grenade"
+  },
+  {
+    "Template": "8f6b0c08-d1b1-4ae7-ade2-da3c679ce323",
+    "Stats": "QUEST_HAG_HagHair_Strength",
+    "DisplayName": "QUEST HAG HagHair Strength",
+    "Stackable": false,
+    "Kind": "verified-shape-02"
+  },
+  {
+    "Template": "544e81be-cc28-4fdf-aea7-9a31940af4d0",
+    "Stats": "Quest_HAG_HagLair_Staff",
+    "DisplayName": "Quest HAG HagLair Staff",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "94af8697-bee3-4f35-90c0-801fdcb6ee03",
+    "Stats": "QUEST_Indestructible",
+    "DisplayName": "QUEST Indestructible",
+    "Stackable": false,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "16a632e2-45b1-4ff1-8250-513eb271abea",
+    "Stats": "QUEST_LOW_Bhaal_Amulet",
+    "DisplayName": "QUEST LOW Bhaal Amulet",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "1d0137cc-2735-4ba1-8e33-67537848c0fe",
+    "Stats": "QUEST_LOW_ForsakenSkull",
+    "DisplayName": "QUEST LOW ForsakenSkull",
+    "Stackable": false,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "987b5a8d-1300-4f32-9e01-c07313b17a11",
+    "Stats": "QUEST_LOW_HagSurvivors_VoodooDoll",
+    "DisplayName": "QUEST LOW HagSurvivors VoodooDoll",
+    "Stackable": false,
+    "Kind": "verified-book"
+  },
+  {
+    "Template": "9cfae0fb-ef7a-430c-a6aa-6efffae4a690",
+    "Stats": "QUEST_LOW_Infernal_Diamond",
+    "DisplayName": "QUEST LOW Infernal Diamond",
+    "Stackable": false,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "d41a9f59-bf00-46c6-81eb-b38d9a588fdc",
+    "Stats": "QUEST_LOW_SteelWatchFoundry_KillSwitch_Usable",
+    "DisplayName": "QUEST LOW SteelWatchFoundry KillSwitch Usable",
+    "Stackable": false,
+    "Kind": "verified-shape-19"
+  },
+  {
+    "Template": "a049e7f9-0cbc-4efe-8ec5-4c353d9b1a9b",
+    "Stats": "QUEST_MOO_DrowPriestess_FallingBlock_Heavy",
+    "DisplayName": "QUEST MOO DrowPriestess FallingBlock Heavy",
+    "Stackable": false,
+    "Kind": "verified-shape-20"
+  },
+  {
+    "Template": "9046e0e3-1e70-4267-9430-3901201e8cbd",
+    "Stats": "Quest_SCL_Moonblade",
+    "DisplayName": "Quest SCL Moonblade",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "04838ed0-5989-4dc3-a9f8-f76402371a8f",
+    "Stats": "Quest_SCL_MoonlanternWithPixie",
+    "DisplayName": "Quest SCL MoonlanternWithPixie",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "fd3fd8a9-a5fc-4726-9b6e-77f5ecf54cea",
+    "Stats": "QUEST_SHA_TrialGem",
+    "DisplayName": "QUEST SHA TrialGem",
+    "Stackable": false,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "2c99f1f1-776b-45dd-a9d7-06e6a8e14b3f",
+    "Stats": "Quest_UND_Moonlantern_Broken",
+    "DisplayName": "Quest UND Moonlantern Broken",
+    "Stackable": false,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "32119033-c810-45d1-8507-210f92a24053",
+    "Stats": "QUEST_WYR_FatherCarrionJar",
+    "DisplayName": "QUEST WYR FatherCarrionJar",
+    "Stackable": false,
+    "Kind": "verified-book"
+  },
+  {
+    "Template": "377620bf-b923-4311-a219-d28e4eb7afaa",
+    "Stats": "QUEST_WYR_FatherCarrionJar",
+    "DisplayName": "QUEST WYR FatherCarrionJar",
+    "Stackable": false,
+    "Kind": "verified-book"
+  },
+  {
+    "Template": "e2b52df4-c8f0-4c65-88c7-24339458a291",
+    "Stats": "QUEST_WYR_FatherCarrionJar",
+    "DisplayName": "QUEST WYR FatherCarrionJar",
+    "Stackable": false,
+    "Kind": "verified-book"
+  },
+  {
+    "Template": "e9e3ec79-f1af-4e06-9811-4aafeeead3f0",
+    "Stats": "QUEST_WYR_FatherCarrionJar",
+    "DisplayName": "QUEST WYR FatherCarrionJar",
+    "Stackable": false,
+    "Kind": "verified-book"
+  },
+  {
+    "Template": "90b745f4-5166-49a5-9225-1234dde533ae",
+    "Stats": "QUEST_WYR_GemlessRing",
+    "DisplayName": "QUEST WYR GemlessRing",
+    "Stackable": false,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "9030e638-b086-4e0d-aeb9-365b03470679",
+    "Stats": "QUEST_WYR_RestoredMagicRing",
+    "DisplayName": "QUEST WYR RestoredMagicRing",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "219a9d40-41b3-4225-a187-64bbc8e96525",
+    "Stats": "QUEST_WYR_RinglessGemstone",
+    "DisplayName": "QUEST WYR RinglessGemstone",
+    "Stackable": false,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "7061f489-4b13-4982-aa09-cf0ad961e75f",
+    "Stats": "WPN_Rapier",
+    "DisplayName": "Rapier",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "",
+    "Slot": "Melee Main Weapon",
+    "StatsType": "Weapon"
+  },
+  {
+    "Template": "799fd23a-8e18-4642-8650-521dd7880c2b",
+    "Stats": "ARM_Robe_CultOfAbsolute",
+    "DisplayName": "Robe CultOfAbsolute",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "5c801098-a72b-43f2-ac1f-e8d3f6ccfaba",
+    "Stats": "OBJ_RuneTablet_Wolf_A",
+    "DisplayName": "RuneTablet Wolf A",
+    "Stackable": false,
+    "Kind": "verified-shape-01"
+  },
+  {
+    "Template": "e082f373-81ec-4f4b-818b-9ee86952e2fa",
+    "Stats": "WPN_Salami",
+    "DisplayName": "Salami",
+    "Stackable": false,
+    "Kind": "verified-shape-28"
+  },
+  {
+    "Template": "ca0aafad-0f1e-4d76-8e3b-925397bb436b",
+    "Stats": "ARM_ScaleMail_Body",
+    "DisplayName": "ScaleMail Body",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "",
+    "Slot": "Breast",
+    "StatsType": "Armor"
+  },
+  {
+    "Template": "868217db-9dcb-414c-bb88-e321ab3e0349",
+    "Stats": "WPN_Scimitar",
+    "DisplayName": "Scimitar",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "",
+    "Slot": "Melee Main Weapon",
+    "StatsType": "Weapon"
+  },
+  {
+    "Template": "98282bec-aeaa-4490-ae43-0c27bed58c74",
+    "Stats": "SCL_SpidersLyre",
+    "DisplayName": "SCL SpidersLyre",
+    "Stackable": false,
+    "Kind": "verified-instrument"
+  },
+  {
+    "Template": "08712231-9c7c-4a83-8125-289a419e210f",
+    "Stats": "OBJ_Scroll",
+    "DisplayName": "Scroll",
+    "Stackable": false,
+    "Kind": "verified-book"
+  },
+  {
+    "Template": "0a172d65-748c-4ff1-bf66-200fceb5ca79",
+    "Stats": "OBJ_Scroll",
+    "DisplayName": "Scroll",
+    "Stackable": false,
+    "Kind": "verified-book"
+  },
+  {
+    "Template": "0abb9873-a07e-486b-bf50-60ccd5f8a0a3",
+    "Stats": "OBJ_Scroll",
+    "DisplayName": "Scroll",
+    "Stackable": false,
+    "Kind": "verified-book"
+  },
+  {
+    "Template": "4ece815c-aff2-45c3-8b07-dd3a04454243",
+    "Stats": "OBJ_Scroll",
+    "DisplayName": "Scroll",
+    "Stackable": false,
+    "Kind": "verified-book"
+  },
+  {
+    "Template": "711d3410-e033-4cc1-b3e2-0e3b3abc9a85",
+    "Stats": "OBJ_Scroll",
+    "DisplayName": "Scroll",
+    "Stackable": false,
+    "Kind": "verified-book"
+  },
+  {
+    "Template": "77cd8eaa-2cde-4a53-bc76-71fb48624406",
+    "Stats": "OBJ_Scroll",
+    "DisplayName": "Scroll",
+    "Stackable": false,
+    "Kind": "verified-book"
+  },
+  {
+    "Template": "ffc6092a-58a1-4446-a226-84456e87f79b",
+    "Stats": "OBJ_Scroll",
+    "DisplayName": "Scroll",
+    "Stackable": false,
+    "Kind": "verified-book"
+  },
+  {
+    "Template": "945cd4f0-991b-4663-b72e-790d49fee27e",
+    "Stats": "OBJ_Scroll_MagicMissile",
+    "DisplayName": "Scroll MagicMissile",
+    "Stackable": true,
+    "Kind": "",
+    "Icon": "Item_LOOT_SCROLL_MagicMissile",
+    "Slot": "",
+    "StatsType": "Object"
+  },
+  {
+    "Template": "b0385b93-f525-4740-8126-471a76fa31a2",
+    "Stats": "OBJ_SerpentVenom",
+    "DisplayName": "SerpentVenom",
+    "Stackable": false,
+    "Kind": "verified-shape-03"
+  },
+  {
+    "Template": "c069f1f2-1040-4c71-b796-5a95eecfa711",
+    "Stats": "ARM_Shield_D",
+    "DisplayName": "Shield D",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "Item_WPN_HUM_Shield_D_0",
+    "Slot": "Melee Offhand Weapon",
+    "StatsType": "Armor"
+  },
+  {
+    "Template": "c5403c1d-f372-43e1-927a-9189e9e3545d",
+    "Stats": "WPN_Shortbow",
+    "DisplayName": "Shortbow",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "",
+    "Slot": "Ranged Main Weapon",
+    "StatsType": "Weapon"
+  },
+  {
+    "Template": "467ddb4f-6791-41fa-99f7-ee8620d63bbe",
+    "Stats": "WPN_Shortsword",
+    "DisplayName": "Shortsword",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "",
+    "Slot": "Melee Main Weapon",
+    "StatsType": "Weapon"
+  },
+  {
+    "Template": "50d677ed-3a0e-40e9-8291-ee6823af5672",
+    "Stats": "WPN_Sickle",
+    "DisplayName": "Sickle",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "",
+    "Slot": "Melee Main Weapon",
+    "StatsType": "Weapon"
+  },
+  {
+    "Template": "8b5f7965-6cd1-42c1-8449-c6562a270ad9",
+    "Stats": "Solution_Toxin_Basic",
+    "DisplayName": "Solution Toxin Basic",
+    "Stackable": false,
+    "Kind": "verified-shape-03"
+  },
+  {
+    "Template": "9f0f1c0e-012d-44e1-9b29-86c64d2bf675",
+    "Stats": "WPN_Spear",
+    "DisplayName": "Spear",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "",
+    "Slot": "Melee Main Weapon",
+    "StatsType": "Weapon"
+  },
+  {
+    "Template": "2adf497b-2e26-47d6-962c-91ded0c79aea",
+    "Stats": "OBJ_StoneTablet",
+    "DisplayName": "StoneTablet",
+    "Stackable": false,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "1ec327be-3b7f-4502-9586-860e057e09ae",
+    "Stats": "OBJ_TadpolePowerJar",
+    "DisplayName": "TadpolePowerJar",
+    "Stackable": false,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "d1f2b294-fdf8-43df-8d11-19743077cb68",
+    "Stats": "OBJ_TadpolePowerJar",
+    "DisplayName": "TadpolePowerJar",
+    "Stackable": false,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "d3807461-7c32-44ae-9aba-49ef4d3bf35e",
+    "Stats": "WPN_Trident",
+    "DisplayName": "Trident",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "",
+    "Slot": "Melee Main Weapon",
+    "StatsType": "Weapon"
+  },
+  {
+    "Template": "d0e9a8cd-ca87-42bc-bc48-8bf20975a927",
+    "Stats": "UND_InjuredGnome_DuergarAntidote",
+    "DisplayName": "UND InjuredGnome DuergarAntidote",
+    "Stackable": true,
+    "Kind": "verified-consumable"
+  },
+  {
+    "Template": "c7a58f48-f24f-4139-b0f0-8b12e1bf074e",
+    "Stats": "UND_KC_RingOfAbsolute",
+    "DisplayName": "UND KC RingOfAbsolute",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "046598e3-8cb4-497c-bfd2-866ff88b50db",
+    "Stats": "UND_MushroomHunger_RingOfExploration",
+    "DisplayName": "UND MushroomHunger RingOfExploration",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "48c679c1-b713-4d2f-9bba-1c43ed654404",
+    "Stats": "UND_Noblestalk",
+    "DisplayName": "UND Noblestalk",
+    "Stackable": false,
+    "Kind": "verified-shape-21"
+  },
+  {
+    "Template": "9220d896-4ff3-430f-9523-00d2a4dfbc17",
+    "Stats": "UND_OBJ_Runepowder_Vial",
+    "DisplayName": "UND Runepowder Vial",
+    "Stackable": false,
+    "Kind": "verified-shape-27"
+  },
+  {
+    "Template": "592a4157-1b4d-483c-a86b-9900f980e961",
+    "Stats": "UND_SeluneOutpost_Key",
+    "DisplayName": "UND SeluneOutpost Key",
+    "Stackable": false,
+    "Kind": "verified-shape-01"
+  },
+  {
+    "Template": "8706eab3-e05b-478d-833e-308379972dad",
+    "Stats": "UND_SussurTree_Flower",
+    "DisplayName": "UND SussurTree Flower",
+    "Stackable": false,
+    "Kind": "verified-shape-22"
+  },
+  {
+    "Template": "70ad7889-e1e2-4c2f-980f-28eaa02c2022",
+    "Stats": "UND_Tower_RingLight",
+    "DisplayName": "UND Tower RingLight",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "7fe2b8bb-473a-4a1b-96a6-840a629c2444",
+    "Stats": "UND_Wand_Fireballs_Crooked",
+    "DisplayName": "UND Wand Fireballs Crooked",
+    "Stackable": true,
+    "Kind": "verified-scroll"
+  },
+  {
+    "Template": "b3720630-15ba-4384-87c6-56392097e02c",
+    "Stats": "UND_Wand_Fireballs_Snapped",
+    "DisplayName": "UND Wand Fireballs Snapped",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "e419b771-2ea2-439d-a9e9-c2796398dd09",
+    "Stats": "ARM_Underwear",
+    "DisplayName": "Underwear",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "4b30a649-fd88-4f64-a57b-1149d7b9ac41",
+    "Stats": "ARM_Underwear_Astarion",
+    "DisplayName": "Underwear Astarion",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "8494f6d9-d588-4d18-bb0d-c5a58e911771",
+    "Stats": "ARM_Underwear_Dragonborn",
+    "DisplayName": "Underwear Dragonborn",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "6afe0665-ef74-44bb-916a-fb00a267b4b9",
+    "Stats": "ARM_Underwear_Dragonborn_Bronze",
+    "DisplayName": "Underwear Dragonborn Bronze",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "9fecf84d-911f-4986-9454-0429ac437f45",
+    "Stats": "ARM_Underwear_Dwarves",
+    "DisplayName": "Underwear Dwarves",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "d19364cf-18f9-4841-919b-1e3f0ba2c58c",
+    "Stats": "ARM_Underwear_Dwarves_Green",
+    "DisplayName": "Underwear Dwarves Green",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "0ec7d956-e65f-4bfa-b677-22f399f81a32",
+    "Stats": "ARM_Underwear_Elves",
+    "DisplayName": "Underwear Elves",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "bf974183-9bf5-4086-9742-a2deef9e7675",
+    "Stats": "ARM_Underwear_Elves",
+    "DisplayName": "Underwear Elves",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "f328179e-f5e1-4fd4-bd41-efad411223e8",
+    "Stats": "ARM_Underwear_Elves_Blue",
+    "DisplayName": "Underwear Elves Blue",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "6d076cab-f23a-4a80-89b6-107be7f345bd",
+    "Stats": "ARM_Underwear_Elves_Purple",
+    "DisplayName": "Underwear Elves Purple",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "5cdc0fe0-dbda-4f31-89f8-9e16782daef1",
+    "Stats": "ARM_Underwear_Gale",
+    "DisplayName": "Underwear Gale",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "1cb3fb1b-2dfc-446a-9c9b-666eb0de05d6",
+    "Stats": "ARM_Underwear_Githyanki",
+    "DisplayName": "Underwear Githyanki",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "1dc7ff19-a089-4289-8a4f-77c4be1c229d",
+    "Stats": "ARM_Underwear_Githyanki_Black",
+    "DisplayName": "Underwear Githyanki Black",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "d692d48f-9a39-4001-8a38-c01e397953dc",
+    "Stats": "ARM_Underwear_Gnomes",
+    "DisplayName": "Underwear Gnomes",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "50a2cef0-8e1b-4166-ac15-06f8bde59e29",
+    "Stats": "ARM_Underwear_Gnomes_Blue",
+    "DisplayName": "Underwear Gnomes Blue",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "78063154-288f-41aa-a99f-e56cbf601129",
+    "Stats": "ARM_Underwear_Halflings",
+    "DisplayName": "Underwear Halflings",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "3caad2f1-719f-4070-b7f0-887c49c773d3",
+    "Stats": "ARM_Underwear_HalfOrcs",
+    "DisplayName": "Underwear HalfOrcs",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "7d989a9c-ab69-43e0-8fca-02b13d254ae2",
+    "Stats": "ARM_Underwear_HalfOrcs_Orange",
+    "DisplayName": "Underwear HalfOrcs Orange",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "9ebb9117-a0ae-46f2-a243-8d67650e9586",
+    "Stats": "ARM_Underwear_Halsin",
+    "DisplayName": "Underwear Halsin",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "305718fa-de30-474f-97a8-41ae79b4919e",
+    "Stats": "ARM_Underwear_Helper",
+    "DisplayName": "Underwear Helper",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "d40b567d-6b66-447e-8923-2bbd0d7aea00",
+    "Stats": "ARM_Underwear_Humans",
+    "DisplayName": "Underwear Humans",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "e1797af7-5459-4db2-99da-5703fa203edb",
+    "Stats": "ARM_Underwear_Humans",
+    "DisplayName": "Underwear Humans",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "f6af55dd-a75a-46ea-87f0-89ebf4e7b74e",
+    "Stats": "ARM_Underwear_Humans",
+    "DisplayName": "Underwear Humans",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "7efbf614-e004-4e64-b39e-c7928e703b8b",
+    "Stats": "ARM_Underwear_Humans_B",
+    "DisplayName": "Underwear Humans B",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "5fa043bf-0445-49ad-9e82-0df77c639fe2",
+    "Stats": "ARM_Underwear_Incubus",
+    "DisplayName": "Underwear Incubus",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "82c84433-0464-442a-8e5a-0891d829f99a",
+    "Stats": "ARM_Underwear_Incubus",
+    "DisplayName": "Underwear Incubus",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "91259e65-dd71-4312-ba3c-c55757978788",
+    "Stats": "ARM_Underwear_Jaheira",
+    "DisplayName": "Underwear Jaheira",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "e865db4c-4df3-48e9-8cf3-5abad75510ba",
+    "Stats": "ARM_Underwear_Karlach",
+    "DisplayName": "Underwear Karlach",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "185ab1be-e93d-4518-b053-d6d4d7168d68",
+    "Stats": "ARM_Underwear_Laezel",
+    "DisplayName": "Underwear Laezel",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "48a3ffbe-f14e-4cfe-b45e-ebadb3af0fd4",
+    "Stats": "ARM_Underwear_Minsc",
+    "DisplayName": "Underwear Minsc",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "73874ef8-a3c4-4a68-8d2a-ed3d580dfb52",
+    "Stats": "ARM_Underwear_Minthara",
+    "DisplayName": "Underwear Minthara",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "b460bd0c-58fe-4a56-831c-af92fd4ba7e2",
+    "Stats": "ARM_Underwear_Shadowheart",
+    "DisplayName": "Underwear Shadowheart",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "498c155f-8675-4a55-9cb0-89dd7270469f",
+    "Stats": "ARM_Underwear_Tieflings",
+    "DisplayName": "Underwear Tieflings",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "1930ceec-4a50-43d9-8589-94593c449be4",
+    "Stats": "ARM_Underwear_Wyll",
+    "DisplayName": "Underwear Wyll",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "3523b640-e9da-4d89-b031-6ffe1d5fd3ed",
+    "Stats": "UNI_DarkJusticiar_Helmet",
+    "DisplayName": "UNI DarkJusticiar Helmet",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "Item_ARM_Helmet_Metal_Dark_Justiciar_A_Magic",
+    "Slot": "Helmet",
+    "StatsType": "Armor"
+  },
+  {
+    "Template": "742d43ff-b74d-4cbe-9554-51773bbccdc2",
+    "Stats": "UNI_DarkJusticiarArmor_HalfPlate",
+    "DisplayName": "UNI DarkJusticiarArmor HalfPlate",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "Item_ARM_ChainShirt_Justiciar",
+    "Slot": "Breast",
+    "StatsType": "Armor"
+  },
+  {
+    "Template": "dff731f7-d6da-403d-80cf-7f3d9cc7345b",
+    "Stats": "UNI_DarkUrge_Bhaal_Cloak",
+    "DisplayName": "UNI DarkUrge Bhaal Cloak",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "",
+    "Slot": "Cloak",
+    "StatsType": "Armor"
+  },
+  {
+    "Template": "30c5721d-bdc3-4150-8cd1-d99197eb4870",
+    "Stats": "UNI_ARM_Debtor_Body",
+    "DisplayName": "UNI Debtor Body",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "6f7d15a8-9bcb-45de-94c5-8c77424aaf42",
+    "Stats": "UNI_ARM_DebtorAlt_Body",
+    "DisplayName": "UNI DebtorAlt Body",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "f4bef44e-57f1-47b5-ab2d-2457ff21c707",
+    "Stats": "UNI_Druid_Helmet_Circlet",
+    "DisplayName": "UNI Druid Helmet Circlet",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "78e4a3ef-eb0f-4beb-b95f-895ab4d38362",
+    "Stats": "UNI_HAG_Wand_SummonHusband",
+    "DisplayName": "UNI HAG Wand SummonHusband",
+    "Stackable": true,
+    "Kind": "verified-scroll"
+  },
+  {
+    "Template": "b1b872db-43f0-45f7-b34f-d814ef9cb64c",
+    "Stats": "UNI_HAG_Wand_SummonHusband",
+    "DisplayName": "UNI HAG Wand SummonHusband",
+    "Stackable": true,
+    "Kind": "verified-scroll"
+  },
+  {
+    "Template": "3542b820-713a-4dd3-9cc8-35586f4e7f46",
+    "Stats": "UNI_LOW_FalataericCliLyre",
+    "DisplayName": "UNI LOW FalataericCliLyre",
+    "Stackable": false,
+    "Kind": "verified-instrument"
+  },
+  {
+    "Template": "209c50b2-1e39-4484-905d-588741eba320",
+    "Stats": "UNI_LOW_GlimmergadSelgauntFiddle",
+    "DisplayName": "UNI LOW GlimmergadSelgauntFiddle",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "2071b74c-95b4-4490-91b7-cf5e250f22ab",
+    "Stats": "UNI_LOW_SteelWatchFoundry_ExplodingCollar",
+    "DisplayName": "UNI LOW SteelWatchFoundry ExplodingCollar",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "47af23c3-7eb0-4a49-a4a4-f2ee5ab521c0",
+    "Stats": "UNI_LOW_SteelWatchFoundry_ExplodingCollar",
+    "DisplayName": "UNI LOW SteelWatchFoundry ExplodingCollar",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "846d27b5-c247-4049-9872-86171c172015",
+    "Stats": "UNI_LOW_SzarrRing",
+    "DisplayName": "UNI LOW SzarrRing",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "58315437-f06a-4797-a26a-6bbcff80c4fe",
+    "Stats": "UNI_ARM_OfDefense_Gloves",
+    "DisplayName": "UNI OfDefense Gloves",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "",
+    "Slot": "Gloves",
+    "StatsType": "Armor"
+  },
+  {
+    "Template": "fef0dda1-1d06-45b5-a302-a31e545b8ede",
+    "Stats": "UNI_ARM_OfTeleportation_Helm",
+    "DisplayName": "UNI OfTeleportation Helm",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "6db9ed3d-2d72-43ad-a2b8-02365728f29f",
+    "Stats": "UNI_Poison_Brewer",
+    "DisplayName": "UNI Poison Brewer",
+    "Stackable": false,
+    "Kind": "verified-shape-03"
+  },
+  {
+    "Template": "e33850ba-f697-40f5-abec-2951077f2cef",
+    "Stats": "UNI_SHA_DarkJusticiar_Boots",
+    "DisplayName": "UNI SHA DarkJusticiar Boots",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "Item_ARM_Boots_Metal_1",
+    "Slot": "Boots",
+    "StatsType": "Armor"
+  },
+  {
+    "Template": "72207448-c6b6-42fc-b9ef-a34fdd3c1265",
+    "Stats": "UNI_WYR_Circus_ClownHammer",
+    "DisplayName": "UNI WYR Circus ClownHammer",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "c97a9198-0dff-4dca-b2f0-75e680446a4a",
+    "Stats": "UNI_WYR_PaintingPuzzle_SolutionPainting1",
+    "DisplayName": "UNI WYR PaintingPuzzle SolutionPainting1",
+    "Stackable": false,
+    "Kind": "verified-book"
+  },
+  {
+    "Template": "827df830-08c1-4a7a-8201-8cf7faa6736b",
+    "Stats": "UNI_WYR_PaintingPuzzle_SolutionPainting2",
+    "DisplayName": "UNI WYR PaintingPuzzle SolutionPainting2",
+    "Stackable": false,
+    "Kind": "verified-book"
+  },
+  {
+    "Template": "9e6fbe35-e0fd-4b3a-be5b-b75935e17fc0",
+    "Stats": "UNI_WYR_PaintingPuzzle_SolutionPainting3",
+    "DisplayName": "UNI WYR PaintingPuzzle SolutionPainting3",
+    "Stackable": false,
+    "Kind": "verified-book"
+  },
+  {
+    "Template": "157b3cd4-c446-4523-a0a8-8bdb8d40a76e",
+    "Stats": "OBJ_Valuables_MemoryCrystal",
+    "DisplayName": "Valuables MemoryCrystal",
+    "Stackable": false,
+    "Kind": "verified-object"
+  },
+  {
+    "Template": "ef840839-3516-43b1-823f-103b1e0b04bf",
+    "Stats": "ARM_Vanity_Body_Cultist",
+    "DisplayName": "Vanity Body Cultist",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "db2f2945-debc-4b18-b4f5-6456a11ecddb",
+    "Stats": "ARM_Vanity_Deva_Shoes",
+    "DisplayName": "Vanity Deva Shoes",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "b61e283d-eba5-4fd2-86a3-21e490ad16bf",
+    "Stats": "ARM_Vanity_Shoes_Circus",
+    "DisplayName": "Vanity Shoes Circus",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "07259e5d-53c1-413d-ab8d-c7b8dd9a8331",
+    "Stats": "OBJ_Wand",
+    "DisplayName": "Wand",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "0be6c453-8150-49df-b5ea-ba1eaea16fb7",
+    "Stats": "OBJ_Wand",
+    "DisplayName": "Wand",
+    "Stackable": true,
+    "Kind": "verified-scroll"
+  },
+  {
+    "Template": "0e74cc0c-efd5-4865-b0f3-327c8b87a269",
+    "Stats": "OBJ_Wand",
+    "DisplayName": "Wand",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "0ec20c3d-a446-40ac-aaed-8b973cae075f",
+    "Stats": "OBJ_Wand",
+    "DisplayName": "Wand",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "0fba5f64-67dd-463b-9b01-db1259bb523c",
+    "Stats": "OBJ_Wand",
+    "DisplayName": "Wand",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "251ff7e1-412e-4804-b8b3-8b9e3aad06be",
+    "Stats": "OBJ_Wand",
+    "DisplayName": "Wand",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "25e4f2e5-115d-4350-8f96-56955fb4026a",
+    "Stats": "OBJ_Wand",
+    "DisplayName": "Wand",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "60d6429b-eb12-4654-988d-911e2fab3b93",
+    "Stats": "OBJ_Wand",
+    "DisplayName": "Wand",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "73bb434e-c6c1-465f-a389-78148ac2584d",
+    "Stats": "OBJ_Wand",
+    "DisplayName": "Wand",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "a5d9d1dd-38eb-41f8-ae01-c1bd092d05f9",
+    "Stats": "OBJ_Wand",
+    "DisplayName": "Wand",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "bc817e28-0266-4453-8f79-aaa1ed6e1a2f",
+    "Stats": "OBJ_Wand",
+    "DisplayName": "Wand",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "bcaf919a-f644-41f0-92c3-cb033fff27f7",
+    "Stats": "OBJ_Wand",
+    "DisplayName": "Wand",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "c330eaf6-1616-42a6-b6aa-0fe9d6194d0f",
+    "Stats": "OBJ_Wand",
+    "DisplayName": "Wand",
+    "Stackable": true,
+    "Kind": "verified-scroll"
+  },
+  {
+    "Template": "d4f00c34-9bb8-4175-9c1c-7487010e7f9d",
+    "Stats": "OBJ_Wand",
+    "DisplayName": "Wand",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "edcfcd84-55ad-4b3c-a15f-70c587f2609b",
+    "Stats": "OBJ_Wand",
+    "DisplayName": "Wand",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "fb6cf351-6071-4575-b3aa-22fa553cb210",
+    "Stats": "OBJ_Wand",
+    "DisplayName": "Wand",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "776324ed-a368-4994-b5f6-fd9112a10c9b",
+    "Stats": "WPN_Warhammer",
+    "DisplayName": "Warhammer",
+    "Stackable": false,
+    "Kind": "verified-clothing"
+  },
+  {
+    "Template": "6b17998d-2e79-405d-8b1f-beb53658312f",
+    "Stats": "WPN_Warhammer",
+    "DisplayName": "Warhammer",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "",
+    "Slot": "Melee Main Weapon",
+    "StatsType": "Weapon"
+  },
+  {
+    "Template": "a088775a-8f75-42f2-aa74-76a3f80701fa",
+    "Stats": "WPN_WarPick",
+    "DisplayName": "WarPick",
+    "Stackable": false,
+    "Kind": "",
+    "Icon": "",
+    "Slot": "Melee Main Weapon",
+    "StatsType": "Weapon"
+  },
+  {
+    "Template": "eca393b0-3f8e-4862-814b-9e236a0d4129",
+    "Stats": "OBJ_WyvernPoison",
+    "DisplayName": "WyvernPoison",
+    "Stackable": false,
+    "Kind": "verified-shape-03"
+  }
+]

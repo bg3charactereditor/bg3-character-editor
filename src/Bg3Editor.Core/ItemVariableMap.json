@@ -1,0 +1,2202 @@
+{
+  "dfafe6b2-fa8a-49c2-bf93-1966736a7ce9": [
+    {
+      "key": "Caster",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeSetCaster.ItemSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "Grenade_Explode.Position",
+      "keyType": 22,
+      "type": 12,
+      "value": "0DF0ADBA0DF0ADBA0DF0ADBA"
+    },
+    {
+      "key": "ProjectileSpell",
+      "keyType": 22,
+      "type": 22,
+      "value": "50726F6A656374696C655F4841475F4861674772656E6164655F506F69736F6E436C6F756400"
+    },
+    {
+      "key": "Exploded",
+      "keyType": 22,
+      "type": 4,
+      "value": "00000000"
+    },
+    {
+      "key": "GrenadeDestroyFromStory_Character.CharacterSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeDestroy.DamageType",
+      "keyType": 22,
+      "type": 4,
+      "value": "0DF0ADBA"
+    },
+    {
+      "key": "GrenadeDestroyFromStory_Container.ItemSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeDestroy.CharacterSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeDestroyFromStory_Container.ContainerSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "LifeTime",
+      "keyType": 22,
+      "type": 6,
+      "value": "00000000"
+    },
+    {
+      "key": "GrenadeDestroy.ItemSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "Me",
+      "keyType": 22,
+      "type": 22,
+      "value": "35306534613266332D656666332D333035622D393639362D66666564346235366137316200"
+    },
+    {
+      "key": "GrenadeDestroyFromStory_Character.ItemSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeSetCaster.CharacterCaster",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "ContainerSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "CharacterSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "FetchSpellOnDamage.FetchItemSpellOnDamage.HasSpell",
+      "keyType": 22,
+      "type": 4,
+      "value": "0DF0ADBA"
+    },
+    {
+      "key": "FetchSpellOnDamage.FetchItemSpellOnDamage.SpellID",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "FetchSpellOnDamage.FetchItemSpellOnDamage.CasterLevel",
+      "keyType": 22,
+      "type": 4,
+      "value": "0DF0ADBA"
+    }
+  ],
+  "a0b56e94-bd59-4cfd-af1b-bb07ff95f931": [
+    {
+      "key": "Caster",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeSetCaster.ItemSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "Grenade_Explode.Position",
+      "keyType": 22,
+      "type": 12,
+      "value": "0DF0ADBA0DF0ADBA0DF0ADBA"
+    },
+    {
+      "key": "ProjectileSpell",
+      "keyType": 22,
+      "type": 22,
+      "value": "50726F6A656374696C655F4841475F4861674772656E6164655F4669726500"
+    },
+    {
+      "key": "Exploded",
+      "keyType": 22,
+      "type": 4,
+      "value": "00000000"
+    },
+    {
+      "key": "GrenadeDestroyFromStory_Character.CharacterSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeDestroy.DamageType",
+      "keyType": 22,
+      "type": 4,
+      "value": "0DF0ADBA"
+    },
+    {
+      "key": "GrenadeDestroyFromStory_Container.ItemSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeDestroy.CharacterSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeDestroyFromStory_Container.ContainerSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "LifeTime",
+      "keyType": 22,
+      "type": 6,
+      "value": "00000000"
+    },
+    {
+      "key": "GrenadeDestroy.ItemSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "Me",
+      "keyType": 22,
+      "type": 22,
+      "value": "65666362356534642D306631632D353634662D393965632D65303966363162643530336500"
+    },
+    {
+      "key": "GrenadeDestroyFromStory_Character.ItemSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeSetCaster.CharacterCaster",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "ContainerSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "CharacterSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "FetchSpellOnDamage.FetchItemSpellOnDamage.HasSpell",
+      "keyType": 22,
+      "type": 4,
+      "value": "0DF0ADBA"
+    },
+    {
+      "key": "FetchSpellOnDamage.FetchItemSpellOnDamage.SpellID",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "FetchSpellOnDamage.FetchItemSpellOnDamage.CasterLevel",
+      "keyType": 22,
+      "type": 4,
+      "value": "0DF0ADBA"
+    }
+  ],
+  "3383e241-4d1c-41ad-bc81-fc548fa9062d": [
+    {
+      "key": "Caster",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeSetCaster.ItemSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "ProjectileSpell",
+      "keyType": 22,
+      "type": 22,
+      "value": "50726F6A656374696C655F536F6C7574696F6E5F4F696C5F41747461636B427566665F44657374726F7900"
+    },
+    {
+      "key": "Grenade_Explode.Position",
+      "keyType": 22,
+      "type": 12,
+      "value": "0DF0ADBA0DF0ADBA0DF0ADBA"
+    },
+    {
+      "key": "Exploded",
+      "keyType": 22,
+      "type": 4,
+      "value": "00000000"
+    },
+    {
+      "key": "GrenadeDestroyFromStory_Character.CharacterSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeDestroyFromStory_Container.ItemSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeDestroy.DamageType",
+      "keyType": 22,
+      "type": 4,
+      "value": "0DF0ADBA"
+    },
+    {
+      "key": "GrenadeDestroyFromStory_Container.ContainerSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "LifeTime",
+      "keyType": 22,
+      "type": 6,
+      "value": "00000000"
+    },
+    {
+      "key": "GrenadeDestroy.CharacterSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "Me",
+      "keyType": 22,
+      "type": 22,
+      "value": "64343539626238342D623533652D626234302D306238632D35633737383033356537333400"
+    },
+    {
+      "key": "GrenadeDestroyFromStory_Character.ItemSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeDestroy.ItemSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "ContainerSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeSetCaster.CharacterCaster",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "CharacterSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "FetchSpellOnDamage.FetchItemSpellOnDamage.HasSpell",
+      "keyType": 22,
+      "type": 4,
+      "value": "0DF0ADBA"
+    },
+    {
+      "key": "FetchSpellOnDamage.FetchItemSpellOnDamage.SpellID",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "FetchSpellOnDamage.FetchItemSpellOnDamage.CasterLevel",
+      "keyType": 22,
+      "type": 4,
+      "value": "0DF0ADBA"
+    }
+  ],
+  "e4f7cb7f-1cb3-411b-b078-f4ac25b750a8": [
+    {
+      "key": "Caster",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeSetCaster.ItemSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "ProjectileSpell",
+      "keyType": 22,
+      "type": 22,
+      "value": "50726F6A656374696C655F536F6C7574696F6E5F4F696C5F57697A6172647362616E655F44657374726F7900"
+    },
+    {
+      "key": "Grenade_Explode.Position",
+      "keyType": 22,
+      "type": 12,
+      "value": "0DF0ADBA0DF0ADBA0DF0ADBA"
+    },
+    {
+      "key": "Exploded",
+      "keyType": 22,
+      "type": 4,
+      "value": "00000000"
+    },
+    {
+      "key": "GrenadeDestroyFromStory_Character.CharacterSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeDestroyFromStory_Container.ItemSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeDestroy.DamageType",
+      "keyType": 22,
+      "type": 4,
+      "value": "0DF0ADBA"
+    },
+    {
+      "key": "GrenadeDestroyFromStory_Container.ContainerSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "LifeTime",
+      "keyType": 22,
+      "type": 6,
+      "value": "00000000"
+    },
+    {
+      "key": "GrenadeDestroy.CharacterSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "Me",
+      "keyType": 22,
+      "type": 22,
+      "value": "38646666323839332D616539382D356165362D613531652D66373463316664363963356300"
+    },
+    {
+      "key": "GrenadeDestroyFromStory_Character.ItemSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeDestroy.ItemSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "ContainerSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeSetCaster.CharacterCaster",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "CharacterSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "FetchSpellOnDamage.FetchItemSpellOnDamage.HasSpell",
+      "keyType": 22,
+      "type": 4,
+      "value": "0DF0ADBA"
+    },
+    {
+      "key": "FetchSpellOnDamage.FetchItemSpellOnDamage.SpellID",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "FetchSpellOnDamage.FetchItemSpellOnDamage.CasterLevel",
+      "keyType": 22,
+      "type": 4,
+      "value": "0DF0ADBA"
+    }
+  ],
+  "b0385b93-f525-4740-8126-471a76fa31a2": [
+    {
+      "key": "Caster",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeSetCaster.ItemSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "ProjectileSpell",
+      "keyType": 22,
+      "type": 22,
+      "value": "50726F6A656374696C655F546F78696E5F44657374726F795F53657270656E7456656E6F6D00"
+    },
+    {
+      "key": "Grenade_Explode.Position",
+      "keyType": 22,
+      "type": 12,
+      "value": "0DF0ADBA0DF0ADBA0DF0ADBA"
+    },
+    {
+      "key": "Exploded",
+      "keyType": 22,
+      "type": 4,
+      "value": "00000000"
+    },
+    {
+      "key": "GrenadeDestroyFromStory_Character.CharacterSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeDestroyFromStory_Container.ItemSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeDestroy.DamageType",
+      "keyType": 22,
+      "type": 4,
+      "value": "0DF0ADBA"
+    },
+    {
+      "key": "GrenadeDestroyFromStory_Container.ContainerSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "LifeTime",
+      "keyType": 22,
+      "type": 6,
+      "value": "00000000"
+    },
+    {
+      "key": "GrenadeDestroy.CharacterSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "Me",
+      "keyType": 22,
+      "type": 22,
+      "value": "30333635663462622D343930392D336136642D663033642D33346237646437623561656500"
+    },
+    {
+      "key": "GrenadeDestroyFromStory_Character.ItemSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeDestroy.ItemSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "ContainerSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeSetCaster.CharacterCaster",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "CharacterSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "FetchSpellOnDamage.FetchItemSpellOnDamage.HasSpell",
+      "keyType": 22,
+      "type": 4,
+      "value": "0DF0ADBA"
+    },
+    {
+      "key": "FetchSpellOnDamage.FetchItemSpellOnDamage.SpellID",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "FetchSpellOnDamage.FetchItemSpellOnDamage.CasterLevel",
+      "keyType": 22,
+      "type": 4,
+      "value": "0DF0ADBA"
+    }
+  ],
+  "eca393b0-3f8e-4862-814b-9e236a0d4129": [
+    {
+      "key": "Caster",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeSetCaster.ItemSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "ProjectileSpell",
+      "keyType": 22,
+      "type": 22,
+      "value": "50726F6A656374696C655F546F78696E5F44657374726F795F57797665726E00"
+    },
+    {
+      "key": "Grenade_Explode.Position",
+      "keyType": 22,
+      "type": 12,
+      "value": "0DF0ADBA0DF0ADBA0DF0ADBA"
+    },
+    {
+      "key": "Exploded",
+      "keyType": 22,
+      "type": 4,
+      "value": "00000000"
+    },
+    {
+      "key": "GrenadeDestroyFromStory_Character.CharacterSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeDestroyFromStory_Container.ItemSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeDestroy.DamageType",
+      "keyType": 22,
+      "type": 4,
+      "value": "0DF0ADBA"
+    },
+    {
+      "key": "GrenadeDestroyFromStory_Container.ContainerSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "LifeTime",
+      "keyType": 22,
+      "type": 6,
+      "value": "00000000"
+    },
+    {
+      "key": "GrenadeDestroy.CharacterSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "Me",
+      "keyType": 22,
+      "type": 22,
+      "value": "36386138636435342D393630302D366236302D326230332D32363637643139366563626300"
+    },
+    {
+      "key": "GrenadeDestroyFromStory_Character.ItemSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeDestroy.ItemSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "ContainerSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeSetCaster.CharacterCaster",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "CharacterSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "FetchSpellOnDamage.FetchItemSpellOnDamage.HasSpell",
+      "keyType": 22,
+      "type": 4,
+      "value": "0DF0ADBA"
+    },
+    {
+      "key": "FetchSpellOnDamage.FetchItemSpellOnDamage.SpellID",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "FetchSpellOnDamage.FetchItemSpellOnDamage.CasterLevel",
+      "keyType": 22,
+      "type": 4,
+      "value": "0DF0ADBA"
+    }
+  ],
+  "8b5f7965-6cd1-42c1-8449-c6562a270ad9": [
+    {
+      "key": "Caster",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeSetCaster.ItemSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "ProjectileSpell",
+      "keyType": 22,
+      "type": 22,
+      "value": "50726F6A656374696C655F546F78696E5F44657374726F795F426173696300"
+    },
+    {
+      "key": "Grenade_Explode.Position",
+      "keyType": 22,
+      "type": 12,
+      "value": "0DF0ADBA0DF0ADBA0DF0ADBA"
+    },
+    {
+      "key": "Exploded",
+      "keyType": 22,
+      "type": 4,
+      "value": "00000000"
+    },
+    {
+      "key": "GrenadeDestroyFromStory_Character.CharacterSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeDestroyFromStory_Container.ItemSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeDestroy.DamageType",
+      "keyType": 22,
+      "type": 4,
+      "value": "0DF0ADBA"
+    },
+    {
+      "key": "GrenadeDestroyFromStory_Container.ContainerSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "LifeTime",
+      "keyType": 22,
+      "type": 6,
+      "value": "0000803F"
+    },
+    {
+      "key": "GrenadeDestroy.CharacterSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "Me",
+      "keyType": 22,
+      "type": 22,
+      "value": "65626434636639322D303736352D393365352D303532382D35646638636539383433636200"
+    },
+    {
+      "key": "GrenadeDestroyFromStory_Character.ItemSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeDestroy.ItemSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "ContainerSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeSetCaster.CharacterCaster",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "CharacterSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "FetchSpellOnDamage.FetchItemSpellOnDamage.HasSpell",
+      "keyType": 22,
+      "type": 4,
+      "value": "0DF0ADBA"
+    },
+    {
+      "key": "FetchSpellOnDamage.FetchItemSpellOnDamage.SpellID",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "FetchSpellOnDamage.FetchItemSpellOnDamage.CasterLevel",
+      "keyType": 22,
+      "type": 4,
+      "value": "0DF0ADBA"
+    }
+  ],
+  "01985597-fceb-47d1-93ae-9cc9928ed9e7": [
+    {
+      "key": "Caster",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeSetCaster.ItemSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "ProjectileSpell",
+      "keyType": 22,
+      "type": 22,
+      "value": "50726F6A656374696C655F536F6C7574696F6E5F4F696C5F5265647563655F44657374726F7900"
+    },
+    {
+      "key": "Grenade_Explode.Position",
+      "keyType": 22,
+      "type": 12,
+      "value": "0DF0ADBA0DF0ADBA0DF0ADBA"
+    },
+    {
+      "key": "Exploded",
+      "keyType": 22,
+      "type": 4,
+      "value": "00000000"
+    },
+    {
+      "key": "GrenadeDestroyFromStory_Character.CharacterSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeDestroyFromStory_Container.ItemSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeDestroy.DamageType",
+      "keyType": 22,
+      "type": 4,
+      "value": "0DF0ADBA"
+    },
+    {
+      "key": "GrenadeDestroyFromStory_Container.ContainerSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "LifeTime",
+      "keyType": 22,
+      "type": 6,
+      "value": "00000000"
+    },
+    {
+      "key": "GrenadeDestroy.CharacterSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "Me",
+      "keyType": 22,
+      "type": 22,
+      "value": "39396330623138342D623532372D663831652D353833342D63613035656432626165393400"
+    },
+    {
+      "key": "GrenadeDestroyFromStory_Character.ItemSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeDestroy.ItemSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "ContainerSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeSetCaster.CharacterCaster",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "CharacterSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "FetchSpellOnDamage.FetchItemSpellOnDamage.HasSpell",
+      "keyType": 22,
+      "type": 4,
+      "value": "0DF0ADBA"
+    },
+    {
+      "key": "FetchSpellOnDamage.FetchItemSpellOnDamage.SpellID",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "FetchSpellOnDamage.FetchItemSpellOnDamage.CasterLevel",
+      "keyType": 22,
+      "type": 4,
+      "value": "0DF0ADBA"
+    }
+  ],
+  "3e4ce3e8-fbae-4e78-9198-e4c15485a928": [
+    {
+      "key": "Caster",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeSetCaster.ItemSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "ProjectileSpell",
+      "keyType": 22,
+      "type": 22,
+      "value": "50726F6A656374696C655F536F6C7574696F6E5F4F696C5F46726F73745F44657374726F7900"
+    },
+    {
+      "key": "Grenade_Explode.Position",
+      "keyType": 22,
+      "type": 12,
+      "value": "0DF0ADBA0DF0ADBA0DF0ADBA"
+    },
+    {
+      "key": "Exploded",
+      "keyType": 22,
+      "type": 4,
+      "value": "00000000"
+    },
+    {
+      "key": "GrenadeDestroyFromStory_Character.CharacterSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeDestroyFromStory_Container.ItemSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeDestroy.DamageType",
+      "keyType": 22,
+      "type": 4,
+      "value": "0DF0ADBA"
+    },
+    {
+      "key": "GrenadeDestroyFromStory_Container.ContainerSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "LifeTime",
+      "keyType": 22,
+      "type": 6,
+      "value": "00000000"
+    },
+    {
+      "key": "GrenadeDestroy.CharacterSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "Me",
+      "keyType": 22,
+      "type": 22,
+      "value": "35313239616535322D656466362D616138612D396635322D62306162326163363666323500"
+    },
+    {
+      "key": "GrenadeDestroyFromStory_Character.ItemSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeDestroy.ItemSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "ContainerSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeSetCaster.CharacterCaster",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "CharacterSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "FetchSpellOnDamage.FetchItemSpellOnDamage.HasSpell",
+      "keyType": 22,
+      "type": 4,
+      "value": "0DF0ADBA"
+    },
+    {
+      "key": "FetchSpellOnDamage.FetchItemSpellOnDamage.SpellID",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "FetchSpellOnDamage.FetchItemSpellOnDamage.CasterLevel",
+      "keyType": 22,
+      "type": 4,
+      "value": "0DF0ADBA"
+    }
+  ],
+  "bd118cc0-eb90-412d-8229-6749f42df5c6": [
+    {
+      "key": "Caster",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeSetCaster.ItemSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "ProjectileSpell",
+      "keyType": 22,
+      "type": 22,
+      "value": "50726F6A656374696C655F536F6C7574696F6E5F4F696C5F52656D6F7665526573697374616E6365466972655F44657374726F7900"
+    },
+    {
+      "key": "Grenade_Explode.Position",
+      "keyType": 22,
+      "type": 12,
+      "value": "0DF0ADBA0DF0ADBA0DF0ADBA"
+    },
+    {
+      "key": "Exploded",
+      "keyType": 22,
+      "type": 4,
+      "value": "00000000"
+    },
+    {
+      "key": "GrenadeDestroyFromStory_Character.CharacterSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeDestroyFromStory_Container.ItemSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeDestroy.DamageType",
+      "keyType": 22,
+      "type": 4,
+      "value": "0DF0ADBA"
+    },
+    {
+      "key": "GrenadeDestroyFromStory_Container.ContainerSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "LifeTime",
+      "keyType": 22,
+      "type": 6,
+      "value": "00000000"
+    },
+    {
+      "key": "GrenadeDestroy.CharacterSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "Me",
+      "keyType": 22,
+      "type": 22,
+      "value": "36343236383639652D613332312D363132632D656365652D62643537336664343431366100"
+    },
+    {
+      "key": "GrenadeDestroyFromStory_Character.ItemSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeDestroy.ItemSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "ContainerSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeSetCaster.CharacterCaster",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "CharacterSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "FetchSpellOnDamage.FetchItemSpellOnDamage.HasSpell",
+      "keyType": 22,
+      "type": 4,
+      "value": "0DF0ADBA"
+    },
+    {
+      "key": "FetchSpellOnDamage.FetchItemSpellOnDamage.SpellID",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "FetchSpellOnDamage.FetchItemSpellOnDamage.CasterLevel",
+      "keyType": 22,
+      "type": 4,
+      "value": "0DF0ADBA"
+    }
+  ],
+  "6db9ed3d-2d72-43ad-a2b8-02365728f29f": [
+    {
+      "key": "Caster",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeSetCaster.ItemSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "ProjectileSpell",
+      "keyType": 22,
+      "type": 22,
+      "value": "50726F6A656374696C655F506F69736F6E5F44657374726F795F554E495F42726577657200"
+    },
+    {
+      "key": "Grenade_Explode.Position",
+      "keyType": 22,
+      "type": 12,
+      "value": "0DF0ADBA0DF0ADBA0DF0ADBA"
+    },
+    {
+      "key": "Exploded",
+      "keyType": 22,
+      "type": 4,
+      "value": "00000000"
+    },
+    {
+      "key": "GrenadeDestroyFromStory_Character.CharacterSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeDestroyFromStory_Container.ItemSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeDestroy.DamageType",
+      "keyType": 22,
+      "type": 4,
+      "value": "0DF0ADBA"
+    },
+    {
+      "key": "GrenadeDestroyFromStory_Container.ContainerSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "LifeTime",
+      "keyType": 22,
+      "type": 6,
+      "value": "00000000"
+    },
+    {
+      "key": "GrenadeDestroy.CharacterSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "Me",
+      "keyType": 22,
+      "type": 22,
+      "value": "38613862323162632D316361642D613735392D663563632D32316465663062393333373800"
+    },
+    {
+      "key": "GrenadeDestroyFromStory_Character.ItemSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeDestroy.ItemSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "ContainerSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeSetCaster.CharacterCaster",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "CharacterSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "FetchSpellOnDamage.FetchItemSpellOnDamage.HasSpell",
+      "keyType": 22,
+      "type": 4,
+      "value": "0DF0ADBA"
+    },
+    {
+      "key": "FetchSpellOnDamage.FetchItemSpellOnDamage.SpellID",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "FetchSpellOnDamage.FetchItemSpellOnDamage.CasterLevel",
+      "keyType": 22,
+      "type": 4,
+      "value": "0DF0ADBA"
+    }
+  ],
+  "25fea821-5ec1-4052-bd6c-60c249e72a79": [
+    {
+      "key": "Caster",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeSetCaster.ItemSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "ProjectileSpell",
+      "keyType": 22,
+      "type": 22,
+      "value": "50726F6A656374696C655F506F74696F6E5F44657374726F795F416E7469746F78696E00"
+    },
+    {
+      "key": "Grenade_Explode.Position",
+      "keyType": 22,
+      "type": 12,
+      "value": "0DF0ADBA0DF0ADBA0DF0ADBA"
+    },
+    {
+      "key": "Exploded",
+      "keyType": 22,
+      "type": 4,
+      "value": "00000000"
+    },
+    {
+      "key": "GrenadeDestroyFromStory_Character.CharacterSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeDestroyFromStory_Container.ItemSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeDestroy.DamageType",
+      "keyType": 22,
+      "type": 4,
+      "value": "0DF0ADBA"
+    },
+    {
+      "key": "GrenadeDestroyFromStory_Container.ContainerSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "LifeTime",
+      "keyType": 22,
+      "type": 6,
+      "value": "00000000"
+    },
+    {
+      "key": "GrenadeDestroy.CharacterSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "Me",
+      "keyType": 22,
+      "type": 22,
+      "value": "38353535353165352D636433372D613238652D646564352D34393639333236613032323700"
+    },
+    {
+      "key": "GrenadeDestroyFromStory_Character.ItemSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeDestroy.ItemSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "ContainerSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeSetCaster.CharacterCaster",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "CharacterSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "FetchSpellOnDamage.FetchItemSpellOnDamage.HasSpell",
+      "keyType": 22,
+      "type": 4,
+      "value": "0DF0ADBA"
+    },
+    {
+      "key": "FetchSpellOnDamage.FetchItemSpellOnDamage.SpellID",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "FetchSpellOnDamage.FetchItemSpellOnDamage.CasterLevel",
+      "keyType": 22,
+      "type": 4,
+      "value": "0DF0ADBA"
+    }
+  ],
+  "91947f48-4368-4794-8429-2f57172dc53d": [
+    {
+      "key": "Caster",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "ExplosionProjectile",
+      "keyType": 22,
+      "type": 22,
+      "value": "50726F6A656374696C655F566F6C6174696C654974656D5F4578706C6F73696F6E00"
+    },
+    {
+      "key": "GrenadeSetCaster.ItemSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "ProjectileSpell",
+      "keyType": 22,
+      "type": 22,
+      "value": "50726F6A656374696C655F4772656E6164655F4F696C00"
+    },
+    {
+      "key": "FetchSpellOnDamage.DamageType",
+      "keyType": 22,
+      "type": 4,
+      "value": "0DF0ADBA"
+    },
+    {
+      "key": "Grenade_Explode.Position",
+      "keyType": 22,
+      "type": 12,
+      "value": "0DF0ADBA0DF0ADBA0DF0ADBA"
+    },
+    {
+      "key": "Exploded",
+      "keyType": 22,
+      "type": 4,
+      "value": "00000000"
+    },
+    {
+      "key": "GrenadeDestroyFromStory_Character.CharacterSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeDestroyFromStory_Container.ItemSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeDestroy.DamageType",
+      "keyType": 22,
+      "type": 4,
+      "value": "0DF0ADBA"
+    },
+    {
+      "key": "GrenadeDestroyFromStory_Container.ContainerSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "LifeTime",
+      "keyType": 22,
+      "type": 6,
+      "value": "00000000"
+    },
+    {
+      "key": "GrenadeDestroy.CharacterSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "Me",
+      "keyType": 22,
+      "type": 22,
+      "value": "63376536323231392D393636662D626130622D393133342D64373335666337626461646100"
+    },
+    {
+      "key": "GrenadeDestroyFromStory_Character.ItemSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeDestroy.ItemSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "ContainerSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeSetCaster.CharacterCaster",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "CharacterSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "FetchSpellOnDamage.FetchItemSpellOnDamage.HasSpell",
+      "keyType": 22,
+      "type": 4,
+      "value": "0DF0ADBA"
+    },
+    {
+      "key": "FetchSpellOnDamage.FetchItemSpellOnDamage.SpellID",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "FetchSpellOnDamage.FetchItemSpellOnDamage.CasterLevel",
+      "keyType": 22,
+      "type": 4,
+      "value": "0DF0ADBA"
+    }
+  ],
+  "212ca846-4766-4370-8847-454e59751598": [
+    {
+      "key": "Caster",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeSetCaster.ItemSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "ProjectileSpell",
+      "keyType": 22,
+      "type": 22,
+      "value": "50726F6A656374696C655F506F74696F6E5F44657374726F795F4F696C5F4F665F5468655F426173696C69736B00"
+    },
+    {
+      "key": "Grenade_Explode.Position",
+      "keyType": 22,
+      "type": 12,
+      "value": "0DF0ADBA0DF0ADBA0DF0ADBA"
+    },
+    {
+      "key": "Exploded",
+      "keyType": 22,
+      "type": 4,
+      "value": "00000000"
+    },
+    {
+      "key": "GrenadeDestroyFromStory_Character.CharacterSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeDestroyFromStory_Container.ItemSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeDestroy.DamageType",
+      "keyType": 22,
+      "type": 4,
+      "value": "0DF0ADBA"
+    },
+    {
+      "key": "GrenadeDestroyFromStory_Container.ContainerSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "LifeTime",
+      "keyType": 22,
+      "type": 6,
+      "value": "00000000"
+    },
+    {
+      "key": "GrenadeDestroy.CharacterSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "Me",
+      "keyType": 22,
+      "type": 22,
+      "value": "36663731633137652D636635302D386432362D633032392D34393039323139656232353900"
+    },
+    {
+      "key": "GrenadeDestroyFromStory_Character.ItemSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeDestroy.ItemSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "ContainerSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeSetCaster.CharacterCaster",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "CharacterSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "FetchSpellOnDamage.FetchItemSpellOnDamage.HasSpell",
+      "keyType": 22,
+      "type": 4,
+      "value": "0DF0ADBA"
+    },
+    {
+      "key": "FetchSpellOnDamage.FetchItemSpellOnDamage.SpellID",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "FetchSpellOnDamage.FetchItemSpellOnDamage.CasterLevel",
+      "keyType": 22,
+      "type": 4,
+      "value": "0DF0ADBA"
+    }
+  ],
+  "9220d896-4ff3-430f-9523-00d2a4dfbc17": [
+    {
+      "key": "Caster",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeSetCaster.ItemSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "ProjectileSpell",
+      "keyType": 22,
+      "type": 22,
+      "value": "50726F6A656374696C655F554E445F52756E65706F776465725F5669616C5F4578706C6F73696F6E00"
+    },
+    {
+      "key": "Grenade_Explode.Position",
+      "keyType": 22,
+      "type": 12,
+      "value": "0DF0ADBA0DF0ADBA0DF0ADBA"
+    },
+    {
+      "key": "Exploded",
+      "keyType": 22,
+      "type": 4,
+      "value": "00000000"
+    },
+    {
+      "key": "GrenadeDestroyFromStory_Character.CharacterSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeAttacked.ItemSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeDestroyFromStory_Container.ItemSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeAttacked.DamageType",
+      "keyType": 22,
+      "type": 4,
+      "value": "0DF0ADBA"
+    },
+    {
+      "key": "GrenadeDestroyFromStory_Container.ContainerSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "Me",
+      "keyType": 22,
+      "type": 22,
+      "value": "64303063373461322D623762342D303638652D383564612D62333161363036303532373900"
+    },
+    {
+      "key": "GrenadeDestroyFromStory_Character.ItemSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeAttacked.CharacterSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "ContainerSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeSetCaster.CharacterCaster",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "CharacterSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "FetchSpellOnDamage.FetchItemSpellOnDamage.HasSpell",
+      "keyType": 22,
+      "type": 4,
+      "value": "0DF0ADBA"
+    },
+    {
+      "key": "FetchSpellOnDamage.FetchItemSpellOnDamage.SpellID",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "FetchSpellOnDamage.FetchItemSpellOnDamage.CasterLevel",
+      "keyType": 22,
+      "type": 4,
+      "value": "0DF0ADBA"
+    }
+  ],
+  "db1675d9-5147-4201-b243-a9ee9540cbb8": [
+    {
+      "key": "Cnst.Grenade.Initialised",
+      "keyType": 22,
+      "type": 4,
+      "value": "01000000"
+    },
+    {
+      "key": "TargetEntity",
+      "keyType": 22,
+      "type": 31,
+      "value": "42C8161EDD23C960089398672AE6A4DE"
+    },
+    {
+      "key": "Cnst.DamageTrigger.Threshold",
+      "keyType": 22,
+      "type": 4,
+      "value": "00000000"
+    }
+  ],
+  "8cc1c07f-398c-42fb-9cdf-76ef052bdaa6": [
+    {
+      "key": "Cnst.Grenade.Initialised",
+      "keyType": 22,
+      "type": 4,
+      "value": "01000000"
+    },
+    {
+      "key": "TargetEntity",
+      "keyType": 22,
+      "type": 31,
+      "value": "6FC7273C9677E5DEC3B57B068B7335B4"
+    },
+    {
+      "key": "Cnst.DamageTrigger.Threshold",
+      "keyType": 22,
+      "type": 4,
+      "value": "00000000"
+    }
+  ],
+  "2f900203-cbe9-4b6c-8d63-1a9a873a13ff": [
+    {
+      "key": "Cnst.Grenade.Initialised",
+      "keyType": 22,
+      "type": 4,
+      "value": "01000000"
+    },
+    {
+      "key": "TargetEntity",
+      "keyType": 22,
+      "type": 31,
+      "value": "B451DFC19FEAB9434E39498A86DAC8EF"
+    },
+    {
+      "key": "Cnst.DamageTrigger.Threshold",
+      "keyType": 22,
+      "type": 4,
+      "value": "00000000"
+    }
+  ],
+  "1fd5d25c-806e-44ea-9f52-20df63a44e98": [
+    {
+      "key": "Cnst.Grenade.Initialised",
+      "keyType": 22,
+      "type": 4,
+      "value": "01000000"
+    },
+    {
+      "key": "TargetEntity",
+      "keyType": 22,
+      "type": 31,
+      "value": "0AB92DFA8C0C7646F5095FD7F7CD288F"
+    },
+    {
+      "key": "Cnst.DamageTrigger.Threshold",
+      "keyType": 22,
+      "type": 4,
+      "value": "00000000"
+    }
+  ],
+  "10b6acda-aa4e-46b1-aa9a-e45ab914a28d": [
+    {
+      "key": "Cnst.Grenade.Initialised",
+      "keyType": 22,
+      "type": 4,
+      "value": "01000000"
+    },
+    {
+      "key": "TargetEntity",
+      "keyType": 22,
+      "type": 31,
+      "value": "AD4B9A5440F26CECB232C8AD3EEC575B"
+    },
+    {
+      "key": "Cnst.DamageTrigger.Threshold",
+      "keyType": 22,
+      "type": 4,
+      "value": "00000000"
+    }
+  ],
+  "88be0257-cd9a-4922-85c9-178ad8579af2": [
+    {
+      "key": "Cnst.Light.WasInitialized",
+      "keyType": 22,
+      "type": 4,
+      "value": "01000000"
+    },
+    {
+      "key": "TargetEntity",
+      "keyType": 22,
+      "type": 31,
+      "value": "9555F0D3DC179A4B556C4B1DBD45C677"
+    },
+    {
+      "key": "Cnst.DamageTrigger.Threshold",
+      "keyType": 22,
+      "type": 4,
+      "value": "00000000"
+    }
+  ],
+  "d43f569e-af7b-44f6-9a70-615ceb786b78": [
+    {
+      "key": "Caster",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeSetCaster.ItemSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "Grenade_Explode.Position",
+      "keyType": 22,
+      "type": 12,
+      "value": "0DF0ADBA0DF0ADBA0DF0ADBA"
+    },
+    {
+      "key": "ProjectileSpell",
+      "keyType": 22,
+      "type": 22,
+      "value": "50726F6A656374696C655F4841475F4861674772656E6164655F506F69736F6E436C6F756400"
+    },
+    {
+      "key": "Exploded",
+      "keyType": 22,
+      "type": 4,
+      "value": "00000000"
+    },
+    {
+      "key": "GrenadeDestroyFromStory_Character.CharacterSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeDestroy.DamageType",
+      "keyType": 22,
+      "type": 4,
+      "value": "0DF0ADBA"
+    },
+    {
+      "key": "GrenadeDestroyFromStory_Container.ItemSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeDestroy.CharacterSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeDestroyFromStory_Container.ContainerSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "LifeTime",
+      "keyType": 22,
+      "type": 6,
+      "value": "00000000"
+    },
+    {
+      "key": "GrenadeDestroy.ItemSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "Me",
+      "keyType": 22,
+      "type": 22,
+      "value": "36383963303033342D313135342D326564652D316538652D66633163323635386539653000"
+    },
+    {
+      "key": "GrenadeDestroyFromStory_Character.ItemSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeSetCaster.CharacterCaster",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "ContainerSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "CharacterSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "FetchSpellOnDamage.FetchItemSpellOnDamage.HasSpell",
+      "keyType": 22,
+      "type": 4,
+      "value": "0DF0ADBA"
+    },
+    {
+      "key": "FetchSpellOnDamage.FetchItemSpellOnDamage.SpellID",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "FetchSpellOnDamage.FetchItemSpellOnDamage.CasterLevel",
+      "keyType": 22,
+      "type": 4,
+      "value": "0DF0ADBA"
+    }
+  ],
+  "d0e9a8cd-ca87-42bc-bc48-8bf20975a927": [
+    {
+      "key": "Caster",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeSetCaster.ItemSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "Grenade_Explode.Position",
+      "keyType": 22,
+      "type": 12,
+      "value": "0DF0ADBA0DF0ADBA0DF0ADBA"
+    },
+    {
+      "key": "ProjectileSpell",
+      "keyType": 22,
+      "type": 22,
+      "value": "50726F6A656374696C655F506F74696F6E5F44657374726F795F416E7469746F78696E00"
+    },
+    {
+      "key": "Exploded",
+      "keyType": 22,
+      "type": 4,
+      "value": "00000000"
+    },
+    {
+      "key": "GrenadeDestroyFromStory_Character.CharacterSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeDestroy.DamageType",
+      "keyType": 22,
+      "type": 4,
+      "value": "0DF0ADBA"
+    },
+    {
+      "key": "GrenadeDestroyFromStory_Container.ItemSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeDestroy.CharacterSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeDestroyFromStory_Container.ContainerSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "LifeTime",
+      "keyType": 22,
+      "type": 6,
+      "value": "00000000"
+    },
+    {
+      "key": "GrenadeDestroy.ItemSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "Me",
+      "keyType": 22,
+      "type": 22,
+      "value": "38343764373065662D303632642D613639302D613733342D61313166333734626565623000"
+    },
+    {
+      "key": "GrenadeDestroyFromStory_Character.ItemSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "GrenadeSetCaster.CharacterCaster",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "ContainerSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "CharacterSource",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "FetchSpellOnDamage.FetchItemSpellOnDamage.HasSpell",
+      "keyType": 22,
+      "type": 4,
+      "value": "0DF0ADBA"
+    },
+    {
+      "key": "FetchSpellOnDamage.FetchItemSpellOnDamage.SpellID",
+      "keyType": 22,
+      "type": 22,
+      "value": "3078626161646630306400"
+    },
+    {
+      "key": "FetchSpellOnDamage.FetchItemSpellOnDamage.CasterLevel",
+      "keyType": 22,
+      "type": 4,
+      "value": "0DF0ADBA"
+    }
+  ]
+}

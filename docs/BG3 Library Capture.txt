@@ -1,0 +1,85 @@
+BG3 library capture
+
+1. Load a save in Baldur's Gate 3.
+2. Save the game as Library before.
+3. Paste the Script Extender block below into the server console.
+4. Save the game as Library after.
+
+Open the Script Extender console, press Enter, and type server if the console is not already on the server. Then paste one of the two scripts.
+
+The block script uses Script Extender multi-line mode. The first line must be exactly --[[ and the last line must be exactly ]]--. If a single paste of that block does nothing, paste the one-line fallback instead.
+
+Each line uses a template UUID listed on bg3.wiki. The plain Longbow UUID on that wiki is a base template, and the Longbow talk page says that UUID spawns a bow with a missing texture, so this script uses Longbow +1. The plain Arrow UUID is BASE_LOOT_Arrow, so this script uses Arrow of Fire. Keys checked on bg3.wiki are Story Items, so no key is spawned.
+
+Block script:
+
+--[[
+local host = Osi.GetHostCharacter()
+local items = {
+  {"1c3c9c74-34a1-4685-989e-410dc080be6f", 5, "gold"},
+  {"e32a200c-5b63-414d-ae57-00e7b38f125b", 5, "thieves tools"},
+  {"22c74b5e-bef2-41b1-b9ed-f4acc766d4ee", 5, "trap disarm toolkit"},
+  {"d47006e9-8a51-453d-b200-9e0d42e9bbab", 5, "potion of healing"},
+  {"c69fb092-2f4f-4688-82b6-7d92405626b1", 5, "elixir of hill giant strength"},
+  {"945cd4f0-991b-4663-b72e-790d49fee27e", 5, "scroll of magic missile"},
+  {"e8bbe73a-e1dc-4d2e-910f-318db7aee382", 5, "red apple"},
+  {"398e7328-ce90-4c02-94a2-93341fac499a", 5, "supply pack"},
+  {"9a142fae-bcea-4e88-a407-16d3b27468b9", 5, "arrow of fire"},
+  {"0b1aa718-fe45-4e4c-8811-ced51c581075", 5, "alchemists fire"},
+  {"6cbbe9f6-c346-4d6c-b1f1-4cbe6aaf99ef", 1, "onyx"},
+  {"ecfb9f69-5bc3-402e-acd8-c91d57e28403", 1, "greatsword"},
+  {"1865323f-b428-4791-a0a9-578841e57463", 1, "longsword"},
+  {"467ddb4f-6791-41fa-99f7-ee8620d63bbe", 1, "shortsword"},
+  {"868217db-9dcb-414c-bb88-e321ab3e0349", 1, "scimitar"},
+  {"7061f489-4b13-4982-aa09-cf0ad961e75f", 1, "rapier"},
+  {"569b0f3d-abcd-4b01-aaf0-979091288163", 1, "dagger"},
+  {"d5712e24-ce9e-42ce-8fad-6e049b62c28c", 1, "greataxe"},
+  {"a086b825-8f17-4f0e-855b-178f8cdc515a", 1, "battleaxe"},
+  {"46b64a36-8446-45bd-98e8-ee81e3136baa", 1, "handaxe"},
+  {"6b17998d-2e79-405d-8b1f-beb53658312f", 1, "warhammer"},
+  {"5487ceb4-b009-46ae-8ed6-cd3baaf0a18d", 1, "maul"},
+  {"3186796d-3ab3-4d49-bfc2-cba1aff0cf5a", 1, "mace"},
+  {"26a9fba6-1a60-4691-84ea-da7ffcb304e0", 1, "morningstar"},
+  {"9f0f1c0e-012d-44e1-9b29-86c64d2bf675", 1, "spear"},
+  {"baa5b139-42ad-40fd-b6c3-6b52b092c48e", 1, "pike"},
+  {"f928a70d-5b23-4605-9cae-5342f9ed206e", 1, "halberd"},
+  {"99f3b2d9-e03d-4cd5-9a67-5435a95682da", 1, "glaive"},
+  {"d3807461-7c32-44ae-9aba-49ef4d3bf35e", 1, "trident"},
+  {"0a7adc8d-b561-4f81-a8f2-ec07b5d54955", 1, "javelin"},
+  {"96e2abaf-78ff-4dcb-a6a3-a5f0c348bd9f", 1, "quarterstaff"},
+  {"d9c87013-1f41-4c17-b71d-f353ec0d64e8", 1, "club"},
+  {"19ce6720-03b6-4d22-bf35-4963b510d1da", 1, "greatclub"},
+  {"9eadef92-5dd0-408e-9b55-1cf791cafe9d", 1, "flail"},
+  {"50d677ed-3a0e-40e9-8291-ee6823af5672", 1, "sickle"},
+  {"a088775a-8f75-42f2-aa74-76a3f80701fa", 1, "war pick"},
+  {"494f21ac-5a1b-4e91-bd30-551b79532516", 1, "light hammer"},
+  {"049173ec-636a-487e-a9ed-bfafeadf6bb7", 1, "longbow plus 1"},
+  {"c5403c1d-f372-43e1-927a-9189e9e3545d", 1, "shortbow"},
+  {"43b7fbf5-7f6e-4e9e-bce7-c679eea44593", 1, "light crossbow"},
+  {"04622e3d-5b3f-4f2c-a0db-513a717d911f", 1, "heavy crossbow"},
+  {"a5d843ab-c3af-4e60-a925-bb2e15828938", 1, "hand crossbow"},
+  {"c069f1f2-1040-4c71-b796-5a95eecfa711", 1, "shield"},
+  {"02ae5d88-8044-43df-8363-02a2900776db", 1, "leather armour"},
+  {"ca0aafad-0f1e-4d76-8e3b-925397bb436b", 1, "scale mail"},
+  {"b973e3cb-c18d-4514-ba01-ebcabbf26968", 1, "chain mail"},
+  {"95b4e2c4-759a-4d33-a2d1-4e0ee6ed4f29", 1, "plate armour"},
+  {"f369f4fa-2da7-4693-a147-16cfaf02bca5", 1, "homely clothes"},
+  {"c58a1f91-ec1b-49c8-96ab-d94d4be4b584", 1, "leather helmet"},
+  {"602f62dd-0fba-4438-ad68-b846f17ac538", 1, "cloak of protection"},
+  {"8e34fd76-8b6d-48a5-89e3-942289bec31e", 1, "leather gloves"},
+  {"969bab00-b269-46a5-a7e9-dd4887814719", 1, "leather boots"},
+  {"338848e7-b2c6-4f97-879b-cb3439b4f959", 1, "amulet of misty step"},
+  {"1352a999-76cc-46c5-a67a-26edc2011911", 1, "ring of protection"},
+  {"8f98a7e7-c773-4b58-9127-5cf79b9206e9", 1, "lute"},
+  {"fab86448-9438-47dc-a035-1735012efda9", 1, "book"},
+  {"47805d79-88f1-4933-86eb-f78f67cbc33f", 1, "backpack"}
+}
+for _, item in ipairs(items) do
+  Osi.TemplateAddTo(item[1], host, item[2])
+  print("Library: " .. item[3])
+end
+]]--
+
+One-line fallback:
+
+local host=Osi.GetHostCharacter(); local items={{"1c3c9c74-34a1-4685-989e-410dc080be6f",5,"gold"},{"e32a200c-5b63-414d-ae57-00e7b38f125b",5,"thieves tools"},{"22c74b5e-bef2-41b1-b9ed-f4acc766d4ee",5,"trap disarm toolkit"},{"d47006e9-8a51-453d-b200-9e0d42e9bbab",5,"potion of healing"},{"c69fb092-2f4f-4688-82b6-7d92405626b1",5,"elixir of hill giant strength"},{"945cd4f0-991b-4663-b72e-790d49fee27e",5,"scroll of magic missile"},{"e8bbe73a-e1dc-4d2e-910f-318db7aee382",5,"red apple"},{"398e7328-ce90-4c02-94a2-93341fac499a",5,"supply pack"},{"9a142fae-bcea-4e88-a407-16d3b27468b9",5,"arrow of fire"},{"0b1aa718-fe45-4e4c-8811-ced51c581075",5,"alchemists fire"},{"6cbbe9f6-c346-4d6c-b1f1-4cbe6aaf99ef",1,"onyx"},{"ecfb9f69-5bc3-402e-acd8-c91d57e28403",1,"greatsword"},{"1865323f-b428-4791-a0a9-578841e57463",1,"longsword"},{"467ddb4f-6791-41fa-99f7-ee8620d63bbe",1,"shortsword"},{"868217db-9dcb-414c-bb88-e321ab3e0349",1,"scimitar"},{"7061f489-4b13-4982-aa09-cf0ad961e75f",1,"rapier"},{"569b0f3d-abcd-4b01-aaf0-979091288163",1,"dagger"},{"d5712e24-ce9e-42ce-8fad-6e049b62c28c",1,"greataxe"},{"a086b825-8f17-4f0e-855b-178f8cdc515a",1,"battleaxe"},{"46b64a36-8446-45bd-98e8-ee81e3136baa",1,"handaxe"},{"6b17998d-2e79-405d-8b1f-beb53658312f",1,"warhammer"},{"5487ceb4-b009-46ae-8ed6-cd3baaf0a18d",1,"maul"},{"3186796d-3ab3-4d49-bfc2-cba1aff0cf5a",1,"mace"},{"26a9fba6-1a60-4691-84ea-da7ffcb304e0",1,"morningstar"},{"9f0f1c0e-012d-44e1-9b29-86c64d2bf675",1,"spear"},{"baa5b139-42ad-40fd-b6c3-6b52b092c48e",1,"pike"},{"f928a70d-5b23-4605-9cae-5342f9ed206e",1,"halberd"},{"99f3b2d9-e03d-4cd5-9a67-5435a95682da",1,"glaive"},{"d3807461-7c32-44ae-9aba-49ef4d3bf35e",1,"trident"},{"0a7adc8d-b561-4f81-a8f2-ec07b5d54955",1,"javelin"},{"96e2abaf-78ff-4dcb-a6a3-a5f0c348bd9f",1,"quarterstaff"},{"d9c87013-1f41-4c17-b71d-f353ec0d64e8",1,"club"},{"19ce6720-03b6-4d22-bf35-4963b510d1da",1,"greatclub"},{"9eadef92-5dd0-408e-9b55-1cf791cafe9d",1,"flail"},{"50d677ed-3a0e-40e9-8291-ee6823af5672",1,"sickle"},{"a088775a-8f75-42f2-aa74-76a3f80701fa",1,"war pick"},{"494f21ac-5a1b-4e91-bd30-551b79532516",1,"light hammer"},{"049173ec-636a-487e-a9ed-bfafeadf6bb7",1,"longbow plus 1"},{"c5403c1d-f372-43e1-927a-9189e9e3545d",1,"shortbow"},{"43b7fbf5-7f6e-4e9e-bce7-c679eea44593",1,"light crossbow"},{"04622e3d-5b3f-4f2c-a0db-513a717d911f",1,"heavy crossbow"},{"a5d843ab-c3af-4e60-a925-bb2e15828938",1,"hand crossbow"},{"c069f1f2-1040-4c71-b796-5a95eecfa711",1,"shield"},{"02ae5d88-8044-43df-8363-02a2900776db",1,"leather armour"},{"ca0aafad-0f1e-4d76-8e3b-925397bb436b",1,"scale mail"},{"b973e3cb-c18d-4514-ba01-ebcabbf26968",1,"chain mail"},{"95b4e2c4-759a-4d33-a2d1-4e0ee6ed4f29",1,"plate armour"},{"f369f4fa-2da7-4693-a147-16cfaf02bca5",1,"homely clothes"},{"c58a1f91-ec1b-49c8-96ab-d94d4be4b584",1,"leather helmet"},{"602f62dd-0fba-4438-ad68-b846f17ac538",1,"cloak of protection"},{"8e34fd76-8b6d-48a5-89e3-942289bec31e",1,"leather gloves"},{"969bab00-b269-46a5-a7e9-dd4887814719",1,"leather boots"},{"338848e7-b2c6-4f97-879b-cb3439b4f959",1,"amulet of misty step"},{"1352a999-76cc-46c5-a67a-26edc2011911",1,"ring of protection"},{"8f98a7e7-c773-4b58-9127-5cf79b9206e9",1,"lute"},{"fab86448-9438-47dc-a035-1735012efda9",1,"book"},{"47805d79-88f1-4933-86eb-f78f67cbc33f",1,"backpack"}}; for _,item in ipairs(items) do Osi.TemplateAddTo(item[1], host, item[2]); print("Library: "..item[3]); end

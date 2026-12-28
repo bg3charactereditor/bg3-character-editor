@@ -1,0 +1,103 @@
+stats	template	icon	slot	type	proficiency	shield	armor	object	group	stack	container
+ARM_Boots_Leather	969bab00-b269-46a5-a7e9-dd4887814719	Item_ARM_Boots_Leather_2	Boots	Armor		No	Leather			0	0
+ARM_Camp_Body	f369f4fa-2da7-4693-a147-16cfaf02bca5		VanityBody	Armor		No	None			0	0
+ARM_ChainMail_Body	b973e3cb-c18d-4514-ba01-ebcabbf26968		Breast	Armor	HeavyArmor	No	ChainMail			0	0
+ARM_Gloves_Leather	8e34fd76-8b6d-48a5-89e3-942289bec31e	Item_ARM_Gloves_Leather_3	Gloves	Armor		No	None		Gloves	0	0
+ARM_Helmet_Leather	c58a1f91-ec1b-49c8-96ab-d94d4be4b584	Item_ARM_Helmet_Leather	Helmet	Armor	LightArmor	No	Leather			0	0
+ARM_Instrument_Lute	8f98a7e7-c773-4b58-9127-5cf79b9206e9	Item_TOOL_GEN_Music_Guitar_Lute_A	MusicalInstrument	Armor	MusicalInstrument					0	0
+ARM_Leather_Body	02ae5d88-8044-43df-8363-02a2900776db		Breast	Armor	LightArmor	No	Leather			0	0
+ARM_Plate_Body	95b4e2c4-759a-4d33-a2d1-4e0ee6ed4f29		Breast	Armor	HeavyArmor	No	Plate			0	0
+ARM_ScaleMail_Body	ca0aafad-0f1e-4d76-8e3b-925397bb436b		Breast	Armor	MediumArmor	No	ScaleMail			0	0
+ARM_Shield_D	c069f1f2-1040-4c71-b796-5a95eecfa711		Melee Offhand Weapon	Armor	Shields	Yes	None			0	0
+BOOK_GEN_Gods_AforAzuth1	fab86448-9438-47dc-a035-1735012efda9	Item_BOOK_GEN_Book_B		Object				BookChildren		1	0
+CONS_FOOD_Fruit_Apple	e8bbe73a-e1dc-4d2e-910f-318db7aee382			Object				Ingredient		1	0
+CRE_BloodOfLathander	96a35552-0c05-4df0-9974-2a8f142e4be6	Item_WPN_HUM_Sun_Mace_A	Melee Main Weapon	Weapon	Maces;SimpleWeapons					0	0
+GOB_DrowCommander_Amulet	338848e7-b2c6-4f97-879b-cb3439b4f959	Item_LOOT_GEN_Amulet_Necklace_B_Silver_A_1	Amulet	Armor		No	None			0	0
+MAG_BG_OfDexterity_Gloves	f3775096-0055-4d35-8cc0-f5765284bc7d		Gloves	Armor		No	None		Gloves	0	0
+MAG_BG_OfTheMasters_Legacy_Gauntlet	c9ea7679-d30a-481f-b45b-c0427d569ec7		Gloves	Armor	MediumArmor	No	None		Gloves	0	0
+MAG_Bhaalist_Armor	443b2caf-8d36-42cf-b389-d774229ed18c		Breast	Armor	LightArmor	No	StuddedLeather			0	0
+MAG_Bhaalist_Gloves	afd74d05-7c24-45ec-8033-84f365e6ea5f		Gloves	Armor		No	None		Gloves	0	0
+MAG_Bhaalist_Hat	d5d22dfc-bba4-4e2c-ba71-c804d3b47919		Helmet	Armor		No	Cloth			0	0
+MAG_Critical_CriticalExecution_Ring	2f2d4bf3-6a14-43f5-81fe-e14aa9871215		Ring	Armor		No	None			0	0
+MAG_DeadShot_Longbow	269b2b03-aaaf-4635-98e2-e9b32dab5ffa		Ranged Main Weapon	Weapon	Longbows;MartialWeapons					0	0
+MAG_Duergar_Sword_KingsKnife	025e162a-45ec-4f4c-89da-04d8e8dfe606		Melee Main Weapon	Weapon	Shortswords;MartialWeapons					0	0
+MAG_EndGame_HalfPlate	42e6357a-4c05-4eda-9415-6b6b4c7d44c5		Breast	Armor	MediumArmor	No	HalfPlate			0	0
+MAG_EndGame_Metal_Boots	f3d8ff49-eaac-4c10-9421-3fd2180c7b39		Boots	Armor	MediumArmor	No	Plate			0	0
+MAG_EndGame_Plate_Armor	fb2ff6d1-3096-4904-813c-a448e3fbec4d		Breast	Armor	HeavyArmor	No	Plate			0	0
+MAG_EndGameCaster_Robe	56906f41-61a3-4c23-aa46-2295e08d9add	Generated_MAG_EndGameCaster_Robe_A_Magic	Breast	Armor		No	None			0	0
+MAG_Giantslayer_Greatsword	7219fca3-5f41-43a0-8253-f4c09d8b6308		Melee Main Weapon	Weapon	Greatswords;MartialWeapons					0	0
+MAG_GreaterNecromancy_Staff	ecb02247-a407-445e-8046-856133d198bf	Item_WPN_HUM_Staff_Carrion_A	Melee Main Weapon	Weapon	Quarterstaffs;SimpleWeapons					0	0
+MAG_Infernal_Metal_Boots	bc82f909-ade5-4ada-9b94-cec7ca1d4a68	Generated_MAG_Infernal_Metal_Boots_Magic	Boots	Armor		No	Plate			0	0
+MAG_Infernal_Metal_Gloves	ad219a90-ab3d-4821-8206-011293f5837b	Item_ARM_Gloves_Demon_A	Gloves	Armor		No	None		Gloves	0	0
+MAG_Infernal_Metal_Helmet	1c198060-6b6a-41c5-82ce-a3d3c3d76404	Item_ARM_Helmet_Demon_A	Helmet	Armor		No	Plate			0	0
+MAG_Infernal_Plate_Armor	7ae705fd-1cfd-4482-a584-d2e68f9c1262	Item_MAG_Infernal_Plate_Armor	Breast	Armor		No	Plate			0	0
+MAG_JusticiarArmor_Gloves	518a925b-eb77-44e7-999d-e8c195b2261d	Generated_UNI_SHA_JusticiarArmor_Gloves_Magic	Gloves	Armor		No	None		Gloves	0	0
+MAG_ofGreaterHealth_Amulet	5ed63342-30c9-456d-9a57-a88c8596c0c9	Item_MAG_ofGreaterHealth_Amulet	Amulet	Armor		No	None			0	0
+MAG_OfTheDevout_Amulet	1acf71e6-6bca-4d9b-9d24-739823e10723	Item_MAG_OfTheDevout_Amulet	Amulet	Armor		No	None			0	0
+MAG_PHB_CloakOfDisplacement_Cloak	257aed3e-370d-40b3-b464-de10257dd82b		Cloak	Armor		No	Cloth			0	0
+MAG_PHB_CloakOfProtection_Cloak	602f62dd-0fba-4438-ad68-b846f17ac538	Generated_MAG_PHB_CloakOfProtection_Cloak_Magic	Cloak	Armor		No	Cloth			0	0
+MAG_PHB_Ring_Of_Protection	1352a999-76cc-46c5-a67a-26edc2011911	Item_MAG_PHB_Ring_Of_Protection	Ring	Armor		No	None			0	0
+MAG_Radiant_Radiating_Helmet	5b3c40c5-b0c0-44b5-9b75-e642069fd2cc		Helmet	Armor	MediumArmor	No	Plate			0	0
+MAG_Radiant_RadiatingOrb_Gloves	e8a72355-b81f-484e-bc7d-945ec81c04a3		Gloves	Armor		No	None		Gloves	0	0
+MAG_Radiant_RadiatingOrb_Ring	3bd041cf-bff5-4464-9002-5c17b957b3c7	Item_LOOT_GEN_Ring_A_Simple_Gold_1	Ring	Armor		No	None			0	0
+MAG_Restoration_SpellSlotRestoration_Amulet	ba147dc7-98bc-4bfb-9fbc-efa1735d0841		Amulet	Armor		No	None			0	0
+MAG_RiskyAttack_Ring	6fa51fb6-0c99-4e2e-bf3c-f4fe18fd64a7	Item_LOOT_GEN_Ring_E_Gold_A_1	Ring	Armor		No	None			0	0
+MAG_StrongString_Longbow	13236988-83df-4bf2-8005-b4ac31f21ff4	Item_WPN_HUM_Longbow_A_1	Ranged Main Weapon	Weapon	Longbows;MartialWeapons					0	0
+MAG_TheBulwark_Shield	4f313dde-14bb-43a2-abdd-07b2eb38b33a	Item_MAG_TheBulwark_Shield	Melee Offhand Weapon	Armor	Shields	Yes	None			0	0
+MAG_TheChromatic_Staff	7e39ad11-f8c3-421a-940c-05348c420c7d		Melee Main Weapon	Weapon	Quarterstaffs;SimpleWeapons					0	0
+MAG_TheCrimson_Shortsword	5961d027-75fd-4ad7-964c-8b786b5839fb		Melee Main Weapon	Weapon	Shortswords;MartialWeapons;Scimitars					0	0
+MAG_TheThorns_Trident	daf0be7f-87d9-448a-b94e-471ffec40ac5		Melee Main Weapon	Weapon	Tridents;MartialWeapons					0	0
+MAG_TheVictory_Longbow	7e81bb6a-f465-4fe9-b1db-7ce6198246ba		Ranged Main Weapon	Weapon	Longbows;MartialWeapons					0	0
+MAG_WYR_Hellrider_Longbow	75c90d55-c262-446d-937c-8adbef1e3e93	Item_WPN_HUM_Longbow_A_1	Ranged Main Weapon	Weapon	Longbows;MartialWeapons					0	0
+OBJ_ArrowOfFire	9a142fae-bcea-4e88-a407-16d3b27468b9			Object				ArrowCommon		1	0
+OBJ_Backpack	47805d79-88f1-4933-86eb-f78f67cbc33f			Object						0	1
+OBJ_Backpack_CampSupplies	efcb70b7-868b-4214-968a-e23f6ad586bc			Object						0	1
+OBJ_Bag_AlchemyPouch	b7543ff4-5010-4c01-9bcd-4da1047aebfc			Object						0	1
+OBJ_Camp_Pack	398e7328-ce90-4c02-94a2-93341fac499a			Object						1	0
+OBJ_FireBottle	0b1aa718-fe45-4e4c-8811-ced51c581075			Object				Throwable		1	0
+OBJ_GenericLootItem	2e40240b-77d3-400b-bd6a-caff66a85833			Object						0	1
+OBJ_GoldPile	1c3c9c74-34a1-4685-989e-410dc080be6f			Object				Gold		1	0
+OBJ_Keychain	ee329627-dbee-405f-b9a6-b260de9ad34c			Object						0	1
+OBJ_Kit_ThievesTools	e32a200c-5b63-414d-ae57-00e7b38f125b	Item_TOOL_GEN_ThievesTools_A_Closed_A		Object						1	0
+OBJ_Kit_TrapDisarm	22c74b5e-bef2-41b1-b9ed-f4acc766d4ee			Object						1	0
+OBJ_Onyx	6cbbe9f6-c346-4d6c-b1f1-4cbe6aaf99ef			Object				PreciousGem_2		1	0
+OBJ_Potion_Healing	d47006e9-8a51-453d-b200-9e0d42e9bbab			Object				PotionHealing		1	0
+OBJ_Potion_Of_Hill_Giant_Strength	c69fb092-2f4f-4688-82b6-7d92405626b1			Object				PotionUtility		1	0
+OBJ_Scroll_MagicMissile	945cd4f0-991b-4663-b72e-790d49fee27e			Object				MagicScroll		1	0
+ORI_Wyll_Infernal_Rapier	e925fb75-96a5-4634-9e0b-a239e48da115	Item_ORI_Wyll_Infernal_Rapier	Melee Main Weapon	Weapon	Rapiers;MartialWeapons					0	0
+UNI_ARM_OfDefense_Gloves	58315437-f06a-4797-a26a-6bbcff80c4fe		Gloves	Armor		No	None		Gloves	0	0
+UNI_DarkJusticiar_Helmet	3523b640-e9da-4d89-b031-6ffe1d5fd3ed	Item_ARM_Helmet_Metal_Dark_Justiciar_A_Magic	Helmet	Armor	MediumArmor	No	Plate			0	0
+UNI_DarkJusticiarArmor_HalfPlate	742d43ff-b74d-4cbe-9554-51773bbccdc2	Item_ARM_ChainShirt_Justiciar	Breast	Armor	MediumArmor	No	HalfPlate			0	0
+UNI_DarkUrge_Bhaal_Cloak	dff731f7-d6da-403d-80cf-7f3d9cc7345b		Cloak	Armor		No	Cloth			0	0
+UNI_SHA_DarkJusticiar_Boots	e33850ba-f697-40f5-abec-2951077f2cef	Item_ARM_Boots_Metal_1	Boots	Armor	MediumArmor	No	Plate			0	0
+WPN_Battleaxe	a086b825-8f17-4f0e-855b-178f8cdc515a		Melee Main Weapon	Weapon	Battleaxes;MartialWeapons					0	0
+WPN_Club	d9c87013-1f41-4c17-b71d-f353ec0d64e8	Item_WPN_HUM_Club_A_0	Melee Main Weapon	Weapon	Clubs;SimpleWeapons					0	0
+WPN_Dagger	569b0f3d-abcd-4b01-aaf0-979091288163		Melee Main Weapon	Weapon	Daggers;SimpleWeapons					0	0
+WPN_Flail	9eadef92-5dd0-408e-9b55-1cf791cafe9d		Melee Main Weapon	Weapon	Flails;MartialWeapons					0	0
+WPN_Glaive	99f3b2d9-e03d-4cd5-9a67-5435a95682da		Melee Main Weapon	Weapon	Glaives;MartialWeapons					0	0
+WPN_Greataxe	d5712e24-ce9e-42ce-8fad-6e049b62c28c		Melee Main Weapon	Weapon	Greataxes;MartialWeapons					0	0
+WPN_Greatclub	19ce6720-03b6-4d22-bf35-4963b510d1da		Melee Main Weapon	Weapon	Greatclubs;SimpleWeapons					0	0
+WPN_Greatsword	ecfb9f69-5bc3-402e-acd8-c91d57e28403		Melee Main Weapon	Weapon	Greatswords;MartialWeapons					0	0
+WPN_Halberd	f928a70d-5b23-4605-9cae-5342f9ed206e		Melee Main Weapon	Weapon	Halberds;MartialWeapons					0	0
+WPN_Handaxe	46b64a36-8446-45bd-98e8-ee81e3136baa		Melee Main Weapon	Weapon	Handaxes;SimpleWeapons					0	0
+WPN_HandCrossbow	a5d843ab-c3af-4e60-a925-bb2e15828938		Ranged Main Weapon	Weapon	HandCrossbows;MartialWeapons					0	0
+WPN_HeavyCrossbow	04622e3d-5b3f-4f2c-a0db-513a717d911f		Ranged Main Weapon	Weapon	HeavyCrossbows;MartialWeapons					0	0
+WPN_Javelin	0a7adc8d-b561-4f81-a8f2-ec07b5d54955		Melee Main Weapon	Weapon	Javelins;SimpleWeapons					0	0
+WPN_LightCrossbow	43b7fbf5-7f6e-4e9e-bce7-c679eea44593		Ranged Main Weapon	Weapon	LightCrossbows;SimpleWeapons					0	0
+WPN_LightHammer	494f21ac-5a1b-4e91-bd30-551b79532516		Melee Main Weapon	Weapon	LightHammers;SimpleWeapons					0	0
+WPN_Longbow_1	049173ec-636a-487e-a9ed-bfafeadf6bb7	Item_WPN_HUM_Longbow_A_1	Ranged Main Weapon	Weapon	Longbows;MartialWeapons					0	0
+WPN_Longsword	1865323f-b428-4791-a0a9-578841e57463	Item_WPN_HUM_Longsword_A_0	Melee Main Weapon	Weapon	Longswords;MartialWeapons					0	0
+WPN_Mace	3186796d-3ab3-4d49-bfc2-cba1aff0cf5a		Melee Main Weapon	Weapon	Maces;SimpleWeapons					0	0
+WPN_Maul	5487ceb4-b009-46ae-8ed6-cd3baaf0a18d		Melee Main Weapon	Weapon	Mauls;MartialWeapons					0	0
+WPN_Morningstar	26a9fba6-1a60-4691-84ea-da7ffcb304e0		Melee Main Weapon	Weapon	Morningstars;MartialWeapons					0	0
+WPN_Pike	baa5b139-42ad-40fd-b6c3-6b52b092c48e		Melee Main Weapon	Weapon	Pikes;MartialWeapons					0	0
+WPN_Quarterstaff	96e2abaf-78ff-4dcb-a6a3-a5f0c348bd9f		Melee Main Weapon	Weapon	Quarterstaffs;SimpleWeapons					0	0
+WPN_Rapier	7061f489-4b13-4982-aa09-cf0ad961e75f		Melee Main Weapon	Weapon	Rapiers;MartialWeapons					0	0
+WPN_Scimitar	868217db-9dcb-414c-bb88-e321ab3e0349		Melee Main Weapon	Weapon	Scimitars;MartialWeapons					0	0
+WPN_Shortbow	c5403c1d-f372-43e1-927a-9189e9e3545d		Ranged Main Weapon	Weapon	Shortbows;SimpleWeapons					0	0
+WPN_Shortsword	467ddb4f-6791-41fa-99f7-ee8620d63bbe		Melee Main Weapon	Weapon	Shortswords;MartialWeapons					0	0
+WPN_Sickle	50d677ed-3a0e-40e9-8291-ee6823af5672		Melee Main Weapon	Weapon	Sickles;SimpleWeapons					0	0
+WPN_Spear	9f0f1c0e-012d-44e1-9b29-86c64d2bf675		Melee Main Weapon	Weapon	Spears;SimpleWeapons					0	0
+WPN_Trident	d3807461-7c32-44ae-9aba-49ef4d3bf35e		Melee Main Weapon	Weapon	Tridents;MartialWeapons					0	0
+WPN_Warhammer	6b17998d-2e79-405d-8b1f-beb53658312f		Melee Main Weapon	Weapon	Warhammers;MartialWeapons					0	0
+WPN_WarPick	a088775a-8f75-42f2-aa74-76a3f80701fa		Melee Main Weapon	Weapon	Warpicks;MartialWeapons					0	0

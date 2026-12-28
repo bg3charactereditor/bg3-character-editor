@@ -1,0 +1,455 @@
+// Classification fields for the 57 library-capture templates.
+// Parent rows are included so Slot, proficiency, and use type can be inherited.
+// These are stats rows only. They are not a copy of the game packages.
+
+new entry "OBJ_GoldPile"
+type "Object"
+using "_Gold"
+data "ObjectCategory" "Gold"
+
+new entry "_Gold"
+type "Object"
+using "_BaseItem"
+
+new entry "_BaseItem"
+type "Object"
+data "ItemUseType" "None"
+
+new entry "OBJ_Kit_ThievesTools"
+type "Object"
+using "_Kit"
+
+new entry "_Kit"
+type "Object"
+using "_Tool"
+
+new entry "_Tool"
+type "Object"
+using "_Loot"
+
+new entry "_Loot"
+type "Object"
+using "_BaseItem"
+
+new entry "OBJ_Kit_TrapDisarm"
+type "Object"
+using "_Kit"
+
+new entry "OBJ_Potion_Healing"
+type "Object"
+using "_Potion"
+data "ObjectCategory" "PotionHealing"
+
+new entry "_Potion"
+type "Object"
+using "_Consumable"
+data "ItemUseType" "Potion"
+
+new entry "_Consumable"
+type "Object"
+using "_BaseItem"
+
+new entry "OBJ_Potion_Of_Hill_Giant_Strength"
+type "Object"
+using "_Potion"
+data "ObjectCategory" "PotionUtility"
+
+new entry "OBJ_Scroll_MagicMissile"
+type "Object"
+using "_MagicScroll"
+data "ObjectCategory" "MagicScroll"
+
+new entry "_MagicScroll"
+type "Object"
+using "OBJ_Scroll_Indestructible"
+data "ItemUseType" "Scroll"
+
+new entry "OBJ_Scroll_Indestructible"
+type "Object"
+using "OBJ_Scroll"
+
+new entry "OBJ_Scroll"
+type "Object"
+using "_Book"
+
+new entry "_Book"
+type "Object"
+using "_Loot"
+
+new entry "CONS_FOOD_Fruit_Apple"
+type "Object"
+using "CONS_GenericFoodItem"
+data "ObjectCategory" "Ingredient"
+
+new entry "CONS_GenericFoodItem"
+type "Object"
+using "_Food"
+
+new entry "_Food"
+type "Object"
+using "_Consumable"
+
+new entry "OBJ_Camp_Pack"
+type "Object"
+using "_Supply"
+
+new entry "_Supply"
+type "Object"
+using "_BaseItem"
+
+new entry "OBJ_ArrowOfFire"
+type "Object"
+using "_Arrow"
+data "ObjectCategory" "ArrowCommon"
+
+new entry "_Arrow"
+type "Object"
+using "_BaseItem"
+data "ItemUseType" "Arrow"
+
+new entry "OBJ_FireBottle"
+type "Object"
+using "_Grenade"
+data "ObjectCategory" "Throwable"
+
+new entry "_Grenade"
+type "Object"
+using "_BaseItem"
+data "ItemUseType" "Grenade"
+
+new entry "OBJ_Onyx"
+type "Object"
+using "OBJ_GemGeneric"
+data "ObjectCategory" "PreciousGem_2"
+
+new entry "OBJ_GemGeneric"
+type "Object"
+using "_Loot"
+
+new entry "WPN_Greatsword"
+type "Weapon"
+using "_BaseWeapon"
+data "Proficiency Group" "Greatswords;MartialWeapons"
+
+new entry "_BaseWeapon"
+type "Weapon"
+data "Slot" "Melee Main Weapon"
+
+new entry "WPN_Longsword"
+type "Weapon"
+using "_BaseWeapon"
+data "Proficiency Group" "Longswords;MartialWeapons"
+
+new entry "WPN_Shortsword"
+type "Weapon"
+using "_BaseWeapon"
+data "Proficiency Group" "Shortswords;MartialWeapons"
+
+new entry "WPN_Scimitar"
+type "Weapon"
+using "_BaseWeapon"
+data "Proficiency Group" "Scimitars;MartialWeapons"
+
+new entry "WPN_Rapier"
+type "Weapon"
+using "_BaseWeapon"
+data "Proficiency Group" "Rapiers;MartialWeapons"
+
+new entry "WPN_Dagger"
+type "Weapon"
+using "_BaseWeapon"
+data "Proficiency Group" "Daggers;SimpleWeapons"
+
+new entry "WPN_Greataxe"
+type "Weapon"
+using "_BaseWeapon"
+data "Proficiency Group" "Greataxes;MartialWeapons"
+
+new entry "WPN_Battleaxe"
+type "Weapon"
+using "_BaseWeapon"
+data "Proficiency Group" "Battleaxes;MartialWeapons"
+
+new entry "WPN_Handaxe"
+type "Weapon"
+using "_BaseWeapon"
+data "Proficiency Group" "Handaxes;SimpleWeapons"
+
+new entry "WPN_Warhammer"
+type "Weapon"
+using "_BaseWeapon"
+data "Proficiency Group" "Warhammers;MartialWeapons"
+
+new entry "WPN_Maul"
+type "Weapon"
+using "_BaseWeapon"
+data "Proficiency Group" "Mauls;MartialWeapons"
+
+new entry "WPN_Mace"
+type "Weapon"
+using "_BaseWeapon"
+data "Proficiency Group" "Maces;SimpleWeapons"
+
+new entry "WPN_Morningstar"
+type "Weapon"
+using "_BaseWeapon"
+data "Proficiency Group" "Morningstars;MartialWeapons"
+
+new entry "WPN_Spear"
+type "Weapon"
+using "_BaseWeapon"
+data "Proficiency Group" "Spears;SimpleWeapons"
+
+new entry "WPN_Pike"
+type "Weapon"
+using "_BaseWeapon"
+data "Proficiency Group" "Pikes;MartialWeapons"
+
+new entry "WPN_Halberd"
+type "Weapon"
+using "_BaseWeapon"
+data "Proficiency Group" "Halberds;MartialWeapons"
+
+new entry "WPN_Glaive"
+type "Weapon"
+using "_BaseWeapon"
+data "Proficiency Group" "Glaives;MartialWeapons"
+
+new entry "WPN_Trident"
+type "Weapon"
+using "_BaseWeapon"
+data "Proficiency Group" "Tridents;MartialWeapons"
+
+new entry "WPN_Javelin"
+type "Weapon"
+using "_BaseWeapon"
+data "Proficiency Group" "Javelins;SimpleWeapons"
+
+new entry "WPN_Quarterstaff"
+type "Weapon"
+using "_BaseWeapon"
+data "Proficiency Group" "Quarterstaffs;SimpleWeapons"
+
+new entry "WPN_Club"
+type "Weapon"
+using "_BaseWeapon"
+data "Proficiency Group" "Clubs;SimpleWeapons"
+
+new entry "WPN_Greatclub"
+type "Weapon"
+using "_BaseWeapon"
+data "Proficiency Group" "Greatclubs;SimpleWeapons"
+
+new entry "WPN_Flail"
+type "Weapon"
+using "_BaseWeapon"
+data "Proficiency Group" "Flails;MartialWeapons"
+
+new entry "WPN_Sickle"
+type "Weapon"
+using "_BaseWeapon"
+data "Proficiency Group" "Sickles;SimpleWeapons"
+
+new entry "WPN_WarPick"
+type "Weapon"
+using "_BaseWeapon"
+data "Proficiency Group" "Warpicks;MartialWeapons"
+
+new entry "WPN_LightHammer"
+type "Weapon"
+using "_BaseWeapon"
+data "Proficiency Group" "LightHammers;SimpleWeapons"
+
+new entry "WPN_Longbow_1"
+type "Weapon"
+using "WPN_Longbow"
+
+new entry "WPN_Longbow"
+type "Weapon"
+using "_BaseWeapon"
+data "Slot" "Ranged Main Weapon"
+data "Proficiency Group" "Longbows;MartialWeapons"
+
+new entry "WPN_Shortbow"
+type "Weapon"
+using "_BaseWeapon"
+data "Slot" "Ranged Main Weapon"
+data "Proficiency Group" "Shortbows;SimpleWeapons"
+
+new entry "WPN_LightCrossbow"
+type "Weapon"
+using "_BaseWeapon"
+data "Slot" "Ranged Main Weapon"
+data "Proficiency Group" "LightCrossbows;SimpleWeapons"
+
+new entry "WPN_HeavyCrossbow"
+type "Weapon"
+using "_BaseWeapon"
+data "Slot" "Ranged Main Weapon"
+data "Proficiency Group" "HeavyCrossbows;MartialWeapons"
+
+new entry "WPN_HandCrossbow"
+type "Weapon"
+using "_BaseWeapon"
+data "Slot" "Ranged Main Weapon"
+data "Proficiency Group" "HandCrossbows;MartialWeapons"
+
+new entry "ARM_Shield_D"
+type "Armor"
+using "ARM_Shield"
+
+new entry "ARM_Shield"
+type "Armor"
+using "_Shield"
+
+new entry "_Shield"
+type "Armor"
+using "_Body"
+data "Slot" "Melee Offhand Weapon"
+data "Proficiency Group" "Shields"
+data "Shield" "Yes"
+
+new entry "_Body"
+type "Armor"
+data "Slot" "Breast"
+data "Shield" "No"
+data "ArmorType" "None"
+
+new entry "ARM_Leather_Body"
+type "Armor"
+using "_Body"
+data "Proficiency Group" "LightArmor"
+data "ArmorType" "Leather"
+
+new entry "ARM_ScaleMail_Body"
+type "Armor"
+using "_Body"
+data "Proficiency Group" "MediumArmor"
+data "ArmorType" "ScaleMail"
+
+new entry "ARM_ChainMail_Body"
+type "Armor"
+using "_Body"
+data "Proficiency Group" "HeavyArmor"
+data "ArmorType" "ChainMail"
+
+new entry "ARM_Plate_Body"
+type "Armor"
+using "_Body"
+data "Proficiency Group" "HeavyArmor"
+data "ArmorType" "Plate"
+
+new entry "ARM_Camp_Body"
+type "Armor"
+using "ARM_Robe_Body"
+data "Slot" "VanityBody"
+
+new entry "ARM_Robe_Body"
+type "Armor"
+using "_Body"
+
+new entry "ARM_Helmet_Leather"
+type "Armor"
+using "_Head"
+data "Proficiency Group" "LightArmor"
+data "ArmorType" "Leather"
+
+new entry "_Head"
+type "Armor"
+using "_Body"
+data "Slot" "Helmet"
+
+new entry "MAG_PHB_CloakOfProtection_Cloak"
+type "Armor"
+using "_Back_Magic"
+
+new entry "_Back_Magic"
+type "Armor"
+using "ARM_Cloak"
+
+new entry "ARM_Cloak"
+type "Armor"
+using "_Back"
+data "ArmorType" "Cloth"
+
+new entry "_Back"
+type "Armor"
+using "_Body"
+data "Slot" "Cloak"
+
+new entry "ARM_Gloves_Leather"
+type "Armor"
+using "_Hand"
+
+new entry "_Hand"
+type "Armor"
+using "_Body"
+data "Slot" "Gloves"
+data "ItemGroup" "Gloves"
+
+new entry "ARM_Boots_Leather"
+type "Armor"
+using "_Foot"
+data "ArmorType" "Leather"
+
+new entry "_Foot"
+type "Armor"
+using "_Body"
+data "Slot" "Boots"
+
+new entry "GOB_DrowCommander_Amulet"
+type "Armor"
+using "_Amulet_Magic"
+
+new entry "_Amulet_Magic"
+type "Armor"
+using "_Amulet"
+data "Slot" "Amulet"
+
+new entry "_Amulet"
+type "Armor"
+using "_Body"
+data "Slot" "Amulet"
+
+new entry "MAG_PHB_Ring_Of_Protection"
+type "Armor"
+using "_Ring_Magic"
+
+new entry "_Ring_Magic"
+type "Armor"
+using "ARM_Ring"
+
+new entry "ARM_Ring"
+type "Armor"
+using "_Ring"
+
+new entry "_Ring"
+type "Armor"
+using "_Body"
+data "Slot" "Ring"
+
+new entry "ARM_Instrument_Lute"
+type "Armor"
+using "_Instruments"
+
+new entry "_Instruments"
+type "Armor"
+data "Slot" "MusicalInstrument"
+data "Proficiency Group" "MusicalInstrument"
+
+new entry "BOOK_GEN_Gods_AforAzuth1"
+type "Object"
+using "OBJ_Book"
+data "ObjectCategory" "BookChildren"
+
+new entry "OBJ_Book"
+type "Object"
+using "_Book"
+
+new entry "OBJ_Backpack"
+type "Object"
+using "_Container"
+
+new entry "_Container"
+type "Object"
+using "_BaseItem"

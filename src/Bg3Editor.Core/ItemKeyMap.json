@@ -1,0 +1,190 @@
+{
+  "03f0e9fc-7df2-4599-8764-5c5e4003e52d": {
+    "name": "EMPTY",
+    "id": 5
+  },
+  "0416d50f-a41a-4ba3-b201-d8fc6fed91f9": {
+    "name": "EMPTY",
+    "id": 5
+  },
+  "0ce43ef6-7ff1-4c26-b38d-5c72f5494c2b": {
+    "name": "",
+    "id": 0
+  },
+  "15b05b8f-3a8f-485f-9e22-97b54d899b08": {
+    "name": "EMPTY",
+    "id": 5
+  },
+  "1607a9fb-99b8-4790-8afd-a7a16ebe1af7": {
+    "name": "",
+    "id": 0
+  },
+  "17f6e173-e58e-4e25-81c2-783ca3ca98df": {
+    "name": "LOW_SorcerousSundriesBasement_SideChest01",
+    "id": 41
+  },
+  "1a00cf0b-e8ea-467f-b122-0bea5f0c3ff2": {
+    "name": "Key_LOW_SteelwatchFoundry_MetalCrate",
+    "id": 36
+  },
+  "21727b7b-1ed0-40e8-a329-1daa1cec511a": {
+    "name": "LOW_Key_DiabolicForge",
+    "id": 21
+  },
+  "21dbfaab-6274-46b1-bdf9-203c3d6ac984": {
+    "name": "LOW_HoH_ArchiveCases",
+    "id": 20
+  },
+  "2561ddc7-2ca4-409d-aea4-0dcf481722eb": {
+    "name": "WYR_SharessCaress_RoomKey",
+    "id": 25
+  },
+  "291662b7-f0f1-404f-9de5-54e308748d64": {
+    "name": "WYR_WyrmRockPrison_EntranceDoor",
+    "id": 31
+  },
+  "2e93b9cc-f5a1-4520-be74-4ca8e99484bf": {
+    "name": "",
+    "id": 0
+  },
+  "3576ad38-6d0d-4e22-b5b4-4cabb937a167": {
+    "name": "DEN_StorageKey",
+    "id": 14
+  },
+  "443a4b1a-92d4-4a62-816e-d7437eee0a0e": {
+    "name": "Key_LOW_Key_DevilsFeeCellarChest",
+    "id": 32
+  },
+  "44f8f5c2-4e42-48ee-9eb7-9c1773a7d769": {
+    "name": "SHA_Key_HQ_Chest",
+    "id": 16
+  },
+  "46b1d5d4-34e0-467e-b1b8-a43ae33f7541": {
+    "name": "LOW_UndercellarWallDoorKey",
+    "id": 26
+  },
+  "4feea24d-ebe3-4140-8944-624dedf2a01c": {
+    "name": "KEY_SHA_CaveDoor",
+    "id": 16
+  },
+  "5121d4a2-10c7-45e6-a46f-b279cd554bce": {
+    "name": "WYR_Circus_BeastCageKey",
+    "id": 23
+  },
+  "592a4157-1b4d-483c-a86b-9900f980e961": {
+    "name": "UND_SeluneOutpost_Key",
+    "id": 21
+  },
+  "59578cc3-b49f-4355-a860-d86225e95d5d": {
+    "name": "LOW_HouseOfHope_FeastHallDoors",
+    "id": 30
+  },
+  "5c801098-a72b-43f2-ac1f-e8d3f6ccfaba": {
+    "name": "EMPTY",
+    "id": 5
+  },
+  "6651afbd-fdc6-474b-aa25-5db6f35b532b": {
+    "name": "EMPTY",
+    "id": 5
+  },
+  "6d0d9e73-a922-47e8-88b8-842b977ecb20": {
+    "name": "EMPTY",
+    "id": 5
+  },
+  "71bd8602-ea3e-4f6d-95b0-7c77298561e0": {
+    "name": "MOO_MasterKey",
+    "id": 13
+  },
+  "7f414907-9faf-4330-9741-9444e1df158d": {
+    "name": "EMPTY",
+    "id": 5
+  },
+  "837fd379-2765-4436-a1d7-f0535a69effe": {
+    "name": "EMPTY",
+    "id": 5
+  },
+  "84ca1d52-252d-4a86-b9aa-10d5181e7bbc": {
+    "name": "EMPTY",
+    "id": 5
+  },
+  "890fcf9e-2dbf-45ad-955e-853d9b511f45": {
+    "name": "EMPTY",
+    "id": 5
+  },
+  "8baa6d5d-ad19-4328-a1ca-2074c7b7732e": {
+    "name": "MOO_MasterKey",
+    "id": 13
+  },
+  "94988aa9-03e9-491a-9861-462ebc758364": {
+    "name": "LOW_DevilsFee_KeyToTheLetterbox",
+    "id": 31
+  },
+  "9a4382e3-6b8d-40b9-b92b-824f9c4ea9ca": {
+    "name": "KEY_LOW_HOH_Desk1",
+    "id": 17
+  },
+  "a179ff42-5430-4ac4-869c-c52d4907e02a": {
+    "name": "EMPTY",
+    "id": 5
+  },
+  "a8e5a8bf-cf3f-4716-ba09-0eb1f48a89a8": {
+    "name": "EMPTY",
+    "id": 5
+  },
+  "ac578c5e-d568-4a42-b419-216e0587da6e": {
+    "name": "TestKey",
+    "id": 7
+  },
+  "afda0da3-ed3e-4464-b305-e9399a9ed455": {
+    "name": "PotionShopStorageKey",
+    "id": 20
+  },
+  "b37c96da-816d-42cd-a839-af7b94b0cee9": {
+    "name": "",
+    "id": 0
+  },
+  "b5d480b0-a0f2-4b69-a9a6-f4bbf7f7279f": {
+    "name": "TOMBSTONE_SHOP",
+    "id": 14
+  },
+  "bf2622bb-f521-4cc0-bdf1-a719eee63d33": {
+    "name": "EMPTY",
+    "id": 5
+  },
+  "c41ae0f5-7936-49de-8739-b33399b92e20": {
+    "name": "LOW_HighberrysHouse_BasementChest02_Key",
+    "id": 39
+  },
+  "d49d9c13-4c1c-42eb-8a90-0dd70a381ba1": {
+    "name": "LOW_Sewers_KnightOfTheShield_SewerEntrance",
+    "id": 42
+  },
+  "d4d4c5a2-84e2-4b8f-bbf1-d6ce72316cc5": {
+    "name": "KEY_LOW_DiabolicForge_CellarDoor",
+    "id": 32
+  },
+  "d6622a6a-47a5-4fd3-8dc1-4fae24099ecb": {
+    "name": "KEY_TWN_TollhouseClerk",
+    "id": 22
+  },
+  "d7fdb70e-75b3-487a-8ece-3e7d4b3a8370": {
+    "name": "KEY_TWN_MorgueLab",
+    "id": 17
+  },
+  "da726b8f-ebdf-4b56-8f1f-17139ac6a578": {
+    "name": "",
+    "id": 0
+  },
+  "ede89af4-5416-406b-a2d2-2fdf261f98bc": {
+    "name": "CazadorDungeon",
+    "id": 14
+  },
+  "f102a0d6-3d9b-4c13-b805-22aa8947a841": {
+    "name": "EMPTY",
+    "id": 5
+  },
+  "ff40388c-579e-452c-9d5a-4ec7d11c4625": {
+    "name": "LOW_SorcerousSundriesBasement_SideChest04",
+    "id": 41
+  }
+}

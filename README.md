@@ -1,1 +1,125 @@
-# bg3-character-editor
+# Baldur's Gate 3 Character Editor
+
+A free, open-source offline editor for single-player Baldur's Gate 3 saves on Windows.
+
+Open a save, review the party, and write a **new** save with changes to character stats, inventory, feats, and party settings. The original save is never overwritten. A backup is made before every save.
+
+## Features
+
+- **Character:** level, experience, ability scores, spell slots, and class resources
+- **Inventory:** gold, equipped and carried items, stack counts, and a built-in base-game item library
+- **Feats & Magic:** feats, bonus feats, known and prepared spells (read-only), and script passives
+- **Party & Save:** Inspiration, unspent Illithid Tadpoles, companion approval, difficulty, Honour Ruleset, and save-header repair
+- **Repair (Beta):** save health checks, header repair, LevelCache cleanup, and missing-mod cleanup
+- **Safety:** automatic backups before every save, and the original save is never overwritten
+- **Themes:** Light and Dark, remembered between sessions
+
+## Compatibility and scope
+
+- The built-in item library adds **base-game items only**. It does not add items created by mods.
+- The editor should work with modded saves, but **mod compatibility is not guaranteed or tested**. Always keep a backup of your saves.
+- The editor works standalone even if Baldur's Gate 3 is not installed on the machine running it. The built-in item library can still list and add verified base-game items. If the game is installed, the editor can also read the live catalog from that install.
+
+## Quick Start
+
+1. Download the release zip and extract it.
+2. Run `BG3CharacterEditor.exe`.
+3. Windows may say the app is unrecognized because it is not signed. Choose **More info**, then **Run anyway**.
+
+No installer, administrator rights, or internet connection is needed.
+
+## Before you edit
+
+Close Baldur's Gate 3 first.
+
+The editor never changes the save you open. When you choose **Save Edited Copy**, it:
+
+1. Copies the whole original save folder to `Documents\BG3 Editor Backups\` with the date and time.
+2. Writes a new save beside the original, named with the original save name plus **Edited** and the next free number, such as `Underdark - 6h 09m - Edited 1`.
+
+Keep the backup until you have loaded the new save and are happy with it.
+
+You can also copy the whole folder yourself:
+
+`%LOCALAPPDATA%\Larian Studios\Baldur's Gate 3\PlayerProfiles\Public\Savegames\Story`
+
+## Using it
+
+1. Start the editor. It lists the saves in the usual Story folder.
+2. If a save is missing, choose **Browse...** and pick the `.lsv` file.
+3. Choose a save, then a character.
+4. Use the tabs: **Character**, **Inventory**, **Feats & Magic**, **Party & Save**, and **Repair (Beta)**.
+5. To give a character a new item, search the item library, choose one or more items, set the quantity, and choose **Add selected items**.
+6. Choose **Keep these changes**, then **Save Edited Copy**.
+7. Start the game and load the new save. The original save is still there.
+
+**Dark** or **Light** in the top bar switches the theme. Ctrl+F focuses search on the Inventory or Feats & Magic tab. Ctrl+S writes a new edited copy.
+
+Raising a level does not skip the level-up choices. The next time you load the new save, the game should offer the level-up. Changing experience alone does not level the character up.
+
+Known spells are shown and are not rewritten. Adding or removing a known spell is refused.
+
+If the game folder is not found, choose **Find game folder...** to load the full live catalog from an install. The editor looks in the usual Steam and GOG locations, including libraries listed in Steam's `libraryfolders.vdf`. Item names already read from a game install can be kept in a cache under `%LOCALAPPDATA%\BG3 Character Editor`.
+
+## Command line
+
+The same program can be run from PowerShell:
+
+```
+BG3CharacterEditor.exe list --save "C:\path\to\save.lsv"
+BG3CharacterEditor.exe search --save "C:\path\to\save.lsv" --query "Longsword +1"
+BG3CharacterEditor.exe edit --save "C:\path\to\save.lsv" --character "Tav" --abilities 20,20,20,20,20,20
+BG3CharacterEditor.exe edit --save "C:\path\to\save.lsv" --character "Karlach" --level 12 --experience 100000
+BG3CharacterEditor.exe edit --save "C:\path\to\save.lsv" --character "Tav" --gold 500
+BG3CharacterEditor.exe restore-honour --save "C:\path\to\save.lsv" --profile "%LOCALAPPDATA%\Larian Studios\Baldur's Gate 3\PlayerProfiles\Public\profile8.lsf"
+BG3CharacterEditor.exe edit --save "C:\path\to\save.lsv" --character "Lae'zel" --add-feat Alert --game "C:\Program Files (x86)\Steam\steamapps\common\Baldurs Gate 3"
+BG3CharacterEditor.exe repair-check --save "C:\path\to\save.lsv"
+BG3CharacterEditor.exe repair --save "C:\path\to\save.lsv" --header --clear-level-cache
+```
+
+`repair-check` reads a save and prints the Repair (Beta) checklist. `repair` writes a new save named with Repaired and the next free number. `--remove-mod` can be repeated with a user mod name or UUID. Base-game modules are never removed. `--add-spell` and `--remove-spell` are refused. Use `--game` if the game folder was not found. A failure prints a message and returns a non-zero exit code.
+
+## Build from Source
+
+Install the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0), then:
+
+```
+dotnet build
+dotnet test
+```
+
+A self-contained Windows build:
+
+```
+dotnet publish src/Bg3Editor.App/Bg3Editor.App.csproj -c Release -r win-x64 --self-contained true
+```
+
+## Older saves
+
+Saves from before Patch 8 cannot be edited. Load that save in the current game, save again, and open the new save.
+
+## Steam Cloud
+
+If Steam Cloud is on, Steam may upload the new save after the game or Steam notices it. The original save is still on the PC and in the backup folder. If Steam asks which copy to keep, keep the one you want.
+
+## Repair (Beta)
+
+**Repair (Beta)** inspects a `.lsv` save and can write a new copy named with **Repaired** and the next free number. The original save is never overwritten, and a backup is made first. These tools do not need the Baldur's Gate 3 install folder.
+
+The health check is read-only. Header repair fixes mismatched summary fields, a missing display name, and playtime. LevelCache cleanup removes those cache files so the game can rebuild them. Missing-mod cleanup lists base-game modules separately from user mods. Only a selected user mod reference can be removed.
+
+## Support
+
+Questions, bug reports, and broken or problematic saves can be sent to **bg3charactereditor@gmail.com**.
+
+This editor is free and open-source. Optional tips: **https://paypal.me/BG3SAVEEDITOR**
+
+## License
+
+MIT. See `LICENSE`.
+
+## Your own risk
+
+Editing saves is unofficial and at your own risk. A later game update can change the save format. This editor targets Baldur's Gate 3 Patch 8 and later.
+
+This tool is not made by Larian Studios.

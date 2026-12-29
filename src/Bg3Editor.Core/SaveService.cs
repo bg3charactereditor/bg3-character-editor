@@ -8,6 +8,10 @@ namespace Bg3Editor.Core;
 
 public sealed class SaveService
 {
+    private readonly List<SkippedItem> _skipped = new();
+    private int _itemsRequested;
+    private int _itemsAdded;
+
     public const string GoldTemplate = "1c3c9c74-34a1-4685-989e-410dc080be6f";
     public static readonly string[] AbilityNames =
     {
@@ -168,9 +172,11 @@ public sealed class SaveService
         }
         Validate(loaded, edits);
         PrepareGoldAdds(loaded, edits);
-        progress?.Report("Checking the items.");
-        using (SaveTrace.Measure("precheck items"))
-            EnsureItemsCanBeAdded(package, edits);
+        // v1.0.2: items are checked inside the add batch. A refused item is
+        // skipped and listed, and the rest of the edit is still saved.
+        _skipped.Clear();
+        _itemsRequested = 0;
+        _itemsAdded = 0;
 
         backupRoot ??= SavePaths.DefaultBackupRoot();
         string stamp = DateTime.Now.ToString("yyyy-MM-dd HHmmss");
@@ -255,7 +261,10 @@ public sealed class SaveService
         {
             BackupFolder = backupFolder,
             NewSaveFolder = newFolder,
-            NewSaveName = newSaveName
+            NewSaveName = newSaveName,
+            ItemsRequested = _itemsRequested,
+            ItemsAdded = _itemsAdded,
+            SkippedItems = RefusedItems.Merge(_skipped)
         };
     }
 
@@ -387,21 +396,61 @@ public sealed class SaveService
                 {
                     catalog ??= ItemCatalog.FromSave(globals, blob, edits.GameFolder ?? GameInstall.Find());
                     var batch = new List<(CatalogItem Item, int Amount)>();
+                    var names = new List<string>();
                     foreach (var addition in edit.AddedItems)
                     {
                         var item = (!string.IsNullOrWhiteSpace(addition.Template) ? catalog.Find(addition.Template) : null)
-                            ?? catalog.Find(addition.Stats)
-                            ?? throw new SaveFormatException($"{addition.DisplayName} is not an item this editor can add.");
-                        int copies = item.Stackable ? 1 : addition.Amount;
+                            ?? catalog.Find(addition.Stats);
+                        if (item == null)
+                        {
+                            string missing = $"{addition.DisplayName} is not an item this editor can add.";
+                            _itemsRequested++;
+                            _skipped.Add(new SkippedItem
+                            {
+                                DisplayName = RefusedItems.DisplayNameFor(addition.DisplayName, addition.Template, addition.Stats),
+                                Template = addition.Template,
+                                Stats = addition.Stats,
+                                CharacterName = member.DisplayName,
+                                Reason = RefusedItems.Explain(missing),
+                                Detail = missing
+                            });
+                            continue;
+                        }
+                        int copies = item.Stackable ? 1 : Math.Max(1, addition.Amount);
                         int stackAmount = item.Stackable ? addition.Amount : 1;
                         for (int n = 0; n < copies; n++)
+                        {
                             batch.Add((item, stackAmount));
+                            names.Add(addition.DisplayName);
+                        }
                     }
                     if (batch.Count > 0)
                     {
                         progress?.Report($"Adding {batch.Count} item(s) to {member.DisplayName}.");
+                        var itemProgress = progress == null ? null : new InlineProgress<(int Done, int Total)>(p =>
+                        {
+                            if (p.Done == p.Total || p.Done % 25 == 0)
+                                progress.Report($"Adding items to {member.DisplayName}: {p.Done:N0} of {p.Total:N0}.");
+                        });
+                        ItemAdder.BatchAddResult added;
                         using (SaveTrace.Measure("add item batch"))
-                            ItemAdder.AddBatch(globals, blob, member.EntityId, batch);
+                            added = ItemAdder.AddBatchSkipping(globals, blob, member.EntityId, batch, itemProgress);
+                        blob = added.Blob;
+                        _itemsRequested += batch.Count;
+                        _itemsAdded += added.Added.Count;
+                        foreach (var refusal in added.Refused)
+                        {
+                            var item = refusal.Item;
+                            _skipped.Add(new SkippedItem
+                            {
+                                DisplayName = RefusedItems.DisplayNameFor(names[refusal.Index], item.Template, item.Stats),
+                                Template = item.Template,
+                                Stats = item.Stats,
+                                CharacterName = member.DisplayName,
+                                Reason = RefusedItems.Explain(refusal.Message),
+                                Detail = RefusedItems.SkipDetail(refusal.Message)
+                            });
+                        }
                         packedByBatch = true;
                     }
                     foreach (var inventory in InventoriesOwnedBy(blob, member.EntityId))

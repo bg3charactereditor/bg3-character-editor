@@ -59,10 +59,13 @@ public static class ItemStructureCheck
         RequireIdentifierRow(blob, newEntityId, item.DisplayName);
         RequireIconLength(blob, created, item);
         RequirePooledIdentity(blob, created, item);
-        RequireSameStatsFactory(globals, newEntityId, item);
-        RequireCarriedShape(globals, blob, newEntityId, item);
+        using (SaveTrace.Measure("verify: same stats factory"))
+            RequireSameStatsFactory(globals, newEntityId, item);
+        using (SaveTrace.Measure("verify: carried shape"))
+            RequireCarriedShape(globals, blob, newEntityId, item);
         if (stacked) RequireStack(blob, created, amount, item.DisplayName);
-        blob.VerifyEntityLayout();
+        using (SaveTrace.Measure("verify: entity layout"))
+            blob.VerifyEntityLayout();
     }
 
     public static void VerifyLibrary(LsfDocument globals, NewAgeBlob blob, string newEntityId, ItemLibraryRecord library, CatalogItem item, bool stacked, int amount = 1)
@@ -233,6 +236,8 @@ public static class ItemStructureCheck
         foreach (var other in ItemAdder.ReadFactoryItems(globals))
         {
             if (other.EntityId.Equals(newEntityId, StringComparison.OrdinalIgnoreCase)) continue;
+            // v1.0.2: inside a batch, compare only with items the game wrote.
+            if (!ItemAdder.IsReferenceItem(other.EntityId)) continue;
             if (!blob.EntityIndex.TryGetValue(other.EntityId, out int entity)) continue;
             if (!blob.TryOwnerRow("game.inventory.v0.MemberComponent", entity, out _)) continue;
             if (blob.TryOwnerRow("game.item.v0.IsStoryItemComponent", entity, out _)) continue;
@@ -588,6 +593,7 @@ public static class ItemStructureCheck
         foreach (var other in ItemAdder.ReadFactoryItems(globals))
         {
             if (other.EntityId.Equals(newEntityId, StringComparison.OrdinalIgnoreCase)) continue;
+            if (!ItemAdder.IsReferenceItem(other.EntityId)) continue;
             if (!other.Stats.Equals(item.Stats, StringComparison.OrdinalIgnoreCase)) continue;
             var pattern = FindFactory(globals, other.EntityId);
             if (pattern == null) continue;

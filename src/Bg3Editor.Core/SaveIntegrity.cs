@@ -162,29 +162,87 @@ public static class SaveIntegrity
         foreach (var item in ItemAdder.ReadFactoryItems(globals))
         {
             if (before.Entities.Contains(item.EntityId)) continue;
-            RequireProjectile(globals, item);
-            RequireSameStatsFactory(globals, item);
-            RequireNewStackId(blob, item.EntityId);
-            RequireNewItemContainer(blob, item.EntityId);
-            RequireNewBagInventory(before, blob, item.EntityId);
-            var catalog = new CatalogItem
+            // v1.0.2: the save path already ran the strict per-item check (new
+            // items compared only with items that were in the save before the
+            // edit) and skipped any item that failed it. Here a new item may
+            // also match another new item, which is exactly the v1.0.1 check,
+            // so this whole-save pass is never weaker than v1.0.1.
+            try
+            {
+                VerifyNewItem(before.Entities, globals, blob, item);
+            }
+            catch (SaveFormatException)
+            {
+                VerifyNewItem(before.Entities, globals, blob, item, compareWithNewItems: true);
+            }
+        }
+    }
+
+    private static readonly Lazy<Dictionary<string, CatalogItem>> BuiltInByTemplate = new(() =>
+    {
+        var map = new Dictionary<string, CatalogItem>(StringComparer.OrdinalIgnoreCase);
+        foreach (var item in BuiltInItemCatalog.All)
+            map.TryAdd(item.Template, item);
+        return map;
+    });
+
+    /// <summary>
+    /// The whole-save checks for one new item. v1.0.2 runs these for each item
+    /// inside the add batch too, so an item that would fail here is skipped
+    /// instead of throwing the whole save away. A new item's shape is compared
+    /// with the items in the save the edit started from (items the game
+    /// wrote), not with other new items, and a built-in item is classified
+    /// from its library record, the same way the add itself classified it.
+    /// </summary>
+    internal static void VerifyNewItem(IReadOnlySet<string> beforeEntities, LsfDocument globals, NewAgeBlob blob, ItemAdder.FactoryItem item, bool compareWithNewItems = false, CatalogItem? known = null)
+    {
+        RequireProjectile(globals, item);
+        RequireSameStatsFactory(globals, item);
+        RequireNewStackId(blob, item.EntityId);
+        RequireNewItemContainer(blob, item.EntityId);
+        RequireNewBagInventory(beforeEntities, blob, item.EntityId);
+        bool stackable = blob.EntityIndex.TryGetValue(item.EntityId, out int entity)
+            && blob.TryOwnerRow("game.inventory.v0.NewStackComponent", entity, out _);
+        bool ownsInventory = blob.EntityIndex.TryGetValue(item.EntityId, out int owned)
+            && blob.TryOwnerRow("game.inventory.v0.OwnerComponent", owned, out _);
+        CatalogItem catalog;
+        if (known != null && known.Template.Equals(item.Template, StringComparison.OrdinalIgnoreCase))
+        {
+            catalog = known.WithStats(item.Stats, stackable);
+        }
+        else if (!string.IsNullOrWhiteSpace(item.Template)
+            && BuiltInByTemplate.Value.TryGetValue(item.Template, out var builtIn)
+            && builtIn.InventoryType == ownsInventory)
+        {
+            catalog = builtIn.WithStats(item.Stats, stackable);
+        }
+        else
+        {
+            catalog = new CatalogItem
             {
                 Stats = item.Stats,
                 Template = item.Template,
                 DisplayName = item.Stats,
-                Stackable = blob.EntityIndex.TryGetValue(item.EntityId, out int entity)
-                    && blob.TryOwnerRow("game.inventory.v0.NewStackComponent", entity, out _),
+                Stackable = stackable,
                 FromGame = true,
                 Icon = IconOf(blob, item.EntityId),
-                InventoryType = blob.EntityIndex.TryGetValue(item.EntityId, out int owned)
-                    && blob.TryOwnerRow("game.inventory.v0.OwnerComponent", owned, out _)
+                InventoryType = ownsInventory
             };
-            ItemStructureCheck.RequireCarriedShape(globals, blob, item.EntityId, catalog);
-            if (blob.EntityIndex.TryGetValue(item.EntityId, out int created))
-            {
-                ItemStructureCheck.RequirePooledIdentity(blob, created, catalog);
-                ItemStructureCheck.RequireIconTable(blob, created, item.Stats);
-            }
+        }
+        if (compareWithNewItems)
+        {
+            using (ItemAdder.ReferenceScope(null))
+                ItemStructureCheck.RequireCarriedShape(globals, blob, item.EntityId, catalog);
+        }
+        else
+        {
+            using (ItemAdder.ReferenceScope(beforeEntities))
+                ItemStructureCheck.RequireCarriedShape(globals, blob, item.EntityId, catalog);
+        }
+        if (blob.EntityIndex.TryGetValue(item.EntityId, out int created))
+        {
+            ItemStructureCheck.RequirePooledIdentity(blob, created, catalog);
+            ItemStructureCheck.RequireIconTable(blob, created, item.Stats);
         }
     }
 
@@ -199,7 +257,7 @@ public static class SaveIntegrity
         ItemStructureCheck.RequireContainerData(blob, inventory, entityId);
     }
 
-    private static void RequireNewBagInventory(Snapshot before, NewAgeBlob blob, string entityId)
+    private static void RequireNewBagInventory(IReadOnlySet<string> beforeEntities, NewAgeBlob blob, string entityId)
     {
         if (!blob.EntityIndex.TryGetValue(entityId, out int entity)) return;
         if (!blob.TryOwnerRow("game.inventory.v0.OwnerComponent", entity, out int row)) return;
@@ -213,7 +271,7 @@ public static class SaveIntegrity
         {
             ulong pointer = BinaryUtil.U64(blob.ReadData(begin + (ulong)(i * 8), 8), 0);
             string inventory = new LarianGuid(blob.ReadData(pointer, 16).ToArray()).ToText();
-            if (before.Entities.Contains(inventory))
+            if (beforeEntities.Contains(inventory))
                 throw new SaveFormatException("A new bag reused an existing inventory, so the save was not kept.");
             if (!blob.EntityIndex.ContainsKey(inventory))
                 throw new SaveFormatException("A new bag's inventory is missing, so the save was not kept.");

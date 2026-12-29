@@ -765,7 +765,11 @@ public partial class MainWindow : Window
                 "Done. Your original save was not changed. A backup is in " + result.BackupFolder +
                 ". The new save is called \"" + result.NewSaveName + "\" and should appear in the game's Load menu. " +
                 "If Steam Cloud is on, it may copy this new save too.";
+            if (result.SkippedItems.Count > 0)
+                message = RefusedItems.Summary(result) + " " + message;
             RefreshSaves(message);
+            if (result.SkippedItems.Count > 0)
+                await new RefusedItemsWindow(result).ShowDialog(this);
         }
         catch (Exception ex)
         {

@@ -190,4 +190,25 @@ public sealed class ExportResult
     public required string BackupFolder { get; init; }
     public required string NewSaveFolder { get; init; }
     public required string NewSaveName { get; init; }
+    /// <summary>Items asked for in this save, counting each stack or copy once.</summary>
+    public int ItemsRequested { get; init; }
+    /// <summary>Items that were written to the new save.</summary>
+    public int ItemsAdded { get; init; }
+    /// <summary>Items the safety checks refused and left out. Empty when every item was added.</summary>
+    public IReadOnlyList<SkippedItem> SkippedItems { get; init; } = Array.Empty<SkippedItem>();
+}
+
+/// <summary>
+/// One item that was left out of a save, with its in-game name and a plain
+/// reason. <see cref="Detail"/> keeps the exact check message.
+/// </summary>
+public sealed class SkippedItem
+{
+    public required string DisplayName { get; init; }
+    public string Template { get; init; } = "";
+    public string Stats { get; init; } = "";
+    public string CharacterName { get; init; } = "";
+    public int Count { get; init; } = 1;
+    public required string Reason { get; init; }
+    public required string Detail { get; init; }
 }

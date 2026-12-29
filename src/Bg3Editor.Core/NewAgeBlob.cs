@@ -369,10 +369,18 @@ public sealed partial class NewAgeBlob
 
         int oldData = checked((int)DataSize);
         int added = data.Length;
-        FlushDeferredRelocate();
+        using (SaveTrace.Measure("insert: flush"))
+            FlushDeferredRelocate();
+        var mP = SaveTrace.Measure("insert: shift pointers");
         var pointers = CollectShiftPointers(at, (ulong)oldData);
+        mP.Dispose();
+        var mB = SaveTrace.Measure("insert: shift bounds");
         var bounds = CollectShiftBounds(at);
+        mB.Dispose();
+        var mH = SaveTrace.Measure("insert: shift handles");
         var handles = CollectShiftHandles(at, (ulong)oldData);
+        mH.Dispose();
+        var mS = SaveTrace.Measure("insert: apply");
 
         int tail = BlobLength - HeaderLength - oldData;
         int needed = BlobLength + added;
@@ -411,6 +419,7 @@ public sealed partial class NewAgeBlob
                 Bytes[HeaderLength + (int)newSite + i] = (byte)(moved >> (8 * i));
         }
         MarkChanged();
+        mS.Dispose();
         return at;
     }
 
@@ -431,6 +440,77 @@ public sealed partial class NewAgeBlob
     }
 
     private List<(ulong Site, ulong Value)> CollectShiftPointers(ulong at, ulong oldEnd)
+    {
+        var m1 = SaveTrace.Measure("sp: bound sites"); var bounds = ArrayBoundSites(); m1.Dispose();
+        var m2 = SaveTrace.Measure("sp: plain sites"); var plain = NonPointerSites(); m2.Dispose();
+        var m3 = SaveTrace.Measure("sp: overlap mask"); var overlap = OverlapSkipMask(); m3.Dispose();
+        var m4 = SaveTrace.Measure("sp: short mask"); var shorts = ShortTableMask(); m4.Dispose();
+        var m5 = SaveTrace.Measure("sp: known sites"); var known = KnownPointerSites(); m5.Dispose();
+        var m6 = SaveTrace.Measure("sp: known mask"); var knownMask = PointerByteMask(known); m6.Dispose();
+        var m7 = SaveTrace.Measure("sp: scan");
+        var sites = new List<(ulong Site, ulong Value)>();
+        // v1.0.2: a flat seen-mask replaces a hash set, and the pointer value is
+        // range-checked before the slower table and mask tests. Every test is a
+        // pure read, so the result is identical (tests compare it with the old scan).
+        var seen = new bool[oldEnd + 8];
+        var tableRanges = Tables.Select(table => ((ulong)(table.Start - HeaderLength), (ulong)(table.Start - HeaderLength) + (ulong)(table.RowCount * table.RowLength))).ToArray();
+        bool InTable(ulong site)
+        {
+            foreach (var (start, end) in tableRanges)
+                if (site >= start && site + 8 <= end) return true;
+            return false;
+        }
+
+        void Consider(ulong site)
+        {
+            if (site + 8 > oldEnd || seen[site]) return;
+            seen[site] = true;
+            ulong value = BinaryUtil.U64(Bytes, HeaderLength + (int)site);
+            if (value < at || value > oldEnd) return;
+            if (bounds.Contains(site) || plain.Contains(site)) return;
+            // A table field is a pointer even when a false text match covers its bytes.
+            // Skipping it leaves the begin pointer behind while the end pointer moves.
+            if (!InTable(site) && OverlapsMask(overlap, (int)site)) return;
+            // Flag tables are one byte wide and often start off the 8-byte grid.
+            // An aligned window that overlaps one of those bytes is not a pointer.
+            if (OverlapsMask(shorts, (int)site)) return;
+            // An 8-byte window that only overlaps a real pointer is not itself a pointer.
+            if (!known.Contains(site) && OverlapsMask(knownMask, (int)site)) return;
+            // An end pointer is exclusive, so a range that runs to the end of the
+            // character block stores DataSize. That end still has to move when
+            // bytes are inserted in front of the record (checked above).
+            sites.Add((site, value));
+        }
+
+        // A previous insert can leave the tail off an 8-byte boundary. Table
+        // fields and side records are still found from their own starts.
+        int length = (int)oldEnd;
+        var dead = DeadMask();
+        for (int i = 0; i + 8 <= length; i += 8)
+        {
+            if (i < dead.Length && dead[i]) continue;
+            Consider((ulong)i);
+        }
+        foreach (ulong site in LivePointerSites())
+            Consider(site);
+        foreach (var (begin, end) in SideRecordRanges())
+        {
+            for (ulong site = begin; site + 8 <= end; site += 8)
+                Consider(site);
+        }
+        foreach (var (begin, end) in SidePointerRanges())
+        {
+            for (ulong site = begin; site + 8 <= end; site += 8)
+                Consider(site);
+        }
+        m7.Dispose();
+        return sites;
+    }
+
+    /// <summary>The v1.0.1 pointer scan, kept so tests can confirm the faster scan finds exactly the same pointers.</summary>
+    internal List<(ulong Site, ulong Value)> CollectShiftPointersForTest(ulong at, ulong oldEnd) => CollectShiftPointers(at, oldEnd);
+
+    internal List<(ulong Site, ulong Value)> CollectShiftPointersReference(ulong at, ulong oldEnd)
     {
         var bounds = ArrayBoundSites();
         var plain = NonPointerSites();

@@ -31,6 +31,21 @@ public static class ItemAdder
     {
         var ids = new List<string>(items.Count);
         if (items.Count == 0) return ids;
+        var previousReference = BatchReferenceValue.Value;
+        BatchReferenceValue.Value = ReferenceIds(globals);
+        try
+        {
+            AddBatchStrict(globals, blob, characterId, items, ids);
+        }
+        finally
+        {
+            BatchReferenceValue.Value = previousReference;
+        }
+        return ids;
+    }
+
+    private static void AddBatchStrict(LsfDocument globals, NewAgeBlob blob, string characterId, IReadOnlyList<(CatalogItem Item, int Amount)> items, List<string> ids)
+    {
         // Build the save's stats, factory, and donor lookups once. Each add
         // still uses the same construction and checks as a single Add.
         _ = ItemCatalog.SaveStatsByTemplate(globals, blob);
@@ -44,9 +59,12 @@ public static class ItemAdder
             BeginDonorLookup(globals, blob);
             foreach (var (item, amount) in items)
             {
+                // v1.0.2: an item added earlier in this batch is not a donor or
+                // a reference shape for a later one. Each item is built and
+                // checked against the items the game itself wrote, exactly as a
+                // single add to the starting save would be.
                 string added = Add(globals, blob, characterId, item, amount, pack: false);
                 ids.Add(added);
-                RememberDonor(globals, blob, added);
                 // Leftover table copies stay in the working block until a pack.
                 // Reclaim them during a huge batch so memory stays close to the
                 // packed save. The strict layout check still runs once at the end.
@@ -66,7 +84,185 @@ public static class ItemAdder
         }
         blob.RefreshChecksum();
         blob.PackToGameLayout();
-        return ids;
+    }
+
+    /// <summary>One item that a batch left out, and the check that refused it.</summary>
+    public sealed record BatchRefusal(int Index, CatalogItem Item, int Amount, string Message);
+
+    /// <summary>The outcome of <see cref="AddBatchSkipping"/>.</summary>
+    public sealed class BatchAddResult
+    {
+        /// <summary>The character block to keep. A rollback replaces the block object.</summary>
+        public required NewAgeBlob Blob { get; init; }
+        /// <summary>New entity ids, in batch order, for the items that were written.</summary>
+        public List<(int Index, string EntityId)> Added { get; } = new();
+        /// <summary>Items that were refused and left out, in batch order.</summary>
+        public List<BatchRefusal> Refused { get; } = new();
+        /// <summary>How many times a refused item made the batch return to a checkpoint.</summary>
+        public int Rollbacks { get; internal set; }
+    }
+
+    /// <summary>Items written between rollback checkpoints in <see cref="AddBatchSkipping"/>.</summary>
+    internal static int CheckpointInterval { get; set; } = 64;
+
+    /// <summary>
+    /// v1.0.2: adds every item it can and leaves out items that fail their own
+    /// add checks. Each item uses the same construction and checks as
+    /// <see cref="AddBatch"/>. The batch keeps a packed checkpoint of the
+    /// character block and the factory size. When an item is refused, the
+    /// batch returns to the last checkpoint, which removes everything the
+    /// refused item wrote, and replays the items after that checkpoint without
+    /// it. Only <see cref="SaveFormatException"/> from an item's own add is
+    /// treated as a refusal. Anything else stops the batch, and the save is
+    /// not kept. The whole character block is still packed and checked once at
+    /// the end, and a failure there refuses the save.
+    /// </summary>
+    public static BatchAddResult AddBatchSkipping(LsfDocument globals, NewAgeBlob blob, string characterId, IReadOnlyList<(CatalogItem Item, int Amount)> items, IProgress<(int Done, int Total)>? progress = null)
+    {
+        if (!blob.EntityIndex.ContainsKey(characterId))
+            throw new SaveFormatException("That character is no longer in this save.");
+        if (items.Count == 0) return new BatchAddResult { Blob = blob };
+        var refused = new Dictionary<int, BatchRefusal>();
+        var previousReference = BatchReferenceValue.Value;
+        BatchReferenceValue.Value = ReferenceIds(globals);
+        var startEntities = blob.Entities.Select(id => id.ToText()).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        try
+        {
+            _ = ItemCatalog.SaveStatsByTemplate(globals, blob);
+            _ = ReadFactoryItems(globals);
+            BeginDonorLookup(globals, blob);
+
+            // Read-only pre-checks first. They change nothing, so a refusal
+            // here needs no rollback.
+            for (int i = 0; i < items.Count; i++)
+            {
+                var (item, amount) = items[i];
+                try
+                {
+                    if (amount < 1 || amount > 9999)
+                        throw new SaveFormatException("An item count must be between 1 and 9,999.");
+                    var written = ResolveWrittenItem(globals, blob, item);
+                    if (!written.Stackable && amount != 1)
+                        throw new SaveFormatException($"{written.DisplayName} is not a stack, so the amount must be 1.");
+                    EnsureCanAdd(globals, blob, item);
+                }
+                catch (SaveFormatException ex)
+                {
+                    refused[i] = new BatchRefusal(i, item, amount, ex.Message);
+                }
+            }
+
+            var added = new List<(int Index, string EntityId)>();
+            int rollbacks = 0;
+            blob.BeginDeferredRelocate();
+            var checkpoint = TakeCheckpoint(globals, blob, 0, 0);
+            int sinceCheckpoint = 0;
+            for (int i = 0; i < items.Count; i++)
+            {
+                if (refused.ContainsKey(i)) continue;
+                var (item, amount) = items[i];
+                try
+                {
+                    string id = Add(globals, blob, characterId, item, amount, pack: false);
+                    // The whole-save checks for this one item, so a refusal
+                    // there skips the item instead of refusing the save.
+                    using (SaveTrace.Measure("item: whole-save item checks"))
+                    {
+                        var factory = ReadFactoryItems(globals);
+                        var created = factory.Count > 0 && factory[^1].EntityId.Equals(id, StringComparison.OrdinalIgnoreCase)
+                            ? factory[^1]
+                            : factory.First(f => f.EntityId.Equals(id, StringComparison.OrdinalIgnoreCase));
+                        // The item that was actually built, so its kind is not
+                        // guessed again from the stats name alone.
+                        SaveIntegrity.VerifyNewItem(startEntities, globals, blob, created, known: item);
+                    }
+                    added.Add((i, id));
+                }
+                catch (SaveFormatException ex)
+                {
+                    refused[i] = new BatchRefusal(i, item, amount, ex.Message);
+                    // Return to the checkpoint and replay the items after it,
+                    // without the refused one. The working block is dropped.
+                    blob = new NewAgeBlob((byte[])checkpoint.Bytes.Clone());
+                    blob.BeginDeferredRelocate();
+                    globals.TruncateFactory(checkpoint.Factory);
+                    added.RemoveRange(checkpoint.AddedCount, added.Count - checkpoint.AddedCount);
+                    rollbacks++;
+                    sinceCheckpoint = 0;
+                    i = checkpoint.NextIndex - 1;
+                    continue;
+                }
+                progress?.Report((i + 1, items.Count));
+                if (++sinceCheckpoint >= CheckpointInterval && i + 1 < items.Count)
+                {
+                    checkpoint = TakeCheckpoint(globals, blob, i + 1, added.Count);
+                    sinceCheckpoint = 0;
+                }
+            }
+            blob.EndDeferredRelocate();
+
+            blob.RefreshChecksum();
+            blob.PackToGameLayout();
+            InventoryGuard.RequireOwnedInventories(blob);
+            foreach (var entry in added)
+            {
+                if (!blob.EntityIndex.ContainsKey(entry.EntityId))
+                    throw new SaveFormatException("An added item was lost while the save was packed, so the save was not kept.");
+            }
+            var final = new BatchAddResult { Blob = blob, Rollbacks = rollbacks };
+            final.Added.AddRange(added);
+            final.Refused.AddRange(refused.Values.OrderBy(r => r.Index));
+            progress?.Report((items.Count, items.Count));
+            return final;
+        }
+        finally
+        {
+            EndDonorLookup();
+            BatchReferenceValue.Value = previousReference;
+        }
+    }
+
+    private sealed record Checkpoint(byte[] Bytes, (int Items, int Nodes, int Attributes) Factory, int NextIndex, int AddedCount);
+
+    /// <summary>
+    /// Packs the working block (the same pack a large batch already does to
+    /// drop leftover copies) and keeps a copy of it with the factory size.
+    /// </summary>
+    private static Checkpoint TakeCheckpoint(LsfDocument globals, NewAgeBlob blob, int nextIndex, int addedCount)
+    {
+        using var _ = SaveTrace.Measure("batch: checkpoint");
+        blob.EndDeferredRelocate();
+        blob.PackWorkingLayout();
+        blob.BeginDeferredRelocate();
+        blob.RefreshChecksum();
+        return new Checkpoint((byte[])blob.WrittenBytes().Clone(), globals.FactoryMark(), nextIndex, addedCount);
+    }
+
+    private static readonly AsyncLocal<HashSet<string>?> BatchReferenceValue = new();
+
+    private static HashSet<string> ReferenceIds(LsfDocument globals) =>
+        ReadFactoryItems(globals).Select(item => item.EntityId).ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>
+    /// During a batch, only items that were in the save before the batch began
+    /// (items the game itself wrote) are used as donors, factory patterns, or
+    /// reference shapes. Outside a batch every item counts.
+    /// </summary>
+    /// <summary>Sets the items new items are compared with; null compares with every item (the v1.0.1 rule).</summary>
+    internal static IDisposable ReferenceScope(IReadOnlySet<string>? entityIds) => new ReferenceRestore(entityIds);
+
+    private sealed class ReferenceRestore : IDisposable
+    {
+        private readonly HashSet<string>? _previous = BatchReferenceValue.Value;
+        public ReferenceRestore(IReadOnlySet<string>? ids) =>
+            BatchReferenceValue.Value = ids == null ? null : new HashSet<string>(ids, StringComparer.OrdinalIgnoreCase);
+        public void Dispose() => BatchReferenceValue.Value = _previous;
+    }
+
+    internal static bool IsReferenceItem(string entityId)
+    {
+        var set = BatchReferenceValue.Value;
+        return set == null || set.Contains(entityId);
     }
 
     private static string Add(LsfDocument globals, NewAgeBlob blob, string characterId, CatalogItem item, int amount, bool pack)
@@ -78,13 +274,17 @@ public static class ItemAdder
             throw new SaveFormatException($"{item.DisplayName} is not a stack, so the amount must be 1.");
         if (!blob.EntityIndex.TryGetValue(characterId, out int character))
             throw new SaveFormatException("That character is no longer in this save.");
-        EnsureCanAdd(globals, blob, item);
+        using (SaveTrace.Measure("item: ensure can add"))
+            EnsureCanAdd(globals, blob, item);
         blob.BeginDeferredRelocate();
         try
         {
-            string added = AddCore(globals, blob, characterId, item, amount, character);
+            string added;
+            using (SaveTrace.Measure("item: build"))
+                added = AddCore(globals, blob, characterId, item, amount, character);
             blob.EndDeferredRelocate();
-            InventoryGuard.RequireOwnedInventories(blob);
+            using (SaveTrace.Measure("item: owned inventories"))
+                InventoryGuard.RequireOwnedInventories(blob);
             if (pack)
             {
                 blob.RefreshChecksum();
@@ -124,6 +324,7 @@ public static class ItemAdder
         // backpack has to match the game-made spawn, including its own inventory.
         bool spawnedBackpack = IsSpawnedBackpack(item);
         bool container = ItemKind.IsContainer(item);
+        var findTrace = SaveTrace.Measure("build: find donor");
         Donor? donor = ItemLibrary.LibraryOnly || spawnedBackpack ? null : FindDonor(globals, blob, item);
         bool retarget = donor == null;
         ItemLibraryRecord? library = null;
@@ -157,6 +358,8 @@ public static class ItemAdder
             }
         }
 
+        findTrace.Dispose();
+        var rowsTrace = SaveTrace.Measure("build: blob rows");
         if (!retarget && !string.IsNullOrWhiteSpace(item.Template) && TemplateDiffers(blob, donor.EntityIndex, item.Template))
             retarget = true;
 
@@ -174,11 +377,13 @@ public static class ItemAdder
         {
             // Icon strings sit in front of the template pool, so inserting the
             // icon moves a template that was just added at the pool end.
-            templateAt = EnsureTemplate(blob, item.Template);
+            using (SaveTrace.Measure("rows: ensure template"))
+                templateAt = EnsureTemplate(blob, item.Template);
             if (!string.IsNullOrWhiteSpace(item.Icon))
             {
                 ulong iconPoolEnd = IconPoolEnd(blob);
-                iconAt = EnsureIcon(blob, item.Icon);
+                using (SaveTrace.Measure("rows: ensure icon"))
+                    iconAt = EnsureIcon(blob, item.Icon);
                 if (iconAt == iconPoolEnd && templateAt >= iconAt)
                     templateAt += (ulong)item.Icon.Length;
             }
@@ -197,10 +402,18 @@ public static class ItemAdder
             throw new SaveFormatException($"{item.DisplayName} has no item data that can be copied.");
         var newId = NewGuid();
         var creatorUuid = NewGuid();
+        var rowsM3 = SaveTrace.Measure("rows: add entity");
         int newIndex = (int)blob.AddEntity(newId);
+        rowsM3.Dispose();
+        var rowsM4 = SaveTrace.Measure("rows: ref copy");
         ulong copyRef = blob.EnsureReference(newId);
+        rowsM4.Dispose();
+        var rowsM5 = SaveTrace.Measure("rows: ref inv");
         ulong inventoryRef = blob.EnsureReference(inventoryId);
+        rowsM5.Dispose();
+        var rowsM6 = SaveTrace.Measure("rows: ref owner");
         ulong ownerRef = blob.EnsureReference(ownerId);
+        rowsM6.Dispose();
 
         // AddEntity rebuilds the identifier table. Copy the donor rows after that
         // rewrite so a container keeps pointers into the current identifier table.
@@ -214,20 +427,29 @@ public static class ItemAdder
         if (library != null)
             owned = ShapeOwned(blob, owned, library, item.DisplayName);
 
+        var rowsM7 = SaveTrace.Measure("rows: next slot");
         var (slot, position, slotTail) = NextSlot(blob, inventory);
+        rowsM7.Dispose();
         var memberData = new byte[16];
         BinaryUtil.WriteU64(memberData, 0, inventoryRef);
         BinaryUtil.WriteU32(memberData, 8, (uint)slot);
+        var rowsM8 = SaveTrace.Measure("rows: record member");
         ulong memberAt = AddRecord(blob, "game.inventory.v0.MemberData", memberData);
+        rowsM8.Dispose();
 
         var slotData = new byte[16];
         BinaryUtil.WriteU64(slotData, 0, copyRef);
         BinaryUtil.WriteU32(slotData, 8, position);
         slotTail.CopyTo(slotData, 12);
+        var rowsM9 = SaveTrace.Measure("rows: record slot");
         ulong slotAt = AddRecord(blob, "game.inventory.v0.ContainerSlotData", slotData);
-        AppendToInventory(blob, inventory, slot, slotAt);
-        UpdateContainerData(blob, inventory);
-        AddToOwnerLists(blob, character, copyRef);
+        rowsM9.Dispose();
+        using (SaveTrace.Measure("rows: append inv"))
+            AppendToInventory(blob, inventory, slot, slotAt);
+        using (SaveTrace.Measure("rows: container data"))
+            UpdateContainerData(blob, inventory);
+        using (SaveTrace.Measure("rows: owner lists"))
+            AddToOwnerLists(blob, character, copyRef);
 
         foreach (var (table, row) in owned)
         {
@@ -259,7 +481,8 @@ public static class ItemAdder
                 BinaryUtil.WriteU64(row, 8, ownerRef);
                 BinaryUtil.WriteU64(row, 16, None);
             }
-            blob.AddRow(table, newIndex, row);
+            using (SaveTrace.Measure("rows: add rows"))
+                blob.AddRow(table, newIndex, row);
         }
 
         var memberRow = new byte[8];
@@ -283,18 +506,24 @@ public static class ItemAdder
         // A copied bag must own a new inventory. Copying the donor's inventory
         // pointer leaves two bags naming the same contents, and the inventory
         // still names the original bag as its owner.
-        CloneContainerInventories(blob, newIndex, newId, donor.EntityId);
+        using (SaveTrace.Measure("rows: clone containers"))
+            CloneContainerInventories(blob, newIndex, newId, donor.EntityId);
         copyRef = blob.EnsureReference(newId);
 
         if (stacked)
-            AddStack(blob, newIndex, copyRef, amount);
+            using (SaveTrace.Measure("rows: stack"))
+                AddStack(blob, newIndex, copyRef, amount);
 
         // The game keeps every icon record in game.icons.v1.Icon as well as on
         // the item. A retargeted item writes a new record, and the loader hangs
         // if that record is missing from the icon table.
-        OwnDisplayName(blob, newIndex);
-        RegisterIcon(blob, newIndex);
+        using (SaveTrace.Measure("rows: display name"))
+            OwnDisplayName(blob, newIndex);
+        using (SaveTrace.Measure("rows: register icon"))
+            RegisterIcon(blob, newIndex);
 
+        rowsTrace.Dispose();
+        var factoryTrace = SaveTrace.Measure("build: factory source");
         string factorySource = donor.EntityId;
         if (retarget && library == null)
         {
@@ -303,6 +532,7 @@ public static class ItemAdder
             foreach (var other in ReadFactoryItems(globals))
             {
                 if (!other.Stats.Equals(item.Stats, StringComparison.OrdinalIgnoreCase)) continue;
+                if (!IsReferenceItem(other.EntityId)) continue;
                 if (!blob.EntityIndex.TryGetValue(other.EntityId, out int otherEntity)) continue;
                 // A pouch can share OBJ_GenericLootItem with ordinary loot.
                 // Its factory record has to come from another container.
@@ -320,6 +550,7 @@ public static class ItemAdder
             {
                 foreach (var other in ReadFactoryItems(globals))
                 {
+                    if (!IsReferenceItem(other.EntityId)) continue;
                     if (!blob.EntityIndex.TryGetValue(other.EntityId, out int otherEntity)) continue;
                     string icon = ReadIcon(blob, otherEntity);
                     if (!ItemKind.Of(other.Stats, "", "", icon).Equals("potion", StringComparison.OrdinalIgnoreCase)) continue;
@@ -330,6 +561,8 @@ public static class ItemAdder
                 }
             }
         }
+        factoryTrace.Dispose();
+        var cloneTrace = SaveTrace.Measure("build: clone factory");
         string donorUuid = CreatorUuid(globals, factorySource);
         globals.CloneItem(factorySource, newId.Bytes, creatorUuid.Bytes);
         globals.EnsureLastCreatorUuid(creatorUuid.Bytes);
@@ -339,10 +572,12 @@ public static class ItemAdder
             globals.ReplaceLastItemIdentity(donorUuid, creatorUuid.ToText());
         if (retarget)
             globals.MarkLastItemSpawned();
+        cloneTrace.Dispose();
         // A copied item keeps the donor's statuses. Each status handle is unique
         // in a game save. Leaving the donor handle in place loads, and session
         // teardown then frees that status twice.
-        globals.ReissueLastItemStatuses();
+        using (SaveTrace.Measure("item: reissue statuses"))
+            globals.ReissueLastItemStatuses();
         if (library != null)
         {
             globals.ShapeLastItem(library.FactoryChildren, library.VariableCount);
@@ -352,10 +587,12 @@ public static class ItemAdder
             ItemStructureCheck.VerifyLibrary(globals, blob, newId.ToText(), library, item, stacked, amount);
         }
         else
-            ItemStructureCheck.Verify(globals, blob, newId.ToText(), donor.EntityId, item, stacked, amount, factorySource);
+            using (SaveTrace.Measure("item: verify"))
+                ItemStructureCheck.Verify(globals, blob, newId.ToText(), donor.EntityId, item, stacked, amount, factorySource);
         // Donor and library checks run first. The game's own spawn can still
         // use a different CanShootThrough, Health, Use, or Participant set.
-        ItemComponentAlign.Apply(blob, newIndex, item);
+        using (SaveTrace.Measure("build: align"))
+            ItemComponentAlign.Apply(blob, newIndex, item);
         return newId.ToText();
     }
 
@@ -409,7 +646,8 @@ public static class ItemAdder
         }
         if (poolEnd == 0)
             throw new SaveFormatException("This save has no template pool to hold the new item.");
-        return blob.Insert(poolEnd, System.Text.Encoding.ASCII.GetBytes(wanted));
+        using (SaveTrace.Measure("rows: template insert"))
+            return blob.Insert(poolEnd, System.Text.Encoding.ASCII.GetBytes(wanted));
     }
 
     private static ulong EnsureIcon(NewAgeBlob blob, string icon)
@@ -435,7 +673,8 @@ public static class ItemAdder
         }
         if (poolEnd == 0)
             throw new SaveFormatException("This save has no icon pool to hold the new item.");
-        return blob.Insert(poolEnd, System.Text.Encoding.ASCII.GetBytes(icon));
+        using (SaveTrace.Measure("rows: icon insert"))
+            return blob.Insert(poolEnd, System.Text.Encoding.ASCII.GetBytes(icon));
     }
 
     private static ulong IconPoolEnd(NewAgeBlob blob)
@@ -743,6 +982,7 @@ public static class ItemAdder
         bool container = ItemKind.IsContainer(wanted);
         foreach (var item in ReadFactoryItems(globals))
         {
+            if (!IsReferenceItem(item.EntityId)) continue;
             if (!blob.EntityIndex.TryGetValue(item.EntityId, out int entity)) continue;
             if (!blob.TryOwnerRow("game.inventory.v0.MemberComponent", entity, out _)) continue;
             if (blob.TryOwnerRow("game.item.v0.IsStoryItemComponent", entity, out _)) continue;
@@ -789,6 +1029,7 @@ public static class ItemAdder
         Donor? any = null;
         foreach (var item in ReadFactoryItems(globals))
         {
+            if (!IsReferenceItem(item.EntityId)) continue;
             if (!blob.EntityIndex.TryGetValue(item.EntityId, out int entity)) continue;
             if (!blob.TryOwnerRow("game.inventory.v0.MemberComponent", entity, out _)) continue;
             if (!blob.TryOwnerRow("game.inventory.v0.OwnerComponent", entity, out _)) continue;
@@ -995,6 +1236,7 @@ public static class ItemAdder
         int bestScore = int.MaxValue;
         foreach (var item in ReadFactoryItems(globals))
         {
+            if (!IsReferenceItem(item.EntityId)) continue;
             if (!blob.EntityIndex.TryGetValue(item.EntityId, out int entity)) continue;
             if (blob.TryOwnerRow("game.item.v0.IsStoryItemComponent", entity, out _)) continue;
             // A bag keeps its own inventory. Other kinds must not copy that owner row.
@@ -1128,6 +1370,7 @@ public static class ItemAdder
         bool potionKindHasVariables = kind == "potion" && (_donorLookup?.PotionKindHasVariables
             ?? ReadFactoryItems(globals).Any(item =>
             {
+                if (!IsReferenceItem(item.EntityId)) return false;
                 if (!blob.EntityIndex.TryGetValue(item.EntityId, out int entity)) return false;
                 string icon = ReadIcon(blob, entity);
                 return ItemKind.Of(item.Stats, "", "", icon).Equals("potion", StringComparison.OrdinalIgnoreCase)
@@ -1138,6 +1381,7 @@ public static class ItemAdder
             : ReadFactoryItems(globals);
         foreach (var item in candidates)
         {
+            if (!IsReferenceItem(item.EntityId)) continue;
             if (!blob.EntityIndex.TryGetValue(item.EntityId, out int entity)) continue;
             if (blob.TryOwnerRow("game.item.v0.IsStoryItemComponent", entity, out _)) continue;
             if (blob.TryOwnerRow("game.inventory.v0.OwnerComponent", entity, out _)) continue;

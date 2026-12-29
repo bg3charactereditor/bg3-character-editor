@@ -1,11 +1,19 @@
 # Baldur's Gate 3 Character Editor
 
-Version 1.0.1
+Version 1.0.2
 
 A free, open-source offline editor for single-player Baldur's Gate 3 saves on Windows.
 
 Open a save, review the party, and write a **new** save with changes to character stats, inventory, feats, and party settings. The original save is never overwritten. A backup is made before every save.
 
+
+## Version 1.0.2
+
+- **Skip and keep saving:** If the safety checks refuse an item, only that item is left out. Everything else in the edit is still saved, and the new save still passes every integrity check. In v1.0.1, one refused item threw away the whole edit.
+- **Skipped-item list:** After saving, a window lists each skipped item by its in-game name with a short reason, says how many items were added, scrolls for long lists, and has a **Copy to clipboard** button. Nothing extra is shown when every item is added.
+- **Fewer refused items:** Items in one batch are now built and checked only against items the game itself wrote, not against items the same batch just added. Many items that v1.0.1 refused in large batches, such as brooms, barber kits, the Abbot Crest, Accursed Coins pieces, grenades and empty potion bottles, can now be added.
+- **Faster large batches:** Batches are about twice as fast. On the same save, 482 items took 83 seconds in v1.0.2 compared with 178 seconds in v1.0.1. The faster code finds exactly the same data to update as before, and a test checks that.
+- The editor still adds base-game items only. It should work with mods, but mod compatibility is not guaranteed or tested.
 
 ## Version 1.0.1
 
@@ -116,6 +124,26 @@ If Steam Cloud is on, Steam may upload the new save after the game or Steam noti
 **Repair (Beta)** inspects a `.lsv` save and can write a new copy named with **Repaired** and the next free number. The original save is never overwritten, and a backup is made first. These tools do not need the Baldur's Gate 3 install folder.
 
 The health check is read-only. Header repair fixes mismatched summary fields, a missing display name, and playtime. LevelCache cleanup removes those cache files so the game can rebuild them. Missing-mod cleanup lists base-game modules separately from user mods. Only a selected user mod reference can be removed.
+
+## Credits
+
+Built into the editor:
+
+- **LSLib** by Norbyte (MIT). Reads Baldur's Gate 3 save and game package files. It includes a small matrix class by Ivan Kuckir (MIT).
+- **Avalonia UI** by the Avalonia team (MIT), with the **Inter** font by Rasmus Andersson (SIL Open Font License).
+- **K4os.Compression.LZ4** by Milosz Krajewski (MIT).
+- **ZstdSharp** by Oleg Stepanischev (MIT).
+- **System.IO.Hashing** by Microsoft and the .NET Foundation (MIT).
+
+Used to build and test:
+
+- **BG3 Script Extender** by Norbyte, used to spawn items into clean test saves.
+- **bg3.wiki** and its contributors, for item template IDs and for telling normal items from quest items.
+- **xUnit.net**, for the automated tests.
+
+License texts for the libraries included in the program are in `THIRD-PARTY-NOTICES.txt`.
+
+Baldur's Gate 3 is owned by Larian Studios. This is a free fan tool, not affiliated with or endorsed by Larian.
 
 ## Support
 

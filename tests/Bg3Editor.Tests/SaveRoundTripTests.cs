@@ -383,7 +383,7 @@ public class SaveRoundTripTests
     }
 
     [Fact]
-    public void An_item_missing_from_the_save_is_refused_when_the_game_folder_is_absent()
+    public void An_item_missing_from_the_save_is_skipped_when_the_game_folder_is_absent()
     {
         var lsv = SampleSaves.FindNautiloidSave();
         if (lsv == null) return;
@@ -394,7 +394,8 @@ public class SaveRoundTripTests
         var copy = Path.Combine(folder, "Nautiloid.lsv");
         File.Copy(lsv, copy);
         var hero = new SaveService().Load(copy).Characters.Single(c => c.InParty);
-        var error = Assert.Throws<SaveFormatException>(() => new SaveService().Export(copy, new SaveEditRequest
+        // v1.0.2: the item is skipped and reported; the rest of the save is kept.
+        var result = new SaveService().Export(copy, new SaveEditRequest
         {
             GameFolder = Path.Combine(dir.Path, "no-game"),
             Characters =
@@ -408,9 +409,11 @@ public class SaveRoundTripTests
                     }
                 }
             }
-        }, Path.Combine(dir.Path, "backups"), Path.Combine(dir.Path, "story")));
-        Assert.Contains("not an item", error.Message);
-        Assert.False(Directory.Exists(Path.Combine(dir.Path, "backups")));
+        }, Path.Combine(dir.Path, "backups"), Path.Combine(dir.Path, "story"));
+        Assert.Equal(0, result.ItemsAdded);
+        var skipped = Assert.Single(result.SkippedItems);
+        Assert.Equal("Dart", skipped.DisplayName);
+        Assert.Contains("not an item", skipped.Detail);
     }
 
     [Fact]
@@ -557,7 +560,7 @@ public class SaveRoundTripTests
     }
 
     [Fact]
-    public void A_game_item_with_no_matching_real_item_is_refused()
+    public void A_game_item_with_no_matching_real_item_is_skipped_and_reported()
     {
         var lsv = SampleSaves.FindNautiloidSave();
         if (lsv == null) return;
@@ -572,7 +575,8 @@ public class SaveRoundTripTests
         var before = SHA256.HashData(File.ReadAllBytes(copy));
         var hero = new SaveService().Load(copy).Characters.Single(c => c.InParty);
 
-        var error = Assert.Throws<SaveFormatException>(() => new SaveService().Export(copy, new SaveEditRequest
+        // v1.0.2: the item is skipped and listed for the popup instead of refusing the whole save.
+        var result = new SaveService().Export(copy, new SaveEditRequest
         {
             GameFolder = game,
             Characters =
@@ -592,11 +596,18 @@ public class SaveRoundTripTests
                     }
                 }
             }
-        }, Path.Combine(dir.Path, "backups"), Path.Combine(dir.Path, "story")));
+        }, Path.Combine(dir.Path, "backups"), Path.Combine(dir.Path, "story"));
 
-        Assert.Contains("no real", error.Message);
+        Assert.Equal(1, result.ItemsRequested);
+        Assert.Equal(0, result.ItemsAdded);
+        var skipped = Assert.Single(result.SkippedItems);
+        Assert.Equal("Editor Test Wings", skipped.DisplayName);
+        Assert.Contains("no real", skipped.Detail);
+        Assert.NotNull(RefusedItems.Summary(result));
         Assert.Equal(before, SHA256.HashData(File.ReadAllBytes(copy)));
-        Assert.False(Directory.Exists(Path.Combine(dir.Path, "backups")));
+        string newSave = Directory.GetFiles(result.NewSaveFolder, "*.lsv").Single();
+        var written = ItemAdder.ReadFactoryItems(LsfDocument.Read(LspkPackage.Read(newSave).Require("Globals.lsf").Uncompressed));
+        Assert.DoesNotContain(written, item => item.Template.Equals("aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeee0003", StringComparison.OrdinalIgnoreCase));
     }
 
     [Fact]
@@ -1442,6 +1453,7 @@ public class SaveRoundTripTests
             }
         }, Path.Combine(dir.Path, "backups"), Path.Combine(dir.Path, "story"));
 
+        Assert.True(result.SkippedItems.Count == 0, string.Join("; ", result.SkippedItems.Select(s => s.DisplayName + " | " + s.Stats + " | " + s.Detail)));
         Assert.Equal(beforeHash, SHA256.HashData(File.ReadAllBytes(copy)));
         var editedPath = Path.Combine(result.NewSaveFolder, result.NewSaveName + ".lsv");
         var globals = ReadGlobals(editedPath);

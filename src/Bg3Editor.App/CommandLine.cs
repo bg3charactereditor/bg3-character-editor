@@ -316,6 +316,14 @@ internal static class CommandLine
         Console.WriteLine("Wrote a new save. The original was not changed.");
         Console.WriteLine("Backup: " + result.BackupFolder);
         Console.WriteLine("New save: " + written);
+        if (result.ItemsRequested > 0)
+            Console.WriteLine($"Items added: {result.ItemsAdded} of {result.ItemsRequested}.");
+        if (result.SkippedItems.Count > 0)
+        {
+            Console.WriteLine(RefusedItems.Summary(result));
+            foreach (var line in RefusedItems.Lines(result))
+                Console.WriteLine("  Skipped: " + line);
+        }
         Console.WriteLine("Party gold: " + editedSave.PartyGold);
         Console.WriteLine("Inspiration: " + editedSave.Inspiration);
         Console.WriteLine("Unspent Illithid Tadpoles: " + editedSave.Tadpoles);

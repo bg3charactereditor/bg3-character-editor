@@ -401,6 +401,53 @@ public sealed class LsfDocument
         FactoryRevision++;
     }
 
+    /// <summary>
+    /// The factory size and node and attribute counts, taken before a batch
+    /// item is tried, so a refused item can be removed exactly.
+    /// </summary>
+    internal (int Items, int Nodes, int Attributes) FactoryMark() =>
+        (FactoryItemNodes().Count, Nodes.Count, Attributes.Count);
+
+    /// <summary>
+    /// Removes every factory creator and item after the first
+    /// <paramref name="mark"/> items. New items are always appended, so this
+    /// restores the document to the state the mark was taken in. The node and
+    /// attribute counts must match the mark afterwards, or the save is refused.
+    /// </summary>
+    internal void TruncateFactory((int Items, int Nodes, int Attributes) mark)
+    {
+        var factory = Nodes.FirstOrDefault(n => n.Name == "ItemFactory")
+            ?? throw new SaveFormatException("This save has no item factory.");
+        var creators = factory.Children.FirstOrDefault(c => c.Name == "Creators")
+            ?? throw new SaveFormatException("This save has no item creators.");
+        var items = factory.Children.FirstOrDefault(c => c.Name == "Items")
+            ?? throw new SaveFormatException("This save has no item list.");
+        var creatorList = creators.Children.Where(c => c.Name == "Creator").ToList();
+        var itemList = items.Children.Where(c => c.Name == "Item").ToList();
+        bool removed = false;
+        for (int i = creatorList.Count - 1; i >= mark.Items; i--)
+        {
+            RemoveNode(creatorList[i]);
+            creators.Children.Remove(creatorList[i]);
+            removed = true;
+        }
+        for (int i = itemList.Count - 1; i >= mark.Items; i--)
+        {
+            RemoveNode(itemList[i]);
+            items.Children.Remove(itemList[i]);
+            removed = true;
+        }
+        if (removed)
+        {
+            _structureDirty = true;
+            _valuesDirty = true;
+            FactoryRevision++;
+            CompactNodes();
+        }
+        if (FactoryItemNodes().Count != mark.Items || Nodes.Count != mark.Nodes || Attributes.Count != mark.Attributes)
+            throw new SaveFormatException("A skipped item could not be removed cleanly, so the save was not kept.");
+    }
+
     public void FinishFactoryRemoval()
     {
         if (!_structureDirty) return;

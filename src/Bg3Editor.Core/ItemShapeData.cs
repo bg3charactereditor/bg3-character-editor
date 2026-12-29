@@ -15,8 +15,13 @@ internal static class ItemShapeData
     public const string TollCollectorTemplate = "def9e410-c2a3-4132-a38c-f7dc436679ad";
     public const string SussurFlowerTemplate = "8706eab3-e05b-478d-833e-308379972dad";
 
-    public static readonly byte[] SussurSense = Convert.FromHexString(
-        "0000000000000000FFFF00000000000000000000000000000100000000000000E000000000000000C00000000000000000000000000000000000000000000000");
+    /// <summary>
+    /// v1.0.3: the game points a Sussur Flower's sense row at the save's shared
+    /// awareness row that holds 0, the same row its other items with that value
+    /// use. It is not a record of its own. v1.0.2 appended a 64-byte copy that
+    /// packing dropped, which left the pointer dangling.
+    /// </summary>
+    public const ulong SussurAwareness = 0;
 
     public static readonly byte[] SussurHistory = Convert.FromHexString(
         "80FBE8A2BDCEC1D2F4FB5AB2623E943C");

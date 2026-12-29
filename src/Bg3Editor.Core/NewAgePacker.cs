@@ -86,6 +86,7 @@ public sealed partial class NewAgeBlob
 
         VerifyRecordsInTable("game.icons.v2.Component", "game.icons.v1.Icon", "icon");
         VerifyRecordsInTable("game.display_names.v2.Component", "game.display_names.v0.DisplayNameTS", "display name");
+        VerifyPointersAtRows(SenseComponent, AwarenessTable, "sense");
         VerifyOwnerLists();
         NewAgePacker.VerifyNoOrphanData(this, mapEnd);
     }
@@ -180,6 +181,46 @@ public sealed partial class NewAgeBlob
                 throw new SaveFormatException($"A {label} record is outside the character data, so the save was not kept.");
             if (begin < start || end > stop || (begin - start) % (ulong)table.RowLength != 0 || (end - begin) % (ulong)table.RowLength != 0)
                 throw new SaveFormatException($"A {label} record sits outside the save's {label} table, so the save was not kept.");
+        }
+    }
+
+    internal const string SenseComponent = "game.capabilities.v0.CanSenseComponent";
+    internal const string AwarenessTable = "game.capabilities.v0.EAwarenessCapabilities";
+
+    /// <summary>
+    /// v1.0.3: the row of the save's shared awareness table that holds
+    /// <paramref name="value"/>. The game points every sense row at one of
+    /// these shared rows.
+    /// </summary>
+    internal bool TryAwarenessRow(ulong value, out ulong at)
+    {
+        at = 0;
+        if (!ByName.TryGetValue(AwarenessTable, out var table) || table.RowLength != 8) return false;
+        for (int row = 0; row < table.RowCount; row++)
+        {
+            if (ReadU64(table.Name, row, 0) != value) continue;
+            at = (ulong)(table.Start - HeaderLength) + (ulong)(row * table.RowLength);
+            return true;
+        }
+        return false;
+    }
+
+    /// <summary>
+    /// v1.0.3: a row that is a single pointer to a row of another table (the
+    /// game's sense rows point at its shared awareness rows). A pointer that
+    /// misses those rows is dangling.
+    /// </summary>
+    internal void VerifyPointersAtRows(string componentName, string tableName, string label)
+    {
+        if (!ByName.TryGetValue(componentName, out var component) || component.RowCount == 0 || component.RowLength < 8) return;
+        if (!ByName.TryGetValue(tableName, out var table) || table.RowLength == 0) return;
+        ulong start = (ulong)(table.Start - HeaderLength);
+        ulong stop = start + (ulong)(table.RowCount * table.RowLength);
+        for (int row = 0; row < component.RowCount; row++)
+        {
+            ulong pointer = ReadU64(componentName, row, 0);
+            if (pointer < start || pointer >= stop || (pointer - start) % (ulong)table.RowLength != 0)
+                throw new SaveFormatException($"A {label} record points outside the save's {label} table, so the save was not kept.");
         }
     }
 
@@ -461,6 +502,61 @@ internal static class NewAgePacker
             BinaryUtil.WriteU64(result, recordsAt + table.Index * 48 + 40, newTableStart[table.Index]);
         BinaryUtil.WriteU64(result, 8, Checksums.NewAge(result.AsSpan(NewAgeBlob.HeaderLength)));
         return result;
+    }
+
+    /// <summary>
+    /// v1.0.3: the plain names the character block points at (a pointer
+    /// followed by a length), found the same way packing finds the side data
+    /// it keeps. Adding items never removes one of these, so a name that is
+    /// missing afterwards was overwritten or dropped.
+    /// </summary>
+    public static HashSet<string> ReferencedTexts(NewAgeBlob blob)
+    {
+        int dataSize = checked((int)blob.DataSize);
+        var structured = new bool[dataSize];
+        Mark(structured, 0, 8);
+        var level = blob.Require("core.v0.Level");
+        ulong mapStart = BinaryUtil.U64(blob.Bytes, level.Start + 16);
+        ulong mapEnd = BinaryUtil.U64(blob.Bytes, level.Start + 24);
+        Mark(structured, mapStart, mapEnd);
+        foreach (var table in blob.Tables)
+        {
+            ulong start = (ulong)(table.Start - NewAgeBlob.HeaderLength);
+            Mark(structured, start, start + (ulong)(table.RowCount * table.RowLength));
+            if (table.Owners == null || table.OwnerMapOffset < 0) continue;
+            ulong begin = BinaryUtil.U64(blob.Bytes, table.OwnerMapOffset);
+            ulong end = BinaryUtil.U64(blob.Bytes, table.OwnerMapOffset + 8);
+            if (begin != None) Mark(structured, begin, end);
+        }
+        var found = Discover(blob, structured, dataSize, mapEnd);
+        var texts = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var (begin, end) in found.StringRanges)
+        {
+            var bytes = blob.ReadData(begin, (int)(end - begin)).ToArray();
+            int length = bytes.Length;
+            while (length > 0 && bytes[length - 1] == 0) length--;
+            if (length < 4) continue;
+            bool plain = true, letter = false;
+            for (int i = 0; i < length; i++)
+            {
+                byte b = bytes[i];
+                if (b < 32 || b > 126) { plain = false; break; }
+                if ((b >= 'A' && b <= 'Z') || (b >= 'a' && b <= 'z')) letter = true;
+            }
+            if (plain && letter) texts.Add(System.Text.Encoding.ASCII.GetString(bytes, 0, length));
+        }
+        return texts;
+    }
+
+    /// <summary>v1.0.3: refuses the save when a name the block pointed at before an item batch is gone.</summary>
+    public static void VerifyTextsKept(HashSet<string> before, NewAgeBlob blob)
+    {
+        var after = ReferencedTexts(blob);
+        foreach (string text in before)
+        {
+            if (!after.Contains(text))
+                throw new SaveFormatException("A name the save already had was lost while items were added, so the save was not kept.");
+        }
     }
 
     public static void VerifyNoOrphanData(NewAgeBlob blob, ulong mapEnd)

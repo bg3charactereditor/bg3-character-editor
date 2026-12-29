@@ -62,6 +62,8 @@ public sealed partial class NewAgeBlob
     private readonly List<(ulong OldStart, ulong OldEnd, ulong NewStart, int RowLength)> _pendingMoves = new();
     private int _textRangeStamp = -1;
     private List<(ulong Begin, ulong End)>? _textRangeCache;
+    private int _sideTextStamp = -1;
+    private List<(ulong Begin, ulong End)>? _sideTextCache;
     private int _enumSiteStamp = -1;
     private HashSet<ulong>? _enumSiteCache;
     private int _knownSiteStamp = -1;
@@ -2351,7 +2353,67 @@ public sealed partial class NewAgeBlob
     private bool[] TextMask()
     {
         using var _ = SaveTrace.Measure("text mask");
-        return FillMask(ref _textMask, TextRanges());
+        // v1.0.3: strings that only side arrays point at are text too. The
+        // side-range walk follows those string pointers as if they were
+        // records, so an 8-byte window over the end of a name (for example
+        // "elm" from "Interrupt_Overwhelm" plus its zero padding, 0x6D6C65)
+        // was taken as a pointer once the working data grew past that number,
+        // and a pool insert or table move rewrote the name's bytes.
+        var side = SideTextRanges();
+        if (side.Count == 0)
+            return FillMask(ref _textMask, TextRanges());
+        var all = new List<(ulong Begin, ulong End)>(TextRanges());
+        all.AddRange(side);
+        return FillMask(ref _textMask, all);
+    }
+
+    /// <summary>
+    /// v1.0.3: strings named by a text pointer (a pointer followed by a length)
+    /// inside the side arrays and records, such as the interrupt preference
+    /// names. Only plain text counts: printable bytes, with zero bytes allowed
+    /// only at the end, so a pointer value is never taken for a name.
+    /// </summary>
+    internal List<(ulong Begin, ulong End)> SideTextRanges()
+    {
+        if (_sideTextCache != null && _sideTextStamp == _layoutStamp)
+            return _sideTextCache;
+        var ranges = new List<(ulong Begin, ulong End)>();
+        var level = Require("core.v0.Level");
+        ulong sideStart = BinaryUtil.U64(Bytes, level.Start + 24);
+        ulong size = DataSize;
+        bool[]? structured = null;
+        foreach (var (begin, end) in SidePointerRanges())
+        {
+            if (end <= begin || end > size) continue;
+            for (ulong site = begin; site + 12 <= end; site += 8)
+            {
+                ulong ptr = BinaryUtil.U64(Bytes, HeaderLength + (int)site);
+                uint len = BinaryUtil.U32(Bytes, HeaderLength + (int)site + 8);
+                if (len == 0 || len > 512 || ptr < sideStart || ptr > size || len > size - ptr) continue;
+                if (!IsPlainText(ptr, len)) continue;
+                structured ??= StructuredMask();
+                if (MaskOverlaps(structured, ptr, ptr + len)) continue;
+                ranges.Add((ptr, ptr + len));
+            }
+        }
+        _sideTextCache = ranges;
+        _sideTextStamp = _layoutStamp;
+        return ranges;
+    }
+
+    private bool IsPlainText(ulong ptr, uint len)
+    {
+        if (ptr > DataSize || len > DataSize - ptr) return false;
+        int visible = 0;
+        bool ended = false;
+        for (int i = 0; i < (int)len; i++)
+        {
+            byte b = Bytes[HeaderLength + (int)ptr + i];
+            if (b == 0) { ended = true; continue; }
+            if (ended || b < 32 || b > 126) return false;
+            visible++;
+        }
+        return visible >= 2;
     }
 
     internal bool[] ShortTableMask()

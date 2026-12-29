@@ -53,6 +53,8 @@ public static class ItemAdder
         if (!blob.EntityIndex.ContainsKey(characterId))
             throw new SaveFormatException("That character is no longer in this save.");
         ulong startSize = blob.DataSize;
+        // v1.0.3: every name the block points at must still be there afterwards.
+        var textsBefore = NewAgePacker.ReferencedTexts(blob);
         blob.BeginDeferredRelocate();
         try
         {
@@ -84,6 +86,7 @@ public static class ItemAdder
         }
         blob.RefreshChecksum();
         blob.PackToGameLayout();
+        NewAgePacker.VerifyTextsKept(textsBefore, blob);
     }
 
     /// <summary>One item that a batch left out, and the check that refused it.</summary>
@@ -100,10 +103,19 @@ public static class ItemAdder
         public List<BatchRefusal> Refused { get; } = new();
         /// <summary>How many times a refused item made the batch return to a checkpoint.</summary>
         public int Rollbacks { get; internal set; }
+        /// <summary>v1.0.3: how many checkpoint segments were replayed with one insert per new name.</summary>
+        public int NamePoolFallbacks { get; internal set; }
     }
 
     /// <summary>Items written between rollback checkpoints in <see cref="AddBatchSkipping"/>.</summary>
-    internal static int CheckpointInterval { get; set; } = 64;
+    // v1.0.3: kept per test flow, so tests that change it cannot affect each other when they run in parallel. The app always uses 64.
+    internal static int CheckpointInterval
+    {
+        get => CheckpointIntervalValue.Value ?? 64;
+        set => CheckpointIntervalValue.Value = value;
+    }
+
+    private static readonly AsyncLocal<int?> CheckpointIntervalValue = new();
 
     /// <summary>
     /// v1.0.2: adds every item it can and leaves out items that fail their own
@@ -126,6 +138,8 @@ public static class ItemAdder
         var previousReference = BatchReferenceValue.Value;
         BatchReferenceValue.Value = ReferenceIds(globals);
         var startEntities = blob.Entities.Select(id => id.ToText()).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        // v1.0.3: every name the block points at must still be there afterwards.
+        var textsBefore = NewAgePacker.ReferencedTexts(blob);
         try
         {
             _ = ItemCatalog.SaveStatsByTemplate(globals, blob);
@@ -154,11 +168,44 @@ public static class ItemAdder
 
             var added = new List<(int Index, string EntityId)>();
             int rollbacks = 0;
+            int nameFallbacks = 0;
             blob.BeginDeferredRelocate();
             var checkpoint = TakeCheckpoint(globals, blob, 0, 0);
             int sinceCheckpoint = 0;
-            for (int i = 0; i < items.Count; i++)
+            // v1.0.3: the new template and icon names for the next checkpoint
+            // segment are written to the pools in one insert per pool, after the
+            // checkpoint is taken. A rollback drops them with everything else and
+            // the segment is planned again without the refused item. If a
+            // segment ends with a planned name unused, or an item needed a name
+            // the plan missed, the segment is replayed the v1.0.2 way (one insert
+            // per new name), so no unused name is ever kept.
+            bool legacySegment = !BatchNamePools;
+            PendingValue.Value = legacySegment ? null : PlanSegmentNames(globals, blob, items, refused, 0);
+            void ReturnToCheckpoint(ref int index)
             {
+                blob = new NewAgeBlob((byte[])checkpoint.Bytes.Clone());
+                blob.BeginDeferredRelocate();
+                globals.TruncateFactory(checkpoint.Factory);
+                added.RemoveRange(checkpoint.AddedCount, added.Count - checkpoint.AddedCount);
+                sinceCheckpoint = 0;
+                index = checkpoint.NextIndex - 1;
+            }
+            bool ReplayIfNamesLeftOver(ref int index)
+            {
+                if (!PendingNamesLeftOver(blob)) return false;
+                ReturnToCheckpoint(ref index);
+                nameFallbacks++;
+                legacySegment = true;
+                PendingValue.Value = null;
+                return true;
+            }
+            for (int i = 0; ; i++)
+            {
+                if (i >= items.Count)
+                {
+                    if (ReplayIfNamesLeftOver(ref i)) continue;
+                    break;
+                }
                 if (refused.ContainsKey(i)) continue;
                 var (item, amount) = items[i];
                 try
@@ -183,33 +230,34 @@ public static class ItemAdder
                     refused[i] = new BatchRefusal(i, item, amount, ex.Message);
                     // Return to the checkpoint and replay the items after it,
                     // without the refused one. The working block is dropped.
-                    blob = new NewAgeBlob((byte[])checkpoint.Bytes.Clone());
-                    blob.BeginDeferredRelocate();
-                    globals.TruncateFactory(checkpoint.Factory);
-                    added.RemoveRange(checkpoint.AddedCount, added.Count - checkpoint.AddedCount);
+                    ReturnToCheckpoint(ref i);
                     rollbacks++;
-                    sinceCheckpoint = 0;
-                    i = checkpoint.NextIndex - 1;
+                    PendingValue.Value = legacySegment ? null : PlanSegmentNames(globals, blob, items, refused, checkpoint.NextIndex);
                     continue;
                 }
                 progress?.Report((i + 1, items.Count));
                 if (++sinceCheckpoint >= CheckpointInterval && i + 1 < items.Count)
                 {
+                    if (ReplayIfNamesLeftOver(ref i)) continue;
                     checkpoint = TakeCheckpoint(globals, blob, i + 1, added.Count);
                     sinceCheckpoint = 0;
+                    legacySegment = !BatchNamePools;
+                    PendingValue.Value = legacySegment ? null : PlanSegmentNames(globals, blob, items, refused, i + 1);
                 }
             }
+            PendingValue.Value = null;
             blob.EndDeferredRelocate();
 
             blob.RefreshChecksum();
             blob.PackToGameLayout();
+            NewAgePacker.VerifyTextsKept(textsBefore, blob);
             InventoryGuard.RequireOwnedInventories(blob);
             foreach (var entry in added)
             {
                 if (!blob.EntityIndex.ContainsKey(entry.EntityId))
                     throw new SaveFormatException("An added item was lost while the save was packed, so the save was not kept.");
             }
-            var final = new BatchAddResult { Blob = blob, Rollbacks = rollbacks };
+            var final = new BatchAddResult { Blob = blob, Rollbacks = rollbacks, NamePoolFallbacks = nameFallbacks };
             final.Added.AddRange(added);
             final.Refused.AddRange(refused.Values.OrderBy(r => r.Index));
             progress?.Report((items.Count, items.Count));
@@ -217,6 +265,7 @@ public static class ItemAdder
         }
         finally
         {
+            PendingValue.Value = null;
             EndDonorLookup();
             BatchReferenceValue.Value = previousReference;
         }
@@ -236,6 +285,201 @@ public static class ItemAdder
         blob.BeginDeferredRelocate();
         blob.RefreshChecksum();
         return new Checkpoint((byte[])blob.WrittenBytes().Clone(), globals.FactoryMark(), nextIndex, addedCount);
+    }
+
+    /// <summary>
+    /// v1.0.3: when true (the default), <see cref="AddBatchSkipping"/> writes each
+    /// checkpoint segment's new template and icon names with one insert per
+    /// pool. False uses the v1.0.2 path (one insert per new name); tests use it
+    /// to confirm both paths write the same bytes.
+    /// </summary>
+    internal static bool BatchNamePools
+    {
+        get => BatchNamePoolsValue.Value ?? true;
+        set => BatchNamePoolsValue.Value = value;
+    }
+
+    private static readonly AsyncLocal<bool?> BatchNamePoolsValue = new();
+
+    private static readonly AsyncLocal<PendingNames?> PendingValue = new();
+
+    /// <summary>Names already placed in the pools for the current segment, and where.</summary>
+    private sealed class PendingNames
+    {
+        public Dictionary<string, ulong> Templates { get; } = new(StringComparer.OrdinalIgnoreCase);
+        public Dictionary<string, ulong> Icons { get; } = new(StringComparer.Ordinal);
+        /// <summary>An item needed a name the plan did not include.</summary>
+        public bool Missed { get; private set; }
+
+        public void Inserted(ulong at, ulong added)
+        {
+            Missed = true;
+            Shift(Templates, at, added);
+            Shift(Icons, at, added);
+        }
+
+        public static void Shift(Dictionary<string, ulong> map, ulong at, ulong added)
+        {
+            foreach (var key in map.Keys.ToList())
+                if (map[key] >= at) map[key] += added;
+        }
+    }
+
+    /// <summary>
+    /// Mirrors the template decision in <see cref="AddCore"/>: an item is
+    /// retargeted when it has no exact donor or its donor has another template.
+    /// </summary>
+    private static bool WillRetarget(LsfDocument globals, NewAgeBlob blob, CatalogItem item)
+    {
+        bool spawnedBackpack = IsSpawnedBackpack(item);
+        Donor? donor = ItemLibrary.LibraryOnly || spawnedBackpack ? null : FindDonor(globals, blob, item);
+        if (donor == null) return true;
+        return !string.IsNullOrWhiteSpace(item.Template) && TemplateDiffers(blob, donor.EntityIndex, item.Template);
+    }
+
+    /// <summary>The template strings the save's rows point at (the same rows <see cref="EnsureTemplate"/> reads).</summary>
+    private static (Dictionary<ulong, string> ByPointer, HashSet<string> Names, ulong PoolEnd) ScanTemplatePool(NewAgeBlob blob)
+    {
+        var byPointer = new Dictionary<ulong, string>();
+        var names = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        ulong poolEnd = 0;
+        foreach (var tableName in new[] { "game.templates.v0.TemplateComponent", "game.visual.v5.GameObjectVisualComponent" })
+        {
+            if (!blob.ByName.TryGetValue(tableName, out var table)) continue;
+            for (int row = 0; row < table.RowCount; row++)
+            {
+                var data = blob.Row(tableName, row);
+                if (data.Length < 12 || BinaryUtil.U32(data, 8) != 36) continue;
+                ulong ptr = BinaryUtil.U64(data, 0);
+                string text = ReadAscii(blob, ptr, 36);
+                if (!LooksLikeGuid(text)) continue;
+                names.Add(text);
+                byPointer.TryAdd(ptr, text);
+                poolEnd = Math.Max(poolEnd, ptr + 36);
+            }
+        }
+        return (byPointer, names, poolEnd);
+    }
+
+    /// <summary>The icon strings the save's icon records point at (the same records <see cref="EnsureIcon"/> reads).</summary>
+    private static (Dictionary<ulong, string> ByPointer, HashSet<string> Names, ulong PoolEnd) ScanIconPool(NewAgeBlob blob)
+    {
+        var byPointer = new Dictionary<ulong, string>();
+        var names = new HashSet<string>(StringComparer.Ordinal);
+        ulong poolEnd = 0;
+        if (!blob.ByName.TryGetValue("game.icons.v2.Component", out var icons)) return (byPointer, names, 0);
+        for (int row = 0; row < icons.RowCount; row++)
+        {
+            var data = blob.Row(icons.Name, row);
+            if (data.Length < 16) continue;
+            ulong begin = BinaryUtil.U64(data, 0);
+            ulong end = BinaryUtil.U64(data, 8);
+            if (end < begin + 12 || end - begin > 200) continue;
+            var record = blob.ReadData(begin, (int)(end - begin));
+            uint length = BinaryUtil.U32(record, 8);
+            if (length == 0 || length > 120) continue;
+            ulong ptr = BinaryUtil.U64(record, 0);
+            poolEnd = Math.Max(poolEnd, ptr + length);
+            string text = ReadAscii(blob, ptr, length);
+            if (text.Length != (int)length) continue;
+            names.Add(text);
+            byPointer.TryAdd(ptr, text);
+        }
+        return (byPointer, names, poolEnd);
+    }
+
+    /// <summary>
+    /// Writes the new template and icon names that the next checkpoint segment
+    /// (the next <see cref="CheckpointInterval"/> items not yet refused) will
+    /// need, in the order those items first use them, with one insert per
+    /// pool. That is the same order and place the v1.0.2 per-item inserts
+    /// produce. Only reads decide what is needed; an item whose checks fail
+    /// here is refused by its own add, which then plans the segment again.
+    /// </summary>
+    private static PendingNames PlanSegmentNames(LsfDocument globals, NewAgeBlob blob, IReadOnlyList<(CatalogItem Item, int Amount)> items, IReadOnlyDictionary<int, BatchRefusal> refused, int start)
+    {
+        using var _ = SaveTrace.Measure("batch: plan names");
+        var plan = new PendingNames();
+        var templates = ScanTemplatePool(blob);
+        var icons = ScanIconPool(blob);
+        var newTemplates = new List<string>();
+        var newIcons = new List<string>();
+        var seenTemplates = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var seenIcons = new HashSet<string>(StringComparer.Ordinal);
+        int taken = 0;
+        for (int i = start; i < items.Count && taken < CheckpointInterval; i++)
+        {
+            if (refused.ContainsKey(i)) continue;
+            taken++;
+            try
+            {
+                var item = ResolveWrittenItem(globals, blob, items[i].Item);
+                if (!WillRetarget(globals, blob, item)) continue;
+                string template = NormalizeTemplate(item.Template);
+                if (!templates.Names.Contains(template) && seenTemplates.Add(template)) newTemplates.Add(template);
+                if (!string.IsNullOrWhiteSpace(item.Icon) && !icons.Names.Contains(item.Icon) && seenIcons.Add(item.Icon))
+                    newIcons.Add(item.Icon);
+            }
+            catch (SaveFormatException)
+            {
+                // The item's own add reports the reason.
+            }
+        }
+
+        ulong templateEnd = templates.PoolEnd;
+        if (newIcons.Count > 0 && icons.PoolEnd != 0)
+        {
+            var bytes = System.Text.Encoding.ASCII.GetBytes(string.Concat(newIcons));
+            using (SaveTrace.Measure("batch: icon pool insert"))
+                blob.Insert(icons.PoolEnd, bytes);
+            ulong offset = 0;
+            foreach (var icon in newIcons)
+            {
+                plan.Icons[icon] = icons.PoolEnd + offset;
+                offset += (ulong)System.Text.Encoding.ASCII.GetByteCount(icon);
+            }
+            // The insert moved every string after it, so read the template pool again.
+            templateEnd = ScanTemplatePool(blob).PoolEnd;
+        }
+        if (newTemplates.Count > 0 && templateEnd != 0)
+        {
+            var bytes = System.Text.Encoding.ASCII.GetBytes(string.Concat(newTemplates));
+            using (SaveTrace.Measure("batch: template pool insert"))
+                blob.Insert(templateEnd, bytes);
+            PendingNames.Shift(plan.Icons, templateEnd, (ulong)bytes.Length);
+            ulong offset = 0;
+            foreach (var template in newTemplates)
+            {
+                plan.Templates[template] = templateEnd + offset;
+                offset += 36;
+            }
+        }
+        return plan;
+    }
+
+    /// <summary>
+    /// True when the current segment has a planned name that no item points at,
+    /// or an item needed a name the plan missed. The segment is then replayed
+    /// the v1.0.2 way so the save matches what v1.0.2 writes.
+    /// </summary>
+    private static bool PendingNamesLeftOver(NewAgeBlob blob)
+    {
+        var plan = PendingValue.Value;
+        if (plan == null) return false;
+        if (plan.Missed) return true;
+        if (plan.Templates.Count > 0)
+        {
+            var templates = ScanTemplatePool(blob).ByPointer;
+            foreach (var (name, at) in plan.Templates)
+                if (!templates.TryGetValue(at, out var text) || !text.Equals(name, StringComparison.OrdinalIgnoreCase)) return true;
+        }
+        if (plan.Icons.Count > 0)
+        {
+            var icons = ScanIconPool(blob).ByPointer;
+            foreach (var (name, at) in plan.Icons)
+                if (!icons.TryGetValue(at, out var text) || !text.Equals(name, StringComparison.Ordinal)) return true;
+        }
+        return false;
     }
 
     private static readonly AsyncLocal<HashSet<string>?> BatchReferenceValue = new();
@@ -377,14 +621,17 @@ public static class ItemAdder
         {
             // Icon strings sit in front of the template pool, so inserting the
             // icon moves a template that was just added at the pool end.
+            // v1.0.3: inside a batch the new names were already written to the
+            // pools for this checkpoint segment, so no insert happens here.
             using (SaveTrace.Measure("rows: ensure template"))
-                templateAt = EnsureTemplate(blob, item.Template);
+                templateAt = EnsureTemplate(blob, item.Template).At;
             if (!string.IsNullOrWhiteSpace(item.Icon))
             {
                 ulong iconPoolEnd = IconPoolEnd(blob);
+                bool iconInserted;
                 using (SaveTrace.Measure("rows: ensure icon"))
-                    iconAt = EnsureIcon(blob, item.Icon);
-                if (iconAt == iconPoolEnd && templateAt >= iconAt)
+                    (iconAt, iconInserted) = EnsureIcon(blob, item.Icon);
+                if (iconInserted && iconAt == iconPoolEnd && templateAt >= iconAt)
                     templateAt += (ulong)item.Icon.Length;
             }
         }
@@ -627,7 +874,7 @@ public static class ItemAdder
         BinaryUtil.WriteU32(row, 8, 36);
     }
 
-    private static ulong EnsureTemplate(NewAgeBlob blob, string template)
+    private static (ulong At, bool Inserted) EnsureTemplate(NewAgeBlob blob, string template)
     {
         string wanted = NormalizeTemplate(template);
         ulong poolEnd = 0;
@@ -640,17 +887,24 @@ public static class ItemAdder
                 if (data.Length < 12 || BinaryUtil.U32(data, 8) != 36) continue;
                 ulong ptr = BinaryUtil.U64(data, 0);
                 string text = ReadAscii(blob, ptr, 36);
-                if (text.Equals(wanted, StringComparison.OrdinalIgnoreCase)) return ptr;
+                if (text.Equals(wanted, StringComparison.OrdinalIgnoreCase)) return (ptr, false);
                 if (LooksLikeGuid(text)) poolEnd = Math.Max(poolEnd, ptr + 36);
             }
         }
         if (poolEnd == 0)
             throw new SaveFormatException("This save has no template pool to hold the new item.");
+        var pending = PendingValue.Value;
+        if (pending != null && pending.Templates.TryGetValue(wanted, out ulong planned))
+            return (planned, false);
+        var bytes = System.Text.Encoding.ASCII.GetBytes(wanted);
+        ulong at;
         using (SaveTrace.Measure("rows: template insert"))
-            return blob.Insert(poolEnd, System.Text.Encoding.ASCII.GetBytes(wanted));
+            at = blob.Insert(poolEnd, bytes);
+        pending?.Inserted(at, (ulong)bytes.Length);
+        return (at, true);
     }
 
-    private static ulong EnsureIcon(NewAgeBlob blob, string icon)
+    private static (ulong At, bool Inserted) EnsureIcon(NewAgeBlob blob, string icon)
     {
         ulong poolEnd = 0;
         if (blob.ByName.TryGetValue("game.icons.v2.Component", out var icons))
@@ -668,13 +922,20 @@ public static class ItemAdder
                 ulong ptr = BinaryUtil.U64(record, 0);
                 poolEnd = Math.Max(poolEnd, ptr + length);
                 if (length == (uint)icon.Length && ReadAscii(blob, ptr, length).Equals(icon, StringComparison.Ordinal))
-                    return ptr;
+                    return (ptr, false);
             }
         }
         if (poolEnd == 0)
             throw new SaveFormatException("This save has no icon pool to hold the new item.");
+        var pending = PendingValue.Value;
+        if (pending != null && pending.Icons.TryGetValue(icon, out ulong planned))
+            return (planned, false);
+        var bytes = System.Text.Encoding.ASCII.GetBytes(icon);
+        ulong at;
         using (SaveTrace.Measure("rows: icon insert"))
-            return blob.Insert(poolEnd, System.Text.Encoding.ASCII.GetBytes(icon));
+            at = blob.Insert(poolEnd, bytes);
+        pending?.Inserted(at, (ulong)bytes.Length);
+        return (at, true);
     }
 
     private static ulong IconPoolEnd(NewAgeBlob blob)
@@ -1210,7 +1471,8 @@ public static class ItemAdder
         {
             if (blob.TryOwnerRow("game.capabilities.v0.CanSenseComponent", entity, out int senseRow))
             {
-                ulong senseAt = blob.Append(ItemShapeData.SussurSense);
+                if (!blob.TryAwarenessRow(ItemShapeData.SussurAwareness, out ulong senseAt))
+                    throw new SaveFormatException("The Sussur Flower needs the save's shared awareness value, which this save doesn't have, so it was not added.");
                 var sense = blob.Require("game.capabilities.v0.CanSenseComponent");
                 var written = new byte[sense.RowLength];
                 BinaryUtil.WriteU64(written, 0, senseAt);
@@ -1787,7 +2049,7 @@ public static class ItemAdder
 
     private static LarianGuid NewGuid()
     {
-        var bytes = Guid.NewGuid().ToByteArray();
+        var bytes = GuidSource.Next().ToByteArray();
         // Guid.ToByteArray is already little-endian in the first three groups, which is
         // the layout Larian stores. Keep those bytes as the save identifier.
         return new LarianGuid(bytes);

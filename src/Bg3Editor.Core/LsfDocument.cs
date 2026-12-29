@@ -831,7 +831,7 @@ public sealed class LsfDocument
     {
         for (int attempt = 0; attempt < 32; attempt++)
         {
-            var bytes = Guid.NewGuid().ToByteArray();
+            var bytes = GuidSource.Next().ToByteArray();
             bytes[0] = tag;
             if (used.Add(Convert.ToHexString(bytes)))
                 return bytes;

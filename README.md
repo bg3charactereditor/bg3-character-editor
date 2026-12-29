@@ -1,11 +1,20 @@
 # Baldur's Gate 3 Character Editor
 
-Version 1.0.2
+Version 1.0.3
 
 A free, open-source offline editor for single-player Baldur's Gate 3 saves on Windows.
 
 Open a save, review the party, and write a **new** save with changes to character stats, inventory, feats, and party settings. The original save is never overwritten. A backup is made before every save.
 
+
+## Version 1.0.3
+
+- **Much faster large batches:** New template and icon names are written together for up to 64 items at a time, instead of rescanning the whole save for every new name. On the same save and laptop, 482 items took 23 seconds instead of 54, and all 5,067 library items took 7 min 30 s instead of 17 min 40 s.
+- **Fixed false refusals:** On some saves, v1.0.2 mistook the end of a stored name for a reference and refused to add even one item. Those names are now treated as text.
+- **Fixed scrambled names in very large saves:** The same mistake could change a stored name once the save's character data grew past about 7.17 MB.
+- **Fixed Sussur Bloom:** v1.0.2 wrote a bad reference for every Sussur Bloom it added. It now uses the same shared value as the game.
+- **New safety checks:** A new save isn't kept if it has that kind of bad reference or has lost a name that was already in the save.
+- The editor still adds base-game items only. It should work with mods, but mod compatibility is not guaranteed or tested.
 
 ## Version 1.0.2
 

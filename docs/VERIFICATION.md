@@ -1,5 +1,19 @@
 # What was checked
 
+## Version 1.0.3
+
+- **Batched name writes.** New template and icon names for each 64-item checkpoint segment are written with one insert per pool, after the checkpoint. A refused item rewinds the segment, and the plan is made again without that item. A segment that would keep an unused planned name, or that needed a name the plan missed, is replayed the v1.0.2 way. The decision of which names are needed mirrors the add code exactly.
+- **Same bytes as v1.0.2.** With a fixed identifier sequence, tests compare the batched path with the one-insert-per-name path on the sample save and require identical character blocks, identical factory data, the same added and refused items, the same rollbacks and no fallbacks. Cases: refused items in the middle and at the end, small segments, repeated items, and names already in the save. On the same input save and 482-item list, v1.0.3 and v1.0.2 wrote identical decompressed files.
+- **All items.** 5,067 asked, 5,056 added, 11 skipped (the same items as v1.0.2), every save check passed. With fixed identifiers, compared with v1.0.2 the data block is 24 bytes larger (the restored 19-byte name "Interrupt_Overwhelm" plus padding). Exactly 4 values are corrected: the Sussur Flower sense pointer, which was dangling and now points at the shared awareness row, and 3 pointers to the restored name. Every other difference is a pointer moved by those 24 bytes, plus the block checksum and size. The bytes after the data block are identical.
+- **482 items after the pointer fix.** With fixed identifiers, identical to v1.0.2, byte for byte.
+- **Sussur Flower sense record.** In game-made saves, the flower's 8-byte sense record points at the awareness table row with value 0, which three other templates share. v1.0.2 wrote its own 64-byte copy, which packing dropped, leaving the pointer dangling: alone, in a 10-item batch, with 482 items and with all items. v1.0.3 points at the shared row. A test checks this.
+- **Side-only names.** Names reached only from side arrays (for example interrupt preferences) are now treated as text, so their last letters are never read as pointers and shifted. v1.0.2 lost "Interrupt_Overwhelm" once the working data grew past 7,171,173 bytes (checked: 7,170,848 kept it, 7,171,248 lost it). An analysis of 9 saves found 5 to 24 such names per save that were unprotected in v1.0.2 and none in v1.0.3. A test checks this.
+- **Bard save.** v1.0.2 refused a one-item add to a Bard save because the last letter of "Interrupt_BardicInspiration_SavingThrow_d8" was read as a character reference. v1.0.3 adds the item, with no names lost and every check passing.
+- **New checks.** A save is not kept if a sense record points outside the awareness table, or if a name the save already had is lost while items are added. Both accept about 45 saves on hand (game-made and edited) and reject v1.0.2's all-items save. Tests check both.
+- **Tests.** 214 passed, 0 failed.
+- **In the game.** The 482-item and all-items test saves were both loaded in the game. Stats, gold and inventory showed correctly, with no crash or error message. Not every item was checked one by one.
+- **Speed.** On the same laptop and save: 482 items, 54.1 s in v1.0.2 and 22.8 s in v1.0.3; all items, 17 min 40 s in v1.0.2 and 7 min 30 s in v1.0.3 (after the pointer fix).
+
 ## Version 1.0.2
 
 - **Skip and keep saving.** Items are added in one batch with a checkpoint every 64 items. When an item fails its own add checks, the editor rewinds to the last checkpoint and replays the items after it, leaving out the refused item. Then the next item is added. The whole save is still refused for anything else, such as a stats, gold, feat or layout problem. A test confirms that rewinding the item list leaves the decoded save data identical to the original. Another confirms that checkpoints after every item and every 64 items give the same rows and the same refused items.

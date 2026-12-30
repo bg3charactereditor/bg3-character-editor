@@ -14,6 +14,13 @@ public sealed class NewAgeTable
     public int[]? Owners { get; set; }
     internal Dictionary<int, int>? OwnerLookup { get; set; }
     internal int[]? OwnerLookupSource { get; set; }
+    /// <summary>
+    /// v1.2.0: for each current row, the 8-byte field offsets whose value was past the end of the
+    /// character data when the save was read (null when none). Such a value cannot be a file
+    /// pointer, so no later move, insert or pack may rewrite it while it still holds that value
+    /// (a field the editor writes again is handled normally). Rows added by an edit get null.
+    /// </summary>
+    internal List<(int Off, ulong Value)[]?>? LoadPlain { get; set; }
 }
 
 /// <summary>
@@ -92,6 +99,80 @@ public sealed partial class NewAgeBlob
         Bytes = bytes;
         BlobLength = bytes.Length;
         Parse();
+        CaptureLoadPlain();
+    }
+
+    /// <summary>
+    /// v1.2.0 root fix for silent value changes. While items are added the working block grows past
+    /// the size the save had, and leftover table copies sit in that new range. A plain number in a
+    /// table row (a runtime leftover, a packed flag word, an enum) that happened to land on a row of
+    /// such a copy was treated as a pointer and rewritten by moves and by the packer
+    /// (game.shapeshift.v6.State +504, game.shapeshift.v0.EAbility, game.hotbar.v2.Slot +40).
+    /// In a save as the game wrote it, a value past the end of the data is never a pointer, so each
+    /// such field is recorded here and treated as non-pointer for the life of this blob.
+    /// The identifier table is skipped: it holds only identifiers and is never rewritten.
+    /// </summary>
+    private void CaptureLoadPlain()
+    {
+        ulong limit = DataSize;
+        foreach (var table in Tables)
+        {
+            if (table.Name == "core.v0.EntityId" || table.RowLength < 8)
+            {
+                table.LoadPlain = null;
+                continue;
+            }
+            var list = new List<(int Off, ulong Value)[]?>(table.RowCount);
+            var offs = new List<(int Off, ulong Value)>();
+            for (int row = 0; row < table.RowCount; row++)
+            {
+                offs.Clear();
+                int at = table.Start + row * table.RowLength;
+                for (int off = 0; off + 8 <= table.RowLength; off += 8)
+                {
+                    ulong value = BinaryUtil.U64(Bytes, at + off);
+                    if (value != ulong.MaxValue && value > limit) offs.Add((off, value));
+                }
+                list.Add(offs.Count == 0 ? null : offs.ToArray());
+            }
+            table.LoadPlain = list;
+        }
+        _plainSiteCache = null;
+        _plainSiteStamp = -1;
+    }
+
+    /// <summary>Copies the recorded non-pointer fields so a rebuilt blob can keep them.</summary>
+    internal Dictionary<string, List<(int Off, ulong Value)[]?>> SnapshotLoadPlain()
+    {
+        var copy = new Dictionary<string, List<(int Off, ulong Value)[]?>>(StringComparer.Ordinal);
+        foreach (var table in Tables)
+            if (table.LoadPlain != null) copy[table.Name] = new List<(int Off, ulong Value)[]?>(table.LoadPlain);
+        return copy;
+    }
+
+    /// <summary>
+    /// Restores recorded non-pointer fields after the blob was rebuilt from bytes with the same rows
+    /// (a pack or a batch checkpoint). Fields found past the end of the rebuilt data are kept too.
+    /// </summary>
+    internal void RestoreLoadPlain(Dictionary<string, List<(int Off, ulong Value)[]?>> saved)
+    {
+        foreach (var table in Tables)
+        {
+            if (!saved.TryGetValue(table.Name, out var old)) continue;
+            var fresh = table.LoadPlain;
+            var merged = new List<(int Off, ulong Value)[]?>(table.RowCount);
+            for (int row = 0; row < table.RowCount; row++)
+            {
+                var a = row < old.Count ? old[row] : null;
+                var b = fresh != null && row < fresh.Count ? fresh[row] : null;
+                if (a == null) merged.Add(b);
+                else if (b == null) merged.Add(a);
+                else merged.Add(a.Concat(b.Where(f => !a.Any(e => e.Off == f.Off))).OrderBy(x => x.Off).ToArray());
+            }
+            table.LoadPlain = merged;
+        }
+        _plainSiteCache = null;
+        _plainSiteStamp = -1;
     }
 
     public static NewAgeBlob FromGlobals(LsfDocument globals)
@@ -1514,6 +1595,7 @@ public sealed partial class NewAgeBlob
         EnsureTableRoom(table, table.RowCount + 1);
         row.CopyTo(Bytes, table.Start + table.RowCount * table.RowLength);
         table.RowCount += 1;
+        table.LoadPlain?.Add(null);
         BinaryUtil.WriteU64(Bytes, table.DirectoryOffset + 32, (ulong)table.RowCount);
         RememberRowSites(table, table.RowCount - 1);
         RememberAddedRowSites(table, table.RowCount - 1);
@@ -1632,6 +1714,11 @@ public sealed partial class NewAgeBlob
         RewriteRowPointers(map, dropped, table.RowLength, oldStart, oldStart + (ulong)(table.RowCount * table.RowLength), newStart);
         if (kept.Count > 0)
             table.Start = DataOffset(newStart);
+        if (table.LoadPlain != null)
+        {
+            var oldPlain = table.LoadPlain;
+            table.LoadPlain = kept.Select(row => row < oldPlain.Count ? oldPlain[row] : null).ToList();
+        }
         table.RowCount = kept.Count;
         BinaryUtil.WriteU64(Bytes, table.DirectoryOffset + 32, (ulong)table.RowCount);
         if (kept.Count > 0)
@@ -1906,9 +1993,12 @@ public sealed partial class NewAgeBlob
 
         MoveCompactedBounds(bounds, map, oldStart, oldEnd, newStart);
 
+        var plainSites = NonPointerSites();
         foreach (ulong site in LivePointerSites())
         {
             if (site + 8 > DataSize) continue;
+            // A field that is not a pointer can hold the same number as a dropped row's old address.
+            if (plainSites.Contains(site)) continue;
             ulong value = BinaryUtil.U64(Bytes, HeaderLength + (int)site);
             if (dropped.Contains(value))
                 throw new SaveFormatException($"A removed item is still referenced at {site} by {value} in {DescribeSite(site)}, so the save was not kept.");
@@ -2167,6 +2257,15 @@ public sealed partial class NewAgeBlob
             }
             else if (table.Name == "game.inventory.v1.ContainerDataComponent" && table.RowLength >= 8)
                 _plainSiteCache.Add(rowAt);
+            else if (table.Name == "game.shapeshift.v6.State" && table.RowLength >= 512)
+            {
+                foreach (int off in StatePlainOffsets)
+                    if (off + 8 <= table.RowLength) _plainSiteCache.Add(rowAt + (ulong)off);
+            }
+            else if (table.Name == "game.hotbar.v2.Slot" && table.RowLength >= 48)
+                _plainSiteCache.Add(rowAt + 40);
+            else if (table.Name == "game.party.v0.RecipeData" && table.RowLength >= 24)
+                _plainSiteCache.Add(rowAt + 16);
             else if (table.Name == "game.icons.v2.Component" && table.RowLength >= 16)
             {
                 var data = Row(table.Name, row);
@@ -2360,10 +2459,13 @@ public sealed partial class NewAgeBlob
         // was taken as a pointer once the working data grew past that number,
         // and a pool insert or table move rewrote the name's bytes.
         var side = SideTextRanges();
-        if (side.Count == 0)
+        var payload = PayloadRanges();
+        if (side.Count == 0 && payload.Count == 0)
             return FillMask(ref _textMask, TextRanges());
         var all = new List<(ulong Begin, ulong End)>(TextRanges());
         all.AddRange(side);
+        // v1.2.0: portrait images are byte payloads; a window inside one is never a pointer.
+        all.AddRange(payload);
         return FillMask(ref _textMask, all);
     }
 
@@ -2550,9 +2652,189 @@ public sealed partial class NewAgeBlob
         AddFieldSites(sites, "game.visual.v5.GameObjectVisualComponent", 40);
         AddFieldSites(sites, "game.inventory.v1.ContainerDataComponent", 0);
         AddIconRecordLengths(sites);
+        // v1.2.0: the field at +504 of a shapeshift State row is not a pointer. In game-written
+        // saves it holds 0, small numbers, values past the end of the data, or runtime-looking
+        // values. When it happened to equal the old address of a moved Wielding row, the rewrite
+        // replaced it (Wyll campaign, Wilderness - 1h 17m), and the dropped-row check could refuse
+        // the save with "A removed item is still referenced ... in game.shapeshift.v6.State".
+        AddFieldSites(sites, "game.shapeshift.v6.State", 504);
+        // v1.2.0: the shapeshift enum tables (game.shapeshift.v0.EAbility, EArmorType, EBodyType,
+        // ECharacterFootStepsType, EIdentityState, ...) hold enum values, packed 16-bit values and
+        // runtime leftovers, not file pointers. Game-written saves hold values past the end of the
+        // data there. When such a value happened to equal an address the packer moves, it was
+        // rewritten (Wyll campaign, Wilderness - 1h 17m: EAbility rows 1, 3 and 4).
+        foreach (var table in Tables)
+        {
+            if (!table.Name.StartsWith("game.shapeshift.v0.E", StringComparison.Ordinal) || table.RowLength < 8) continue;
+            ulong start = (ulong)(table.Start - HeaderLength);
+            for (int row = 0; row < table.RowCount; row++)
+                for (int off = 0; off + 8 <= table.RowLength; off += 8)
+                    sites.Add(start + (ulong)(row * table.RowLength + off));
+        }
+        // v1.2.0: game.hotbar.v2.Slot +40 holds a one-byte flag (0 or 1 in every game-written save
+        // checked) followed by padding that often holds leftovers. The 8-byte window is not a pointer.
+        // It was rewritten during repeat edits (Tav Blighted Village, Wyll Wilderness, Last Light).
+        AddFieldSites(sites, "game.hotbar.v2.Slot", 40);
+        // v1.2.0: game.party.v0.RecipeData +16 is a flag (byte 0 is 0 or 1 on every recipe in the
+        // test saves) followed by leftovers. v1.0.3 rewrote it (Tav Blighted Village, recipe row 0).
+        AddFieldSites(sites, "game.party.v0.RecipeData", 16);
+        // v1.2.0: shapeshift State fields that hold values past the end of the data in game-written
+        // saves (so they are never file pointers): small enums, packed 16-bit values and leftovers.
+        // Inside-the-data values in these fields (2, 0x195, 0x30, ...) were rewritten by v1.0.3
+        // (+88, +96, +160, +200, +312 Last Light; +320, +416 Rosymorn; +504 Wyll and Last Light).
+        // The real pointer fields of a State row hold only zero or valid addresses.
+        foreach (int off in StatePlainOffsets)
+            AddFieldSites(sites, "game.shapeshift.v6.State", off);
+        // v1.2.0: every field whose value was past the end of the data when the save was read.
+        foreach (var table in Tables)
+        {
+            if (table.LoadPlain == null) continue;
+            ulong start = (ulong)(table.Start - HeaderLength);
+            int rows = Math.Min(table.RowCount, table.LoadPlain.Count);
+            for (int row = 0; row < rows; row++)
+            {
+                var offs = table.LoadPlain[row];
+                if (offs == null) continue;
+                foreach (var (off, value) in offs)
+                {
+                    // A field the editor has since written (a new pointer or value) is no longer
+                    // the plain number the game wrote, so it is handled like any other field.
+                    ulong site = start + (ulong)(row * table.RowLength + off);
+                    if (BinaryUtil.U64(Bytes, HeaderLength + (int)site) == value)
+                        sites.Add(site);
+                }
+            }
+        }
         _plainSiteCache = sites;
         _plainSiteStamp = _layoutStamp;
         return sites;
+    }
+
+    /// <summary>
+    /// game.shapeshift.v6.State offsets that held values past the end of the data in at least one
+    /// game-written test save (Wyll, Tav x2, Last Light, Rosymorn, Honour). Offsets 24, 32, 48, 56, 64,
+    /// 72, 128, 152, 168, 176, 208-232, 256, 272-296, 344-368, 400, 424-440, 456 and 512+ (except the
+    /// ones below) only ever held zero or valid addresses and stay pointer fields.
+    /// </summary>
+    internal static readonly int[] StatePlainOffsets =
+    {
+        0, 8, 16, 40, 80, 88, 96, 104, 112, 120, 136, 144, 160, 200, 264, 304, 312, 320, 336, 376,
+        408, 416, 448, 464, 504, 544, 568, 592, 640,
+    };
+
+    /// <summary>
+    /// v1.2.0: byte payloads that are not text and not pointers: custom character-creation portraits
+    /// (WebP images named by game.icon.v0.CharacterCreationCustomIconComponent +0/+8). An 8-byte window
+    /// over the end of an image was rewritten as a pointer (Rosymorn, Wyll's portrait, last 4 bytes).
+    /// </summary>
+    internal List<(ulong Begin, ulong End)> PayloadRanges()
+    {
+        var ranges = new List<(ulong Begin, ulong End)>();
+        // v1.2.0: visual records (pointer +32, byte length +40) are payloads too.
+        foreach (var (ptr, end, _) in VisualRecords())
+            ranges.Add((ptr, end));
+        // v1.2.0: dialog rate-limit history entries are 32 bytes each (a dialog GUID, a number and
+        // flags) with no pointers. A GUID window past the end of the data at load was rewritten as
+        // a pointer once the working block grew (Rosymorn, 3 bytes at +21581).
+        if (ByName.TryGetValue("game.dialog.v0.ADRateLimitingHistoryComponent", out var history) && history.RowLength >= 16)
+        {
+            for (int row = 0; row < history.RowCount; row++)
+            {
+                ulong begin = ReadU64(history.Name, row, 0);
+                ulong end = ReadU64(history.Name, row, 8);
+                if (begin == ulong.MaxValue || end <= begin || end > DataSize || (end - begin) % 32 != 0) continue;
+                ranges.Add((begin, end));
+            }
+        }
+        if (!ByName.TryGetValue("game.icon.v0.CharacterCreationCustomIconComponent", out var icons) || icons.RowLength < 16)
+            return ranges;
+        for (int row = 0; row < icons.RowCount; row++)
+        {
+            ulong begin = ReadU64(icons.Name, row, 0);
+            ulong end = ReadU64(icons.Name, row, 8);
+            if (begin == ulong.MaxValue || end <= begin || end > DataSize) continue;
+            ranges.Add((begin, end));
+        }
+        return ranges;
+    }
+
+    /// <summary>
+    /// v1.2.0: records named by game.visual.v5.GameObjectVisualComponent +32 (pointer) and +40 (byte
+    /// length), in the side data after the owner map. Returns begin, end and the pointer's site.
+    /// </summary>
+    internal List<(ulong Begin, ulong End, ulong Site)> VisualRecords()
+    {
+        var list = new List<(ulong Begin, ulong End, ulong Site)>();
+        if (!ByName.TryGetValue("game.visual.v5.GameObjectVisualComponent", out var table) || table.RowLength < 48)
+            return list;
+        var level = Require("core.v0.Level");
+        ulong sideStart = BinaryUtil.U64(Bytes, level.Start + 24);
+        ulong start = (ulong)(table.Start - HeaderLength);
+        for (int row = 0; row < table.RowCount; row++)
+        {
+            var data = Row(table.Name, row);
+            ulong ptr = BinaryUtil.U64(data, 32);
+            uint len = BinaryUtil.U32(data, 40);
+            if (len == 0 || len > 4096 || ptr == ulong.MaxValue || ptr < sideStart || ptr > DataSize || len > DataSize - ptr) continue;
+            list.Add((ptr, ptr + len, start + (ulong)(row * table.RowLength + 32)));
+        }
+        if (list.Count == 0) return list;
+        // v1.2.0: a record that overlaps table rows, an owner map or another table's array is not a
+        // separate record. Game-written saves never do this; a save from an older editor that
+        // retargeted the pointer onto other data does, and that data must stay checked, not masked.
+        var occupied = OccupiedRanges(sideStart, table.Name);
+        list.RemoveAll(record => OverlapsAny(occupied, record.Begin, record.End));
+        return list;
+    }
+
+    private List<(ulong Begin, ulong End)> OccupiedRanges(ulong sideStart, string except)
+    {
+        var level = Require("core.v0.Level");
+        var ranges = new List<(ulong Begin, ulong End)>
+        {
+            (BinaryUtil.U64(Bytes, level.Start + 16), BinaryUtil.U64(Bytes, level.Start + 24)),
+        };
+        foreach (var t in Tables)
+        {
+            ulong tStart = (ulong)(t.Start - HeaderLength);
+            ranges.Add((tStart, tStart + (ulong)(t.RowCount * t.RowLength)));
+            if (t.Owners != null && t.OwnerMapOffset >= 0)
+            {
+                ulong ob = BinaryUtil.U64(Bytes, t.OwnerMapOffset);
+                ulong oe = BinaryUtil.U64(Bytes, t.OwnerMapOffset + 8);
+                if (ob != ulong.MaxValue && oe > ob) ranges.Add((ob, oe));
+            }
+            if (t.Name == except || t.Name is "core.v0.EntityId" or "core.v0.Level" || t.RowLength < 16) continue;
+            for (int row = 0; row < t.RowCount; row++)
+            {
+                int at = t.Start + row * t.RowLength;
+                for (int off = 0; off + 16 <= t.RowLength; off += 16)
+                {
+                    ulong b = BinaryUtil.U64(Bytes, at + off);
+                    ulong e = BinaryUtil.U64(Bytes, at + off + 8);
+                    if (b == ulong.MaxValue || e <= b || b < sideStart || e > DataSize || e - b > 250000) continue;
+                    ranges.Add((b, e));
+                }
+            }
+        }
+        ranges.Sort((x, y) => x.Begin.CompareTo(y.Begin));
+        var merged = new List<(ulong Begin, ulong End)>();
+        foreach (var r in ranges)
+        {
+            if (r.End <= r.Begin) continue;
+            if (merged.Count > 0 && r.Begin <= merged[^1].End)
+                merged[^1] = (merged[^1].Begin, Math.Max(merged[^1].End, r.End));
+            else merged.Add(r);
+        }
+        return merged;
+    }
+
+    private static bool OverlapsAny(List<(ulong Begin, ulong End)> merged, ulong begin, ulong end)
+    {
+        // merged: sorted, non-overlapping. Find the last range starting before end.
+        int lo = 0, hi = merged.Count;
+        while (lo < hi) { int mid = (lo + hi) / 2; if (merged[mid].Begin < end) lo = mid + 1; else hi = mid; }
+        return lo > 0 && merged[lo - 1].End > begin;
     }
 
     private void AddIconRecordLengths(HashSet<ulong> sites)

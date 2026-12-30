@@ -7,6 +7,21 @@ namespace Bg3Editor.App;
 /// </summary>
 public static class EditorUiText
 {
+    /// <summary>The version shown in the window title and header, taken from the app assembly so it cannot drift.</summary>
+    public static string VersionText
+    {
+        get
+        {
+            // Title, header and assembly version always agree. A private label such as a revision suffix
+            // lives only in the informational version (file properties), so it cannot drift from them.
+            var v = typeof(EditorUiText).Assembly.GetName().Version;
+            return v == null ? "" : v.Major + "." + v.Minor + "." + Math.Max(v.Build, 0);
+        }
+    }
+
+    /// <summary>Window title and header text, for example "Baldur's Gate 3 Character Editor v1.1.0".</summary>
+    public static string WindowTitle => "Baldur's Gate 3 Character Editor v" + VersionText;
+
     public const string BackupNote = "Backups are written to Documents\\BG3 Editor Backups before a new save is kept. The original save is never changed.";
 
     public static string HeaderHealth(SaveHeaderState? header)

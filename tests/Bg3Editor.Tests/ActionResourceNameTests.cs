@@ -90,7 +90,7 @@ public class ActionResourceNameTests
         Assert.Equal("Unknown resource", ActionResourceNames.Display("11111111-2222-3333-4444-555555555555", catalog));
 
         string cacheRoot = Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            UserFolders.Get(Environment.SpecialFolder.LocalApplicationData),
             "BG3 Character Editor",
             "item-cache");
         Assert.True(Directory.Exists(cacheRoot));
@@ -123,7 +123,7 @@ public class ActionResourceNameTests
         Assert.Equal("Channel Divinity", ActionResourceCatalog.Find("028304ef-e4b7-4dfb-a7ec-cd87865cdb16")?.DisplayName);
 
         string cacheRoot = Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            UserFolders.Get(Environment.SpecialFolder.LocalApplicationData),
             "BG3 Character Editor",
             "item-cache");
         var itemCache = Directory.GetFiles(cacheRoot, "*.json")

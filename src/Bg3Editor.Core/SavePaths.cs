@@ -26,22 +26,22 @@ public static class SavePaths
         }
 
         string[] story = ["Larian Studios", "Baldur's Gate 3", "PlayerProfiles", "Public", "Savegames", "Story"];
-        Add(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), story);
+        Add(UserFolders.Get(Environment.SpecialFolder.LocalApplicationData), story);
 
-        string profile = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+        string profile = UserFolders.Get(Environment.SpecialFolder.UserProfile);
         Add(profile, "AppData", "Local", "Larian Studios", "Baldur's Gate 3", "PlayerProfiles", "Public", "Savegames", "Story");
         Add(profile, ".local", "share", "Larian Studios", "Baldur's Gate 3", "PlayerProfiles", "Public", "Savegames", "Story");
-        Add(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), story);
+        Add(UserFolders.Get(Environment.SpecialFolder.MyDocuments), story);
         Add(profile, "Documents", "Larian Studios", "Baldur's Gate 3", "PlayerProfiles", "Public", "Savegames", "Story");
         return folders;
     }
 
     public static string DefaultBackupRoot()
     {
-        var documents = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
+        var documents = UserFolders.Get(Environment.SpecialFolder.MyDocuments);
         if (string.IsNullOrWhiteSpace(documents))
         {
-            var profile = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+            var profile = UserFolders.Get(Environment.SpecialFolder.UserProfile);
             documents = Path.Combine(string.IsNullOrWhiteSpace(profile) ? "." : profile, "Documents");
         }
         Directory.CreateDirectory(documents);

@@ -19,6 +19,10 @@ internal static class CommandLine
             return command switch
             {
                 "list" => List(options),
+                "tags" => Tags(options),
+                "gear-builds" => GearSetsCommandLine.ListBuilds(options),
+                "gear-set" => GearSetsCommandLine.ShowSet(options),
+                "gear-apply" => GearSetsCommandLine.ApplySet(options),
                 "search" => Search(options),
                 "edit" => Edit(options),
                 "restore-honour" => RestoreHonour(options),
@@ -26,7 +30,7 @@ internal static class CommandLine
                 "stats-dump" => StatsDump(options),
                 "repair-check" => RepairCheck(options),
                 "repair" => Repair(options),
-                _ => Fail("Unknown command. Use list, search, edit, restore-honour, library-capture, stats-dump, repair-check, or repair.")
+                _ => Fail("Unknown command. Use list, tags, search, edit, restore-honour, library-capture, stats-dump, repair-check, or repair.")
             };
         }
         catch (Exception ex)
@@ -75,6 +79,7 @@ internal static class CommandLine
             Console.WriteLine("  Bonus feats: " + FormatBonusFeats(character, catalog));
             Console.WriteLine("  Known spells: " + FormatSpells(character));
             Console.WriteLine("  Script passives: " + FormatPassives(character));
+            Console.WriteLine("  Story tags: " + FormatTags(character, TagNames(options)));
             Console.WriteLine("  Resources: " + FormatResources(character, catalog));
         }
         return 0;
@@ -111,6 +116,32 @@ internal static class CommandLine
         if (!string.IsNullOrWhiteSpace(character.SpellNote)) return character.SpellNote;
         if (character.KnownSpells.Count == 0) return "(none)";
         return string.Join(", ", character.KnownSpells.Select(spell => spell.Name + (spell.Prepared ? " (prepared)" : "")));
+    }
+
+    private static int Tags(Dictionary<string, List<string>> options)
+    {
+        string filter = Optional(options, "search") ?? "";
+        bool Match(CharacterTag tag) => filter.Length == 0
+            || tag.Name.Contains(filter, StringComparison.OrdinalIgnoreCase)
+            || tag.DisplayName.Contains(filter, StringComparison.OrdinalIgnoreCase);
+        Console.WriteLine("Safe tags:");
+        foreach (var tag in TagCatalog.Addable.Where(Match))
+            Console.WriteLine($"  {tag.DisplayName} ({tag.Name}): {tag.Description}" + (tag.WikiLink.Length > 0 ? " " + tag.WikiLink : ""));
+        Console.WriteLine("Story tags (can affect quests) - saving needs --confirm-story-tags:");
+        foreach (var tag in TagCatalog.Story.Where(Match))
+            Console.WriteLine($"  {tag.DisplayName} ({tag.Name}): {tag.Description}" + (tag.WikiLink.Length > 0 ? " " + tag.WikiLink : ""));
+        return 0;
+    }
+
+    private static IReadOnlyDictionary<string, string>? _tagNames;
+    private static IReadOnlyDictionary<string, string> TagNames(Dictionary<string, List<string>> options) =>
+        _tagNames ??= TagCatalog.ReadGameNames(Optional(options, "game") ?? GameInstall.Find());
+
+    private static string FormatTags(PartyMember character, IReadOnlyDictionary<string, string> names)
+    {
+        if (!character.CanEditTags) return "(not readable)";
+        if (character.StoryTags.Count == 0) return "(none)";
+        return string.Join(", ", character.StoryTags.Select(id => TagCatalog.Display(id, names)));
     }
 
     private static string FormatPassives(PartyMember character)
@@ -168,10 +199,16 @@ internal static class CommandLine
             && !options.ContainsKey("set-slot") && !options.ContainsKey("gold")
             && !options.ContainsKey("approval") && !options.ContainsKey("party-gold")
             && !options.ContainsKey("add-passive") && !options.ContainsKey("remove-passive")
+            && !options.ContainsKey("add-tag") && !options.ContainsKey("remove-tag")
             && !options.ContainsKey("add-spell") && !options.ContainsKey("remove-spell");
         var targets = string.IsNullOrWhiteSpace(characterName)
             ? loaded.Characters.Where(c => c.InParty).ToList()
             : loaded.Characters.Where(c => c.DisplayName.Equals(characterName, StringComparison.OrdinalIgnoreCase) || c.EntityId.Equals(characterName, StringComparison.OrdinalIgnoreCase)).ToList();
+        if (!string.IsNullOrWhiteSpace(characterName) && targets.Count == 0)
+        {
+            // Origin characters used to be listed as "Party member" or "Companion"; still accept that name.
+            targets = loaded.Characters.Where(c => c.FallbackName.Length > 0 && c.FallbackName.Equals(characterName, StringComparison.OrdinalIgnoreCase)).ToList();
+        }
         if (!partyOnly && targets.Count != 1)
             return Fail("Choose one character with --character.");
 
@@ -289,6 +326,20 @@ internal static class CommandLine
             edit.AddedPassives = passiveAdds.ToList();
         if (options.TryGetValue("remove-passive", out var passiveRemoves))
             edit.RemovedPassives = passiveRemoves.ToList();
+        if (options.TryGetValue("add-tag", out var tagAdds))
+            edit.AddedTags = tagAdds.ToList();
+        if (options.TryGetValue("remove-tag", out var tagRemoves))
+            edit.RemovedTags = tagRemoves.ToList();
+        edit.ConfirmStoryTags = options.ContainsKey("confirm-story-tags");
+        var storyWarnings = TagCatalog.StoryWarnings(edit.AddedTags, edit.RemovedTags, (targets.Count == 1 ? targets[0].StoryTags : new List<string>()));
+        if (storyWarnings.Count > 0)
+        {
+            Console.WriteLine("Story tags (can affect quests):");
+            foreach (var warning in storyWarnings)
+                Console.WriteLine("  Warning: " + warning);
+            if (!edit.ConfirmStoryTags)
+                return Fail("Nothing was saved. Add --confirm-story-tags to save these story tag changes anyway.");
+        }
         if (options.TryGetValue("playtime", out var playtimeValues))
         {
             if (!TryPlaytime(playtimeValues[0], out int hours, out int minutes))
@@ -305,12 +356,13 @@ internal static class CommandLine
                 edit.ResourceEdits.Add(ParseSlot(slot));
         }
 
-        if (edit.Abilities == null && edit.BaseAbilities == null && edit.Experience == null && edit.Level == null && edit.Gold == null && edit.Approval == null && (edit.AddedItems == null || edit.AddedItems.Count == 0) && !edit.RemoveStartingItems && edit.AddedFeats.Count == 0 && edit.AddedBonusFeats.Count == 0 && edit.AddedPassives.Count == 0 && edit.RemovedPassives.Count == 0 && edit.AddedSpells.Count == 0 && edit.RemovedSpells.Count == 0 && edit.ResourceEdits.Count == 0 && request.Inspiration == null && request.Tadpoles == null && request.HonourRuleset == null && string.IsNullOrWhiteSpace(request.Difficulty) && request.PlayHours == null && !request.SyncHeader)
-            return Fail("Nothing to change. Use --level, --experience, --abilities, --base-abilities, --gold, --party-gold, --approval, --inspiration, --tadpoles, --honour-ruleset, --difficulty, --playtime, --repair-header, --add, --add-feat, --add-bonus-feat, --add-passive, --remove-passive, --add-spell, --remove-spell, --set-slot, or --remove-starting-items.");
+        if (edit.Abilities == null && edit.BaseAbilities == null && edit.Experience == null && edit.Level == null && edit.Gold == null && edit.Approval == null && (edit.AddedItems == null || edit.AddedItems.Count == 0) && !edit.RemoveStartingItems && edit.AddedFeats.Count == 0 && edit.AddedBonusFeats.Count == 0 && edit.AddedPassives.Count == 0 && edit.RemovedPassives.Count == 0 && edit.AddedTags.Count == 0 && edit.RemovedTags.Count == 0 && edit.AddedSpells.Count == 0 && edit.RemovedSpells.Count == 0 && edit.ResourceEdits.Count == 0 && request.Inspiration == null && request.Tadpoles == null && request.HonourRuleset == null && string.IsNullOrWhiteSpace(request.Difficulty) && request.PlayHours == null && !request.SyncHeader)
+            return Fail("Nothing to change. Use --level, --experience, --abilities, --base-abilities, --gold, --party-gold, --approval, --inspiration, --tadpoles, --honour-ruleset, --difficulty, --playtime, --repair-header, --add, --add-feat, --add-bonus-feat, --add-passive, --remove-passive, --add-tag, --remove-tag, --add-spell, --remove-spell, --set-slot, or --remove-starting-items.");
 
-        if (!partyOnly || edit.Gold != null || edit.Approval != null || edit.Experience != null || edit.AddedPassives.Count > 0 || edit.RemovedPassives.Count > 0 || edit.AddedSpells.Count > 0 || edit.RemovedSpells.Count > 0)
+        if (!partyOnly || edit.Gold != null || edit.Approval != null || edit.Experience != null || edit.AddedPassives.Count > 0 || edit.RemovedPassives.Count > 0 || edit.AddedTags.Count > 0 || edit.RemovedTags.Count > 0 || edit.AddedSpells.Count > 0 || edit.RemovedSpells.Count > 0)
             request.Characters.Add(edit);
-        var result = service.Export(loaded.SourcePath, request);
+        request.NewSaveName = Optional(options, "name");
+        var result = service.Export(loaded.SourcePath, request, Optional(options, "backup-folder"), Optional(options, "story-folder"));
         var written = Path.Combine(result.NewSaveFolder, result.NewSaveName + ".lsv");
         var editedSave = service.Load(written);
         Console.WriteLine("Wrote a new save. The original was not changed.");
@@ -344,12 +396,15 @@ internal static class CommandLine
         Console.WriteLine("Bonus feats: " + FormatBonusFeats(again, featCatalog));
         Console.WriteLine("Known spells: " + FormatSpells(again));
         Console.WriteLine("Script passives: " + FormatPassives(again));
+        Console.WriteLine("Story tags: " + FormatTags(again, TagNames(options)));
         Console.WriteLine("Resources: " + FormatResources(again, featCatalog));
         Console.WriteLine("Carried items: " + string.Join(", ", again.CarriedItems));
         if (edit.ResourceEdits.Count > 0)
             Console.WriteLine("The game may restore a maximum from the character's class when the save loads. The stored counts were written and read back.");
         if (edit.AddedFeats.Count > 0)
             Console.WriteLine("The feat was written on both level-up records. Whether the game grants the feat's passives on load still needs an in-game check.");
+        if (edit.AddedTags.Count > 0 || edit.RemovedTags.Count > 0)
+            Console.WriteLine("The tag list was written the way the game stores a story script tag. Whether the game keeps it on load still needs an in-game check.");
         if (edit.AddedBonusFeats.Count > 0)
             Console.WriteLine("The bonus feat's passive names were written to the script passive list, matching the Alert grant. Whether the game shows the feat on load still needs an in-game check.");
         return 0;
@@ -403,8 +458,16 @@ internal static class CommandLine
             if (name.Equals("remove-starting-items", StringComparison.OrdinalIgnoreCase)
                 || name.Equals("force-library", StringComparison.OrdinalIgnoreCase)
                 || name.Equals("repair-header", StringComparison.OrdinalIgnoreCase)
+                || name.Equals("confirm-story-tags", StringComparison.OrdinalIgnoreCase)
                 || name.Equals("header", StringComparison.OrdinalIgnoreCase)
-                || name.Equals("clear-level-cache", StringComparison.OrdinalIgnoreCase))
+                || name.Equals("clear-level-cache", StringComparison.OrdinalIgnoreCase)
+                || name.Equals("include-consumables", StringComparison.OrdinalIgnoreCase)
+                || name.Equals("include-owned", StringComparison.OrdinalIgnoreCase)
+                || name.Equals("equip", StringComparison.OrdinalIgnoreCase)
+                || name.Equals("confirm-proficiency", StringComparison.OrdinalIgnoreCase)
+                || name.Equals("set-scores", StringComparison.OrdinalIgnoreCase)
+                || name.Equals("confirm-lower-scores", StringComparison.OrdinalIgnoreCase)
+                || name.Equals("raise-level", StringComparison.OrdinalIgnoreCase))
             {
                 options[name] = new List<string> { "true" };
                 continue;
@@ -647,7 +710,8 @@ internal static class CommandLine
         Console.WriteLine("BG3 Character Editor");
         Console.WriteLine("  list --save <save.lsv> [--game <folder>]");
         Console.WriteLine("  search --save <save.lsv> --query <name> [--game <folder>]");
-        Console.WriteLine("  edit --save <save.lsv> --character <name> [--level 12] [--experience 100000] [--abilities 20,20,20,20,20,20] [--base-abilities 20,20,20,20,20,20] [--gold 500] [--party-gold 500] [--approval 40] [--inspiration 2] [--tadpoles 1] [--honour-ruleset on] [--difficulty Balanced] [--playtime 4:52] [--repair-header] [--add <stats-or-guid>:<quantity>] [--add-feat <name>] [--add-bonus-feat <name>] [--add-passive <name>] [--remove-passive <name>] [--add-spell <name>] [--remove-spell <name>] [--set-slot SpellSlot:1:current=3,max=4] [--remove-starting-items] [--force-library] [--game <folder>]");
+        Console.WriteLine("  tags [--search <text>]   lists the tags the editor can add: safe tags, then story tags that can affect quests");
+        Console.WriteLine("  edit --save <save.lsv> --character <name> [--level 12] [--experience 100000] [--abilities 20,20,20,20,20,20] [--base-abilities 20,20,20,20,20,20] [--gold 500] [--party-gold 500] [--approval 40] [--inspiration 2] [--tadpoles 1] [--honour-ruleset on] [--difficulty Balanced] [--playtime 4:52] [--repair-header] [--add <stats-or-guid>:<quantity>] [--add-feat <name>] [--add-bonus-feat <name>] [--add-passive <name>] [--remove-passive <name>] [--add-tag Faithwarden] [--remove-tag Faithwarden] [--confirm-story-tags] [--name <new save name>] [--story-folder <folder>] [--backup-folder <folder>] [--add-spell <name>] [--remove-spell <name>] [--set-slot SpellSlot:1:current=3,max=4] [--remove-starting-items] [--force-library] [--game <folder>]");
         Console.WriteLine("  restore-honour --save <save.lsv> [--profile <profile8.lsf>]");
         Console.WriteLine("  library-capture --before <save.lsv> --after <save.lsv> --out <library.json>");
         Console.WriteLine("  stats-dump --game <folder> --out <file>");
@@ -655,6 +719,7 @@ internal static class CommandLine
         Console.WriteLine("  repair --save <save.lsv> [--header] [--playtime 4:52] [--clear-level-cache] [--remove-mod <name-or-uuid>]");
         Console.WriteLine("  --level sets the level the game should offer. The current level stays as it is, and the game should offer the level-ups when the save loads.");
         Console.WriteLine("  --experience sets the experience total. Changing experience alone does not make the game offer a level-up.");
+        Console.WriteLine("  gear-builds [--search <text>] lists the build gear sets. gear-set --build <id> --stage early|mid|late [--slot-choice slot=item] shows one set. gear-apply --save <save.lsv> --character <name> --build <id> --stage <stage> [--slot-choice slot=item] [--include-consumables] [--include-owned] [--equip [--confirm-proficiency]] [--set-scores] [--confirm-lower-scores] [--raise-level] [--name <new save name>] [--story-folder <folder>] [--backup-folder <folder>] writes a new save with the set added. --equip also puts the set on (\"Equip it for me\"): items that replace worn gear move the worn gear into the same character's bags, and items with an extra spell slot or other long-rest charge stay in the bags to equip in game.");
         Console.WriteLine("  --abilities sets the final scores the character sheet shows. --base-abilities sets the scores before racial and background bonuses.");
         Console.WriteLine("  --gold sets the chosen character's gold, adding a gold stack when that character has none. --party-gold sets the party total by changing the chosen character. --approval sets companion approval from -50 to 100. --inspiration sets party Inspiration from 0 to 4. --tadpoles sets unspent Illithid Tadpoles. --honour-ruleset on or off switches the Honour Ruleset. --difficulty Balanced or Tactician switches the verified difficulty ruleset.");
         Console.WriteLine("  restore-honour removes this save's session from profile8.lsf when that file lists the session under DisabledSingleSaveSessions. A backup of profile8.lsf is made first.");

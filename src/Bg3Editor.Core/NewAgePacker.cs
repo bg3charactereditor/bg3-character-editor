@@ -24,6 +24,7 @@ public sealed partial class NewAgeBlob
     {
         FlushDeferredRelocate();
         byte[] packed = NewAgePacker.Pack(this);
+        var loadPlain = SnapshotLoadPlain();
         Bytes = packed;
         BlobLength = packed.Length;
         MarkChanged();
@@ -32,6 +33,9 @@ public sealed partial class NewAgeBlob
         Entities.Clear();
         EntityIndex.Clear();
         Parse();
+        // Packing keeps every row in order, so the fields recorded when the save was read stay valid.
+        CaptureLoadPlain();
+        RestoreLoadPlain(loadPlain);
     }
 
     /// <summary>
@@ -401,7 +405,8 @@ internal static class NewAgePacker
         byte[] data = output.ToArray();
         var keyMask = RangeMask(dataSize, blob.ContainerKeyRanges());
         var ownerMask = RangeMask(dataSize, blob.OwnerArrayRanges());
-        var stringMask = RangeMask(dataSize, found.StringRanges);
+        // v1.2.0: portrait images count as payload here too, so no window inside one is rewritten.
+        var stringMask = RangeMask(dataSize, found.StringRanges.Concat(blob.PayloadRanges()).ToList());
         var guidSites = InlineGuidSites(blob, dataSize);
         var plainSites = blob.NonPointerSites();
         var allocations = AllocationIndex.Build(blob, found);
@@ -676,6 +681,18 @@ internal static class NewAgePacker
                 ranges.Add((pointer, pointer + 8));
                 pointerSites.Add(site);
             }
+        }
+
+        // v1.2.0: a visual row names its record with a pointer at +32 and a byte length at +40, not a
+        // begin/end pair. Text records are found by the text scan above, but a binary record (the
+        // custom character's visual in Tav Blighted Village, 88 bytes) was not, so packing dropped it
+        // and the pointer was left aiming past the end of the data. The record is kept as a payload.
+        foreach (var (ptr, end, site) in blob.VisualRecords())
+        {
+            if (Overlaps(structured, ptr, end, dataSize)) continue;
+            ranges.Add((ptr, end));
+            stringRanges.Add((ptr, end));
+            pointerSites.Add(site);
         }
 
         for (int pass = 0; pass < 8; pass++)

@@ -42,7 +42,11 @@ public partial class MainWindow : Window
     private int _shownPlayMinutes;
     private readonly Dictionary<string, List<string>> _pendingPassiveAdds = new(StringComparer.OrdinalIgnoreCase);
     private readonly Dictionary<string, List<string>> _pendingPassiveRemoves = new(StringComparer.OrdinalIgnoreCase);
+    private readonly Dictionary<string, List<string>> _pendingTagAdds = new(StringComparer.OrdinalIgnoreCase);
+    private readonly Dictionary<string, List<string>> _pendingTagRemoves = new(StringComparer.OrdinalIgnoreCase);
     private readonly ObservableCollection<SaveRow> _saveRows = new();
+    // True while the save box is set to the open save in code, so that does not open the save again.
+    private bool _showingOpenSave;
     private int _listGeneration;
     private bool _catalogLoading;
     private int _catalogGeneration;
@@ -55,6 +59,9 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        // The title and header show the assembly version, so they cannot drift from the project version.
+        Title = EditorUiText.WindowTitle;
+        HeaderTitleText.Text = EditorUiText.WindowTitle;
         Width = _uiSettings.Width;
         Height = _uiSettings.Height;
         FolderText.Text = "Looking in: " + _storyFolder;
@@ -92,12 +99,15 @@ public partial class MainWindow : Window
         StatusText.Text = "Looking for saves...";
         UpdateThemeButton();
         Opened += OnOpened;
+        InstallGearSetsUi();
+        InstallHonourBackupUi();
         Closing += (_, _) => SaveUiSettings();
     }
 
     private void OnOpened(object? sender, EventArgs e)
     {
         ApplyWindowPlacement();
+        StartHonourBackupScan();
         RefreshSaves();
     }
 
@@ -116,6 +126,8 @@ public partial class MainWindow : Window
                     _saveRows.Clear();
                     foreach (var item in cheap)
                         _saveRows.Add(SaveRow.From(item));
+                    // Clearing the list drops the selection, so show the open save again.
+                    ShowOpenSaveInList();
                     StatusText.Text = cheap.Count == 0
                         ? "No saves were found in the usual folder. Use Browse... and choose a .lsv file."
                         : $"Found {cheap.Count} save(s). Reading save details...";
@@ -220,6 +232,7 @@ public partial class MainWindow : Window
 
     private void OnSaveSelected(object? sender, SelectionChangedEventArgs e)
     {
+        if (_showingOpenSave) return;
         if (SaveList.SelectedItem is not SaveRow row) return;
         if (!row.DetailsLoaded)
         {
@@ -280,6 +293,8 @@ public partial class MainWindow : Window
             _loaded = _service.Load(path);
             _pending.Clear();
             _pendingAdds.Clear();
+            _equipKeep.Clear();
+            _equipWarnings.Clear();
             _pendingFeats.Clear();
             _pendingBonusFeats.Clear();
             _pendingInspiration = null;
@@ -291,6 +306,8 @@ public partial class MainWindow : Window
             _pendingSyncHeader = false;
             _pendingPassiveAdds.Clear();
             _pendingPassiveRemoves.Clear();
+            _pendingTagAdds.Clear();
+            _pendingTagRemoves.Clear();
             _selected = null;
             _catalog = null;
             _catalogGeneration++;
@@ -306,6 +323,8 @@ public partial class MainWindow : Window
             RefreshPendingSummary();
             RefreshRepairPanel();
             StatusText.Text = "Save opened. Choose a character, make changes, then save an edited copy. The original stays as it is.";
+            UpdateHonourReplaceUi();
+            ShowOpenSaveInList();
             if (_loaded.Characters.Count > 0)
             {
                 CharacterList.SelectedIndex = 0;
@@ -325,7 +344,50 @@ public partial class MainWindow : Window
             CharacterList.ItemsSource = null;
             HeaderHealthText.Text = EditorUiText.HeaderHealth(null);
             RefreshPendingSummary();
+            UpdateHonourReplaceUi();
             StatusText.Text = ex.Message;
+        }
+    }
+
+    /// <summary>
+    /// Makes the save box show the open save: selects it when it is in the list, otherwise adds a row for it.
+    /// Does not open the save again, so pending changes stay.
+    /// </summary>
+    private void ShowOpenSaveInList()
+    {
+        if (_loaded == null) return;
+        string path = _loaded.SourcePath;
+        var row = _saveRows.FirstOrDefault(r => SamePath(r.LsvPath, path));
+        if (row == null)
+        {
+            row = new SaveRow
+            {
+                FolderPath = _loaded.SourceFolder,
+                LsvPath = path,
+                SavedAtText = "",
+                SaveName = _loaded.SaveName,
+                Leader = _loaded.Leader,
+                Supported = true,
+                DetailsLoaded = true,
+                Note = ""
+            };
+            _saveRows.Insert(0, row);
+        }
+        if (ReferenceEquals(SaveList.SelectedItem, row)) return;
+        _showingOpenSave = true;
+        try { SaveList.SelectedItem = row; }
+        finally { _showingOpenSave = false; }
+    }
+
+    private static bool SamePath(string a, string b)
+    {
+        try
+        {
+            return string.Equals(Path.GetFullPath(a), Path.GetFullPath(b), StringComparison.OrdinalIgnoreCase);
+        }
+        catch
+        {
+            return string.Equals(a, b, StringComparison.OrdinalIgnoreCase);
         }
     }
 
@@ -419,6 +481,7 @@ public partial class MainWindow : Window
         ShowFeats(member);
         ShowSpells(member);
         ShowPassives(member);
+        ShowTags(member);
         EnsureFeatCatalog();
         EnsureResourceCatalog();
         ShowPendingAdds(member.EntityId);
@@ -582,7 +645,7 @@ public partial class MainWindow : Window
     {
         if (_pendingAdds.TryGetValue(entityId, out var list) && list.Count > 0)
         {
-            QueuedItemsList.ItemsSource = list.Select((item, index) => new QueuedItemRow { Index = index, Label = item.DisplayName + " x" + item.Amount }).ToList();
+            QueuedItemsList.ItemsSource = list.Select((item, index) => new QueuedItemRow { Index = index, Label = item.DisplayName + " x" + item.Amount + (item.EquipNote.Length > 0 ? "  ·  " + item.EquipNote : "") }).ToList();
             QueuedItemsList.IsVisible = true;
         }
         else
@@ -680,6 +743,7 @@ public partial class MainWindow : Window
             if (stacks.Count > 0) edit.StackAmounts = stacks;
             if (_pendingAdds.TryGetValue(_selected.EntityId, out var adds) && adds.Count > 0)
                 edit.AddedItems = adds.ToList();
+            edit.EquipKeepTemplates = _equipKeep.TryGetValue(_selected.EntityId, out var keepNow) ? keepNow.ToList() : new List<string>();
             edit.ResourceEdits = ReadResourceEdits(_selected);
             edit.AddedFeats = ReadFeatAdds(_selected);
             edit.AddedBonusFeats = ReadBonusFeatAdds(_selected);
@@ -687,6 +751,10 @@ public partial class MainWindow : Window
                 edit.AddedPassives = passiveAdds.ToList();
             if (_pendingPassiveRemoves.TryGetValue(_selected.EntityId, out var passiveRemoves))
                 edit.RemovedPassives = passiveRemoves.ToList();
+            if (_pendingTagAdds.TryGetValue(_selected.EntityId, out var tagAdds))
+                edit.AddedTags = tagAdds.ToList();
+            if (_pendingTagRemoves.TryGetValue(_selected.EntityId, out var tagRemoves))
+                edit.RemovedTags = tagRemoves.ToList();
 
             ValidateLocal(edit, _selected);
             if (HasAnyChange(edit))
@@ -716,6 +784,8 @@ public partial class MainWindow : Window
         || edit.AddedBonusFeats.Count > 0
         || edit.AddedPassives.Count > 0
         || edit.RemovedPassives.Count > 0
+        || edit.AddedTags.Count > 0
+        || edit.RemovedTags.Count > 0
         || edit.ResourceEdits.Count > 0;
 
     private async void OnSaveCopy(object? sender, RoutedEventArgs e)
@@ -733,12 +803,50 @@ public partial class MainWindow : Window
                 _pending[pair.Key] = edit;
             }
             edit.AddedItems = pair.Value.ToList();
+            edit.EquipKeepTemplates = _equipKeep.TryGetValue(pair.Key, out var keep) ? keep.ToList() : new List<string>();
         }
         if (!TryKeepPartyChanges())
         {
             SaveButton.IsEnabled = true;
             EditorPanel.IsEnabled = _selected != null;
             return;
+        }
+        var storyWarnings = new List<string>();
+        foreach (var edit in _pending.Values)
+        {
+            var stored = _loaded?.Characters.FirstOrDefault(c => c.EntityId == edit.EntityId)?.StoryTags ?? new List<string>();
+            foreach (var warning in TagCatalog.StoryWarnings(edit.AddedTags, edit.RemovedTags, stored))
+                if (!storyWarnings.Contains(warning)) storyWarnings.Add(warning);
+        }
+        foreach (var edit in _pending.Values) edit.ConfirmStoryTags = false;
+        if (storyWarnings.Count > 0)
+        {
+            bool confirmed = await new ConfirmStoryTagsWindow(storyWarnings).ShowDialog<bool>(this);
+            if (!confirmed)
+            {
+                StatusText.Text = "Nothing was saved. Story tag changes need Save anyway in the confirmation window.";
+                SaveButton.IsEnabled = true;
+                EditorPanel.IsEnabled = _selected != null;
+                return;
+            }
+            foreach (var edit in _pending.Values) edit.ConfirmStoryTags = true;
+        }
+        var equipWarnings = new List<string>();
+        foreach (var edit in _pending.Values)
+            if (edit.AddedItems != null && edit.AddedItems.Any(a => a.EquipGearSlot.Length > 0) && _equipWarnings.TryGetValue(edit.EntityId, out var ws))
+                equipWarnings.AddRange(ws);
+        if (equipWarnings.Count > 0)
+        {
+            bool go = await new ConfirmStoryTagsWindow(equipWarnings, "Proficiency warning",
+                "Equip it for me will put on gear these characters are not proficient with. In the game that means disadvantage, and no spellcasting in armour or with a shield they are not proficient with. The editor only places the items; you can change them in the game. Your original save is never changed.")
+                .ShowDialog<bool>(this);
+            if (!go)
+            {
+                StatusText.Text = "Nothing was saved. The proficiency warning needs Save anyway, or remove the queued items.";
+                SaveButton.IsEnabled = true;
+                EditorPanel.IsEnabled = _selected != null;
+                return;
+            }
         }
         var request = new SaveEditRequest
         {
@@ -767,6 +875,8 @@ public partial class MainWindow : Window
                 "If Steam Cloud is on, it may copy this new save too.";
             if (result.SkippedItems.Count > 0)
                 message = RefusedItems.Summary(result) + " " + message;
+            if (result.EquipReport.Count > 0)
+                message += " Equip it for me: " + result.ItemsEquipped + " item(s) put on and checked in the new save. " + string.Join(" ", result.EquipReport);
             RefreshSaves(message);
             if (result.SkippedItems.Count > 0)
                 await new RefusedItemsWindow(result).ShowDialog(this);
@@ -947,6 +1057,212 @@ public partial class MainWindow : Window
         PassiveHint.Text = "Script passives can be added only when that passive is already stored on someone in this save. Story buffs that need a status, tag, ability change, or quest flag are shown and left unchanged.";
     }
 
+    private sealed record TagChoice(CharacterTag Tag)
+    {
+        public override string ToString() => TagCatalog.Readable(Tag.DisplayName) + " (" + Tag.Name + ")";
+    }
+
+    private static TextBlock TagText(string text, bool secondary = false)
+    {
+        var block = new TextBlock
+        {
+            Text = text,
+            VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center,
+            TextWrapping = Avalonia.Media.TextWrapping.Wrap
+        };
+        if (secondary) block.Classes.Add("secondary");
+        else block[!TextBlock.ForegroundProperty] = new Avalonia.Markup.Xaml.MarkupExtensions.DynamicResourceExtension("PrimaryTextBrush");
+        return block;
+    }
+
+    private static Grid TagRow(Control left, Control? right)
+    {
+        var row = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), Margin = new Avalonia.Thickness(0, 0, 0, 4) };
+        row.Children.Add(left);
+        if (right != null)
+        {
+            Grid.SetColumn(right, 1);
+            row.Children.Add(right);
+        }
+        return row;
+    }
+
+    /// <summary>Lists every tag in the selected character's saved story tag list, with Remove or Undo.</summary>
+    private void ShowTags(PartyMember member)
+    {
+        string identity = string.Join(" ", new[] { member.Race, member.ClassName, member.Subclass }.Where(s => !string.IsNullOrWhiteSpace(s)));
+        TagsCharacterTitle.Text = "Editing tags for " + member.DisplayName + "  ·  " + member.Role + (identity.Length == 0 ? "" : "  ·  " + identity);
+        TagPanel.Children.Clear();
+        var removed = _pendingTagRemoves.GetValueOrDefault(member.EntityId) ?? new List<string>();
+        var added = _pendingTagAdds.GetValueOrDefault(member.EntityId) ?? new List<string>();
+        if (!member.CanEditTags)
+            TagPanel.Children.Add(TagText("This character has no readable story tag list in this save.", true));
+        foreach (var id in member.StoryTags)
+        {
+            var stored = TagCatalog.StoredTag(id);
+            bool pendingRemoval = removed.Any(n => TagCatalog.ResolveRemovable(n, member.StoryTags).Id.Equals(id, StringComparison.OrdinalIgnoreCase));
+            string label = TagCatalog.Display(id);
+            string? game = TagCatalog.GameName(id);
+            if (game != null && TagCatalog.FindAddable(id) == null) label += "  (" + game + ")";
+            if (stored.Group == TagGroup.Story && TagCatalog.FindAddable(id) != null) label += "  (story tag)";
+            var text = new StackPanel { VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center };
+            var name = TagText(label + (pendingRemoval ? "  -  will be removed" : ""));
+            if (pendingRemoval) name.TextDecorations = Avalonia.Media.TextDecorations.Strikethrough;
+            text.Children.Add(name);
+            // One note per tag: origin and background tags say where they came from, other tags the
+            // editor cannot add say the game set them, and tags the editor can add say "(story tag)".
+            string? note = TagNote(stored);
+            if (note != null) text.Children.Add(TagText(note, true));
+            Button button;
+            if (pendingRemoval)
+            {
+                button = new Button { Content = "Undo", Tag = id };
+                button.Click += OnUndoTagRemoval;
+            }
+            else
+            {
+                button = new Button { Content = "Remove", Tag = id };
+                button.Click += OnRemoveTag;
+            }
+            button.IsEnabled = member.CanEditTags;
+            TagPanel.Children.Add(TagRow(text, button));
+        }
+        foreach (var addedName in added)
+        {
+            var undo = new Button { Content = "Undo", Tag = addedName };
+            undo.Click += OnUndoTagAddition;
+            TagPanel.Children.Add(TagRow(TagText(TagCatalog.Readable(TagCatalog.Resolve(addedName).DisplayName) + " will be added.", true), undo));
+        }
+        if (member.CanEditTags && member.StoryTags.Count == 0 && added.Count == 0)
+            TagPanel.Children.Add(TagText("No story tags are stored for this character.", true));
+        if (SafeTagBox.ItemCount == 0)
+        {
+            SafeTagBox.ItemsSource = TagCatalog.Addable.Select(t => new TagChoice(t)).ToList();
+            FillStoryTags("");
+        }
+        TagHint.Text = "These are the tags saved in this character's story tag list, including tags the game added itself. Remove takes a tag off in a new copy of the save; Undo takes back a change you have not saved yet. Class, race and origin tags that the game rebuilds from character data are kept in other parts of the save and are not in this list, so they cannot be removed here. In the game, Faithwarden, Druid and Pet Pal added this way were kept after loading and saving.";
+    }
+
+    /// <summary>Note shown under a stored tag that the editor cannot add.</summary>
+    internal const string GameSetNote = "Set by the game itself; removing it can break things";
+
+    /// <summary>
+    /// Background and origin (REALLY_) tags are written into the saved list at game start.
+    /// Nothing found shows the game putting them back on load, so they can be removed;
+    /// the note says where they came from without claiming they return.
+    /// </summary>
+    internal static string? TagNote(CharacterTag stored)
+    {
+        string? game = TagCatalog.GameName(stored.Id);
+        if (game != null && game.StartsWith("REALLY_", StringComparison.Ordinal) && stored.DisplayName.StartsWith("Origin:", StringComparison.Ordinal))
+            return "Set by the game at the start from this character's origin; removing it can break things.";
+        if (stored.DisplayName.StartsWith("Background:", StringComparison.Ordinal) || game == "ACOLYTE")
+            return "Set by the game at the start from this character's background; removing it can break things.";
+        // Tags the editor would not let you add were put there by the game itself.
+        if (TagCatalog.FindAddable(stored.Id) == null) return GameSetNote;
+        return null;
+    }
+
+    private void FillStoryTags(string search)
+    {
+        string wanted = (search ?? "").Trim();
+        var matches = TagCatalog.Story
+            .Where(t => wanted.Length == 0
+                || TagCatalog.Readable(t.DisplayName).Contains(wanted, StringComparison.OrdinalIgnoreCase)
+                || t.DisplayName.Contains(wanted, StringComparison.OrdinalIgnoreCase)
+                || t.Name.Contains(wanted, StringComparison.OrdinalIgnoreCase))
+            .OrderBy(t => TagCatalog.Readable(t.DisplayName), StringComparer.OrdinalIgnoreCase)
+            .Select(t => new TagChoice(t))
+            .ToList();
+        StoryTagBox.ItemsSource = matches;
+        StoryTagCountText.Text = wanted.Length == 0
+            ? matches.Count + " story tags."
+            : matches.Count + " of " + TagCatalog.Story.Length + " story tags match.";
+        if (matches.Count == 0) StoryTagWarningBox.IsVisible = false;
+    }
+
+    private void OnStoryTagSearchChanged(object? sender, TextChangedEventArgs e) => FillStoryTags(StoryTagSearchBox.Text ?? "");
+
+    private void OnTagChoiceChanged(object? sender, SelectionChangedEventArgs e)
+    {
+        if (sender is not ComboBox box || box.SelectedItem is not TagChoice choice) return;
+        if (choice.Tag.Group == TagGroup.Story)
+        {
+            StoryTagWarningText.Text = "Warning: " + TagCatalog.Readable(choice.Tag.DisplayName) + " (" + choice.Tag.Name + "): " + choice.Tag.Description
+                + " Saving this change will ask you to confirm.";
+            StoryTagWarningBox.IsVisible = true;
+        }
+        else
+        {
+            SafeTagNote.Text = choice.Tag.Description;
+        }
+    }
+
+    private void OnAddSafeTag(object? sender, RoutedEventArgs e) => AddTag(SafeTagBox.SelectedItem as TagChoice);
+
+    private void OnAddStoryTag(object? sender, RoutedEventArgs e) => AddTag(StoryTagBox.SelectedItem as TagChoice);
+
+    private void AddTag(TagChoice? choice)
+    {
+        if (_selected == null) return;
+        if (choice == null) { StatusText.Text = "Choose a tag first."; return; }
+        try
+        {
+            var tag = choice.Tag;
+            if (!_selected.CanEditTags)
+                throw new InvalidOperationException(_selected.DisplayName + " has no readable story tag list in this save.");
+            bool pendingRemove = _pendingTagRemoves.GetValueOrDefault(_selected.EntityId)?.Contains(tag.Name, StringComparer.OrdinalIgnoreCase) ?? false;
+            if (pendingRemove)
+                _pendingTagRemoves[_selected.EntityId].RemoveAll(n => n.Equals(tag.Name, StringComparison.OrdinalIgnoreCase));
+            else
+            {
+                if (_selected.StoryTags.Contains(tag.Id, StringComparer.OrdinalIgnoreCase))
+                    throw new InvalidOperationException(_selected.DisplayName + " already has " + TagCatalog.Readable(tag.DisplayName) + ".");
+                if (!_pendingTagAdds.TryGetValue(_selected.EntityId, out var adds))
+                    _pendingTagAdds[_selected.EntityId] = adds = new List<string>();
+                if (!adds.Contains(tag.Name, StringComparer.OrdinalIgnoreCase)) adds.Add(tag.Name);
+            }
+            ShowTags(_selected);
+            StatusText.Text = TagCatalog.Readable(tag.DisplayName) + " is ready to add. Choose Keep these changes, then Save Edited Copy." + (tag.Group == TagGroup.Story ? " This is a story tag, so saving will ask you to confirm." : "");
+            RefreshPendingSummary();
+        }
+        catch (Exception ex)
+        {
+            StatusText.Text = ex.Message;
+        }
+    }
+
+    private void OnRemoveTag(object? sender, RoutedEventArgs e)
+    {
+        if (_selected == null || sender is not Button button || button.Tag is not string id) return;
+        if (!_pendingTagRemoves.TryGetValue(_selected.EntityId, out var removed))
+            _pendingTagRemoves[_selected.EntityId] = removed = new List<string>();
+        if (!removed.Contains(id, StringComparer.OrdinalIgnoreCase)) removed.Add(id);
+        ShowTags(_selected);
+        var stored = TagCatalog.StoredTag(id);
+        StatusText.Text = TagCatalog.Display(id) + " is ready to remove. Choose Keep these changes, then Save Edited Copy."
+            + (stored.Group == TagGroup.Story ? " This removal can affect quests, so saving will ask you to confirm." : "");
+        RefreshPendingSummary();
+    }
+
+    private void OnUndoTagRemoval(object? sender, RoutedEventArgs e)
+    {
+        if (_selected == null || sender is not Button button || button.Tag is not string id) return;
+        if (_pendingTagRemoves.TryGetValue(_selected.EntityId, out var removed))
+            removed.RemoveAll(n => TagCatalog.ResolveRemovable(n, _selected.StoryTags).Id.Equals(id, StringComparison.OrdinalIgnoreCase));
+        ShowTags(_selected);
+        StatusText.Text = "The removal of " + TagCatalog.Display(id) + " was undone.";
+        RefreshPendingSummary();
+    }
+
+    private void OnUndoTagAddition(object? sender, RoutedEventArgs e)
+    {
+        if (_selected == null || sender is not Button button || button.Tag is not string name) return;
+        _pendingTagAdds.GetValueOrDefault(_selected.EntityId)?.RemoveAll(n => n.Equals(name, StringComparison.OrdinalIgnoreCase));
+        ShowTags(_selected);
+        StatusText.Text = "The addition of " + TagCatalog.Readable(TagCatalog.Resolve(name).DisplayName) + " was undone.";
+        RefreshPendingSummary();
+    }
     private void OnAddSpell(object? sender, RoutedEventArgs e) => RefuseSpellEdit();
 
     private void OnRemoveSpell(object? sender, RoutedEventArgs e) => RefuseSpellEdit();
@@ -1262,10 +1578,10 @@ public partial class MainWindow : Window
                     if (!blob.EntityIndex.TryGetValue(item.EntityId, out int entity)) continue;
                     if (!OwnsItem(blob, entity, member.EntityIndex)) continue;
                     if (item.IsGoldName()) continue;
-                    bool equipped = blob.TryOwnerRow("game.inventory.v0.WieldingComponent", entity, out _)
-                        || blob.TryOwnerRow("game.inventory.v0.WieldedComponent", entity, out _);
+                    // Real placement decides the label. A Wielded mark only records the last
+                    // wearer of an item that is now carried in the bags.
                     string name = ItemCatalog.Friendly(item.Stats);
-                    rows.Add(equipped ? name + "  ·  equipped" : name + "  ·  carried");
+                    rows.Add(name + "  ·  " + ItemEquipper.PlacementLabel(blob, entity));
                 }
                 rows.Sort(StringComparer.OrdinalIgnoreCase);
             }
@@ -1335,6 +1651,8 @@ public partial class MainWindow : Window
         if (featAdds > 0) parts.Add(featAdds + " feat change(s)");
         int passiveAdds = _pendingPassiveAdds.Values.Sum(list => list.Count) + _pendingPassiveRemoves.Values.Sum(list => list.Count);
         if (passiveAdds > 0) parts.Add(passiveAdds + " passive change(s)");
+        int tagChanges = _pendingTagAdds.Values.Sum(list => list.Count) + _pendingTagRemoves.Values.Sum(list => list.Count);
+        if (tagChanges > 0) parts.Add(tagChanges + " tag change(s)");
 
         if (_loaded.CanEditInspiration && int.TryParse(InspirationBox.Text, out int inspiration) && inspiration != _loaded.Inspiration)
             parts.Add("Inspiration");
@@ -1876,6 +2194,7 @@ public partial class MainWindow : Window
         CharacterPendingDot.IsVisible = CharacterHasPending();
         InventoryPendingDot.IsVisible = InventoryHasPending();
         FeatsPendingDot.IsVisible = FeatsHavePending();
+        TagsPendingDot.IsVisible = TagsHavePending();
         PartyPendingDot.IsVisible = parts.Any(part => part is "Inspiration" or "Illithid Tadpoles" or "Honour Ruleset" or "Difficulty" or "Save header repair")
             || ApprovalPending();
     }
@@ -1905,6 +2224,10 @@ public partial class MainWindow : Window
         || _pendingBonusFeats.Values.Any(list => list.Count > 0)
         || _pendingPassiveAdds.Values.Any(list => list.Count > 0)
         || _pendingPassiveRemoves.Values.Any(list => list.Count > 0);
+
+    private bool TagsHavePending() =>
+        _pendingTagAdds.Values.Any(list => list.Count > 0)
+        || _pendingTagRemoves.Values.Any(list => list.Count > 0);
 
     private bool ApprovalPending() =>
         _selected != null && _selected.CanEditApproval && FieldChanged(ApprovalBox, _selected.Approval?.ToString() ?? "");

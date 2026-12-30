@@ -83,6 +83,8 @@ public sealed class PartyMember
     public required int EntityIndex { get; init; }
     public required string DisplayName { get; init; }
     public required string Role { get; init; }
+    /// <summary>"Party member" or "Companion" when the display name was filled in from the origin; empty otherwise.</summary>
+    public string FallbackName { get; set; } = "";
     public required bool InParty { get; init; }
     public int Level { get; set; }
     public int EntitledLevel { get; set; }
@@ -90,6 +92,8 @@ public sealed class PartyMember
     public string Race { get; set; } = "";
     public string ClassName { get; set; } = "";
     public string Subclass { get; set; } = "";
+    /// <summary>Every class the save summary lists for this character, starting class first. Empty outside the active party.</summary>
+    public List<CharacterClass> Classes { get; set; } = new();
     public AbilityScores Abilities { get; set; } = new();
     public AbilityScores BaseAbilities { get; set; } = new();
     public int[] AllocatedPoints { get; set; } = new int[6];
@@ -104,6 +108,9 @@ public sealed class PartyMember
     public List<CharacterFeat> BonusFeats { get; set; } = new();
     public List<string> ScriptPassives { get; set; } = new();
     public List<ToggledPassive> ToggledPassives { get; set; } = new();
+    /// <summary>Tag IDs from the character's story tag list, in stored order.</summary>
+    public List<string> StoryTags { get; set; } = new();
+    public bool CanEditTags { get; set; }
     public List<KnownSpell> KnownSpells { get; set; } = new();
     public string SpellNote { get; set; } = "";
     public List<ActionResourceValue> Resources { get; set; } = new();
@@ -159,9 +166,15 @@ public sealed class CharacterEdit
     public List<string> AddedBonusFeats { get; set; } = new();
     public List<string> AddedPassives { get; set; } = new();
     public List<string> RemovedPassives { get; set; } = new();
+    public List<string> AddedTags { get; set; } = new();
+    public List<string> RemovedTags { get; set; } = new();
+    /// <summary>Must be true to save when a story tag (one that can affect quests) is added or removed.</summary>
+    public bool ConfirmStoryTags { get; set; }
     public List<string> AddedSpells { get; set; } = new();
     public List<string> RemovedSpells { get; set; } = new();
     public List<ResourceEdit> ResourceEdits { get; set; } = new();
+    /// <summary>Templates of gear-set items the character already wears and keeps; a ring slot holding one is not reused.</summary>
+    public List<string> EquipKeepTemplates { get; set; } = new();
 }
 
 public sealed class ItemAddition
@@ -170,10 +183,22 @@ public sealed class ItemAddition
     public string Template { get; init; } = "";
     public required string DisplayName { get; init; }
     public required int Amount { get; init; }
+    /// <summary>"Equip it for me": the gear-set slot (helmet, ring1, meleeMain ...) to wear this item in. Empty = bags only.</summary>
+    public string EquipGearSlot { get; set; } = "";
+    /// <summary>Shown with the pending item: where it will go, or why it stays in the bags.</summary>
+    public string EquipNote { get; set; } = "";
 }
+
+/// <summary>Where an item must be after "Equip it for me", checked when the new save is read back.</summary>
+public sealed record EquipExpectation(string CharacterId, string ItemId, bool Worn, int Slot, byte[]? Wielded);
 
 public sealed class SaveEditRequest
 {
+    /// <summary>Set by the save step: entity ids whose placement "Equip it for me" changed (moved items and that character's two inventories).
+    /// Their references are checked by the equip readback instead of the unchanged-reference check.</summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public HashSet<string> EquipTouched { get; } = new(StringComparer.OrdinalIgnoreCase);
+
     public List<CharacterEdit> Characters { get; set; } = new();
     public int? Inspiration { get; set; }
     public int? Tadpoles { get; set; }
@@ -183,6 +208,8 @@ public sealed class SaveEditRequest
     public int? PlayMinutes { get; set; }
     public bool SyncHeader { get; set; }
     public string? GameFolder { get; set; }
+    /// <summary>Optional name for the new save. It must not already exist; nothing is overwritten.</summary>
+    public string? NewSaveName { get; set; }
 }
 
 public sealed class ExportResult
@@ -194,6 +221,10 @@ public sealed class ExportResult
     public int ItemsRequested { get; init; }
     /// <summary>Items that were written to the new save.</summary>
     public int ItemsAdded { get; init; }
+    /// <summary>Items "Equip it for me" put on.</summary>
+    public int ItemsEquipped { get; init; }
+    /// <summary>What "Equip it for me" did: each item put on, what came off, what stayed in the bags and why, and warnings.</summary>
+    public IReadOnlyList<string> EquipReport { get; init; } = Array.Empty<string>();
     /// <summary>Items the safety checks refused and left out. Empty when every item was added.</summary>
     public IReadOnlyList<SkippedItem> SkippedItems { get; init; } = Array.Empty<SkippedItem>();
 }

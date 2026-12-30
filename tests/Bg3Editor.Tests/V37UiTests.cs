@@ -145,7 +145,7 @@ public class V37UiTests
 
         string axaml = File.ReadAllText(FindLayout());
         Assert.DoesNotContain("InventoryTab\" HorizontalContentAlignment", axaml, StringComparison.Ordinal);
-        Assert.Equal(5, axaml.Split("Classes=\"tabHeader\"", StringSplitOptions.None).Length - 1);
+        Assert.Equal(6, axaml.Split("Classes=\"tabHeader\"", StringSplitOptions.None).Length - 1);
     }
 
     private static string FindLayout()

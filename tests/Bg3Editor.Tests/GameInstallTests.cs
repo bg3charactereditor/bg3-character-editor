@@ -124,7 +124,7 @@ public class GameInstallTests
         Assert.Contains(folders, folder => folder.Contains("Larian Studios", StringComparison.Ordinal)
             && folder.Contains("Savegames", StringComparison.Ordinal)
             && folder.Contains("Story", StringComparison.Ordinal));
-        string local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+        string local = UserFolders.Get(Environment.SpecialFolder.LocalApplicationData);
         Assert.Contains(folders, folder => folder.StartsWith(local, StringComparison.OrdinalIgnoreCase));
         Assert.False(string.IsNullOrWhiteSpace(SavePaths.DefaultStoryFolder()));
 

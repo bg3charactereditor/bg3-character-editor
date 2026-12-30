@@ -1,11 +1,25 @@
 # Baldur's Gate 3 Character Editor
 
-Version 1.0.3
+Version 1.2.0
 
 A free, open-source offline editor for single-player Baldur's Gate 3 saves on Windows.
 
-Open a save, review the party, and write a **new** save with changes to character stats, inventory, feats, and party settings. The original save is never overwritten. A backup is made before every save.
+Open a save, review the party, and write a **new** save with changes to character stats, inventory, feats, and party settings. The original save is never overwritten, unless you choose **Replace Honour Save** for an Honour Mode save. A backup is made before every save.
 
+
+## Version 1.2.0
+
+- **New Tags tab:** Character tags have their own tab, with a warning at the top. You can add tags and remove tags a character already has. There are 2 safe tags (Faithwarden and Slayer's Death Growl) and 271 story tags. Each story tag shows its own warning, and saving any change to a story tag asks you to confirm first. Story tags can change quests, companions or dialogue.
+- **Build gear sets:** A new button on the Inventory tab opens a window where you pick a build (31 builds) and a stage, Early (Act 1), Mid (Act 2) or Late (Act 3). Each slot offers up to 5 options, and the checked items are added to that character's inventory. Optional boxes, off by default, can also set the recommended ability scores or raise the level. Class, subclass and feats are shown as guidance only and are never written.
+- **Equip it for me:** An optional box in the Build gear sets window, off by default. When it is ticked, saving puts the checked set on the character and moves what it replaces into the same character's bags. Only one set can be worn. The editor warns if the character may not be proficient with an item, but does not block it.
+- **Automatic Honour Mode backups:** Each time the editor opens, it backs up every Honour Mode run whose save changed since its last backup, together with profile8.lsf. Backups go to Documents\BG3 Editor Backups\Honour Mode Backups (or under %LOCALAPPDATA%\BG3 Character Editor if Documents is in OneDrive). Each run keeps its 10 newest backups; older ones go to the Recycle Bin.
+- **Replace Honour Save and Restore:** Honour Mode uses only one save, so an edited copy is not used by the game. For an Honour Mode save, **Replace Honour Save** puts your edits into that save itself after backing it up, and **Restore** puts a backup back. Close the game first, and turn off Steam Cloud and Larian cross-save. Only HonourMode.lsv is written.
+- **Fixed: adding items could quietly change unrelated data** in some saves. That data is now left exactly as the game wrote it. Saves already changed by an earlier version are not repaired; use a save made before that edit.
+- **Fixed: dialogue history could be changed** when items were added. It is now left untouched.
+- **Fixed:** The window title and header said v1.0.2 in v1.0.3; they now show the version of the program itself. An origin character you play was shown as "Party member"; the editor now shows their name. Buttons on some tabs sat under the scrollbar. The save box stayed on "Choose a save" after a save was opened with Browse....
+- **Fixed: Helldusk Boots could be refused** in some saves, because a copy already in the save had an unusual icon record. The editor now uses another valid copy, or builds the item the way it does when the save has no copy.
+- The idea for editing tags came from a request by a Nexus Mods user.
+- The editor still adds base-game items only. It should work with mods, but mod compatibility is not guaranteed or tested.
 
 ## Version 1.0.3
 
@@ -34,10 +48,13 @@ Open a save, review the party, and write a **new** save with changes to characte
 
 - **Character:** level, experience, ability scores, spell slots, and class resources
 - **Inventory:** gold, equipped and carried items, stack counts, and a built-in base-game item library
+- **Build gear sets:** pick a build and an early, mid or late stage, review the suggested gear, and add it to a character's inventory, optionally equipped with Equip it for me
 - **Feats & Magic:** feats, bonus feats, known and prepared spells (read-only), and script passives
+- **Tags:** add or remove character tags, with warnings and a confirmation for story tags
+- **Honour Mode:** automatic backups (10 per run), Replace Honour Save and Restore
 - **Party & Save:** Inspiration, unspent Illithid Tadpoles, companion approval, difficulty, Honour Ruleset, and save-header repair
 - **Repair (Beta):** save health checks, header repair, LevelCache cleanup, and missing-mod cleanup
-- **Safety:** automatic backups before every save, and the original save is never overwritten
+- **Safety:** automatic backups before every save, and the original save is never overwritten (except by Replace Honour Save, which backs it up first)
 - **Themes:** Light and Dark, remembered between sessions
 
 ## Compatibility and scope
@@ -48,8 +65,8 @@ Open a save, review the party, and write a **new** save with changes to characte
 
 ## Quick Start
 
-1. Download the release zip and extract it.
-2. Run `BG3CharacterEditor.exe`.
+1. Download the release zip and extract all of it into one folder.
+2. Run `BG3CharacterEditor.exe`. Keep `libSkiaSharp.dll`, `libHarfBuzzSharp.dll` and `av_libglesv2.dll` in the same folder as the exe; the window cannot open without them.
 3. Windows may say the app is unrecognized because it is not signed. Choose **More info**, then **Run anyway**.
 
 No installer, administrator rights, or internet connection is needed.
@@ -74,7 +91,7 @@ You can also copy the whole folder yourself:
 1. Start the editor. It lists the saves in the usual Story folder.
 2. If a save is missing, choose **Browse...** and pick the `.lsv` file.
 3. Choose a save, then a character.
-4. Use the tabs: **Character**, **Inventory**, **Feats & Magic**, **Party & Save**, and **Repair (Beta)**.
+4. Use the tabs: **Character**, **Inventory**, **Feats & Magic**, **Tags**, **Party & Save**, and **Repair (Beta)**.
 5. To give a character a new item, search the item library, choose one or more items, set the quantity, and choose **Add selected items**.
 6. Choose **Keep these changes**, then **Save Edited Copy**.
 7. Start the game and load the new save. The original save is still there.

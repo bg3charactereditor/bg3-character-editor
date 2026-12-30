@@ -13,6 +13,8 @@
   <ItemGroup>
     <EmbeddedResource Include="ItemLibrary.json" />
     <EmbeddedResource Include="BuiltInItemCatalog.json" />
+    <EmbeddedResource Include="GearSets.json" />
+    <EmbeddedResource Include="GearEquipData.json" />
     <EmbeddedResource Include="ItemKindMap.json" />
     <EmbeddedResource Include="ItemKeyMap.json" />
     <EmbeddedResource Include="ItemBlastMap.json" />

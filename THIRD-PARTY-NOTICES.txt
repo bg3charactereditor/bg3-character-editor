@@ -8,7 +8,8 @@ its own license, reproduced in full here.
 Baldur's Gate 3 is owned by Larian Studios. This is a free fan tool, not
 affiliated with or endorsed by Larian.
 
-Components included in BG3CharacterEditor.exe:
+Components included in BG3CharacterEditor.exe and in the DLL files beside it
+(libSkiaSharp.dll, libHarfBuzzSharp.dll, av_libglesv2.dll):
 - LSLib (subset) by Norbyte - MIT
   - Matrix class by Ivan Kuckir - MIT
 - Avalonia UI (Avalonia, Avalonia.Desktop, Avalonia.Themes.Fluent, Avalonia.Skia,

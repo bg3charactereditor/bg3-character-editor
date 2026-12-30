@@ -212,7 +212,7 @@ public static class GameInstall
         if (!string.IsNullOrWhiteSpace(SettingsDirectoryOverride))
             return SettingsDirectoryOverride;
 
-        string root = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+        string root = UserFolders.Get(Environment.SpecialFolder.LocalApplicationData);
         if (string.IsNullOrWhiteSpace(root))
             root = Path.GetTempPath();
         return Path.Combine(root, "BG3 Character Editor");

@@ -9,6 +9,10 @@ namespace Bg3Editor.Core;
 public sealed class SaveService
 {
     private readonly List<SkippedItem> _skipped = new();
+    private readonly List<string> _equipReport = new();
+    private readonly List<EquipExpectation> _equipExpect = new();
+    private int _itemsEquipped;
+    private readonly HashSet<string> _equipTouched = new(StringComparer.OrdinalIgnoreCase);
     private int _itemsRequested;
     private int _itemsAdded;
 
@@ -175,6 +179,10 @@ public sealed class SaveService
         // v1.0.2: items are checked inside the add batch. A refused item is
         // skipped and listed, and the rest of the edit is still saved.
         _skipped.Clear();
+        _equipReport.Clear();
+        _equipExpect.Clear();
+        _itemsEquipped = 0;
+        _equipTouched.Clear();
         _itemsRequested = 0;
         _itemsAdded = 0;
 
@@ -190,6 +198,15 @@ public sealed class SaveService
 
         string newSaveName = SaveNames.NextEditedName(destinationStoryFolder, loaded.SaveName);
         string prefix = FolderPrefix(sourceFolder);
+        if (!string.IsNullOrWhiteSpace(edits.NewSaveName))
+        {
+            newSaveName = edits.NewSaveName.Trim();
+            if (newSaveName.IndexOfAny(Path.GetInvalidFileNameChars().Concat(new[] { '\\', '/', ':', '*', '?', '"', '<', '>', '|' }).ToArray()) >= 0 || newSaveName.Length > 80)
+                throw new SaveFormatException("The new save name has characters a save folder cannot use.");
+            string wantedFolder = Path.Combine(destinationStoryFolder, string.IsNullOrEmpty(prefix) ? newSaveName : prefix + "__" + newSaveName);
+            if (Directory.Exists(wantedFolder) || SaveNames.NameTaken(destinationStoryFolder, newSaveName))
+                throw new SaveFormatException($"A save named \"{newSaveName}\" already exists, so nothing was written.");
+        }
         string newFolderName = string.IsNullOrEmpty(prefix) ? newSaveName : prefix + "__" + newSaveName;
         string newFolder = Path.Combine(destinationStoryFolder, newFolderName);
         if (Directory.Exists(newFolder) || SaveNames.NameTaken(destinationStoryFolder, newSaveName))
@@ -225,7 +242,13 @@ public sealed class SaveService
                     written.VerifyChecksum();
                     var original = LspkPackage.Read(lsvPath);
                     var beforeGlobals = LsfDocument.Read(original.Require("Globals.lsf").Uncompressed);
+                    foreach (var id in _equipTouched) edits.EquipTouched.Add(id);
                     SaveIntegrity.Verify(SaveIntegrity.Capture(NewAgeBlob.FromGlobals(beforeGlobals)), globals, written, edits);
+                    if (_equipExpect.Count > 0)
+                    {
+                        using (SaveTrace.Measure("equip readback"))
+                            EquipReadback.Verify(LoadPackage(lsvPath, original), LoadPackage(lsvPath, check), edits, _equipExpect);
+                    }
                 }
                 if (renamed)
                     AssertSaveName(check, newSaveName);
@@ -237,6 +260,8 @@ public sealed class SaveService
 
             string newLsv = Path.Combine(newFolder, newSaveName + ".lsv");
             File.WriteAllBytes(newLsv, output);
+            if (_equipExpect.Count > 0 && !File.ReadAllBytes(newLsv).AsSpan().SequenceEqual(output))
+                throw new SaveFormatException("The new save on disk does not match the checked copy, so it was not kept.");
 
             foreach (var file in Directory.GetFiles(sourceFolder))
             {
@@ -264,6 +289,8 @@ public sealed class SaveService
             NewSaveName = newSaveName,
             ItemsRequested = _itemsRequested,
             ItemsAdded = _itemsAdded,
+            ItemsEquipped = _itemsEquipped,
+            EquipReport = _equipReport.ToList(),
             SkippedItems = RefusedItems.Merge(_skipped)
         };
     }
@@ -298,6 +325,7 @@ public sealed class SaveService
         ItemCatalog? catalog = null;
         bool bonusWritten = false;
         bool passivesWritten = false;
+        bool tagsWritten = false;
         bool packed = false;
 
         foreach (var edit in edits.Characters)
@@ -374,6 +402,15 @@ public sealed class SaveService
                 }
                 passivesWritten = true;
             }
+            if (edit.RemovedTags.Count > 0 || edit.AddedTags.Count > 0)
+            {
+                foreach (var tag in edit.RemovedTags)
+                    OsirisTagStore.Remove(blob, member.EntityIndex, TagCatalog.ResolveRemovable(tag, member.StoryTags), member.DisplayName);
+                foreach (var tag in edit.AddedTags)
+                    OsirisTagStore.Add(blob, member.EntityIndex, TagCatalog.Resolve(tag), member.DisplayName);
+                passivesWritten = true;
+                tagsWritten = true;
+            }
             if (edit.ResourceEdits.Count > 0)
             {
                 foreach (var resource in edit.ResourceEdits)
@@ -397,8 +434,11 @@ public sealed class SaveService
                     catalog ??= ItemCatalog.FromSave(globals, blob, edits.GameFolder ?? GameInstall.Find());
                     var batch = new List<(CatalogItem Item, int Amount)>();
                     var names = new List<string>();
+                    var batchAddition = new List<int>();
+                    int additionIndex = -1;
                     foreach (var addition in edit.AddedItems)
                     {
+                        additionIndex++;
                         var item = (!string.IsNullOrWhiteSpace(addition.Template) ? catalog.Find(addition.Template) : null)
                             ?? catalog.Find(addition.Stats);
                         if (item == null)
@@ -422,6 +462,7 @@ public sealed class SaveService
                         {
                             batch.Add((item, stackAmount));
                             names.Add(addition.DisplayName);
+                            batchAddition.Add(additionIndex);
                         }
                     }
                     if (batch.Count > 0)
@@ -452,6 +493,19 @@ public sealed class SaveService
                             });
                         }
                         packedByBatch = true;
+                        if (edit.AddedItems.Any(a => !string.IsNullOrWhiteSpace(a.EquipGearSlot)))
+                        {
+                            progress?.Report($"Equipping items on {member.DisplayName}.");
+                            using (SaveTrace.Measure("equip items"))
+                                ApplyEquip(globals, blob, member, edit, added, batchAddition);
+                            blob.RefreshChecksum();
+                            blob.PackToGameLayout();
+                        }
+                    }
+                    else if (edit.AddedItems.Any(a => !string.IsNullOrWhiteSpace(a.EquipGearSlot)))
+                    {
+                        foreach (var a in edit.AddedItems.Where(a => !string.IsNullOrWhiteSpace(a.EquipGearSlot)))
+                            _equipReport.Add(a.DisplayName + " was not added, so it was not equipped.");
                     }
                     foreach (var inventory in InventoriesOwnedBy(blob, member.EntityId))
                         editedInventories.Add(inventory);
@@ -516,7 +570,10 @@ public sealed class SaveService
             AssertBonusFeats(blob, loaded, edits);
         if (passivesWritten)
             AssertPassives(blob, loaded, edits);
+        if (tagsWritten)
+            AssertTags(blob, loaded, edits);
 
+        foreach (var id in _equipTouched) edits.EquipTouched.Add(id);
         using (SaveTrace.Measure("save integrity"))
             SaveIntegrity.Verify(before, globals, blob, edits);
 
@@ -530,6 +587,72 @@ public sealed class SaveService
             package.Replace("Globals.lsf", globals.Write());
 
         return true;
+    }
+
+    /// <summary>
+    /// "Equip it for me": moves newly added gear-set items from the bags into equipment slots and
+    /// moves what they replace into the same character's bags. Placement only.
+    /// </summary>
+    private void ApplyEquip(LsfDocument globals, NewAgeBlob blob, PartyMember member, CharacterEdit edit, ItemAdder.BatchAddResult added, List<int> batchAddition)
+    {
+        var entityFor = new Dictionary<int, string>();
+        foreach (var (index, entityId) in added.Added)
+        {
+            int a = batchAddition[index];
+            entityFor.TryAdd(a, entityId);
+        }
+        var requests = new List<EquipRequest>();
+        for (int a = 0; a < edit.AddedItems!.Count; a++)
+        {
+            var addition = edit.AddedItems[a];
+            if (string.IsNullOrWhiteSpace(addition.EquipGearSlot)) continue;
+            if (!entityFor.ContainsKey(a))
+            {
+                _equipReport.Add(member.DisplayName + ": " + addition.DisplayName + " was not added, so it was not equipped.");
+                continue;
+            }
+            requests.Add(new EquipRequest { Index = a, GearSlot = addition.EquipGearSlot, Template = addition.Template, Stats = addition.Stats, Name = addition.DisplayName });
+        }
+        if (requests.Count == 0) return;
+        var inv = ItemEquipper.FindInventories(blob, member.EntityId);
+        var character = GearEquipSetup.Character(globals, blob, member);
+        var plan = GearEquipPlanner.Plan(character, requests, edit.EquipKeepTemplates);
+        if (inv != null) { _equipTouched.Add(inv.EquipmentId); _equipTouched.Add(inv.BagsId); }
+        foreach (var r in plan.ExtraRemovals) _equipTouched.Add(r.Item.EntityId);
+        foreach (var d in plan.Equipped) { _equipTouched.Add(entityFor[d.Request.Index]); if (d.TakesOff != null) _equipTouched.Add(d.TakesOff.EntityId); }
+        byte[]? wielded = ItemEquipper.WieldedValue(blob, member.EntityIndex);
+        foreach (var removal in plan.ExtraRemovals)
+        {
+            ushort key = ItemEquipper.MoveWornToBags(blob, inv!, removal.Item.EntityId, wielded);
+            _equipExpect.Add(new EquipExpectation(member.EntityId, removal.Item.EntityId, false, -1, wielded));
+            _equipReport.Add(member.DisplayName + ": took off " + removal.Item.Name + " (now in the bags). " + removal.Reason);
+            _ = key;
+        }
+        foreach (var d in plan.Equipped)
+        {
+            string itemId = entityFor[d.Request.Index];
+            if (d.TakesOff != null)
+            {
+                var now = ItemEquipper.Entries(blob, inv!.Equipment).Where(e => e.Key == d.Slot).Select(e => ItemEquipper.SlotItem(blob, e.SlotData)).ToList();
+                if (now.Count != 1 || !now[0].Equals(d.TakesOff.EntityId, StringComparison.OrdinalIgnoreCase))
+                    throw new SaveFormatException("An equipment slot changed while items were being equipped, so the save was not kept.");
+                ItemEquipper.MoveWornToBags(blob, inv, d.TakesOff.EntityId, wielded);
+                _equipExpect.Add(new EquipExpectation(member.EntityId, d.TakesOff.EntityId, false, -1, wielded));
+            }
+            ItemEquipper.PutOn(blob, inv!, member.EntityId, itemId, (ushort)d.Slot);
+            _equipExpect.Add(new EquipExpectation(member.EntityId, itemId, true, d.Slot, null));
+            _itemsEquipped++;
+            _equipReport.Add(member.DisplayName + ": " + EquipSlots.Label(d.Slot) + " now " + d.Request.Name
+                + (d.TakesOff != null ? "; " + d.TakesOff.Name + " moved to the bags." : "."));
+        }
+        foreach (var d in plan.InBags)
+        {
+            string itemId = entityFor[d.Request.Index];
+            _equipExpect.Add(new EquipExpectation(member.EntityId, itemId, false, -1, null));
+            _equipReport.Add(member.DisplayName + ": " + d.Request.Name + " stays in the bags. " + d.Reason + (d.BagNote.Length > 0 ? " " + d.BagNote : ""));
+        }
+        foreach (var w in plan.ProficiencyWarnings) _equipReport.Add("Warning: " + w);
+        InventoryGuard.Validate(blob);
     }
 
     private static void ApplyAbilities(NewAgeBlob blob, PartyMember member, AbilityScores wanted)
@@ -665,6 +788,20 @@ public sealed class SaveService
         if (string.IsNullOrWhiteSpace(name))
             name = info.NameFor(creator?.TemplateId, entityId) ?? (inParty ? "Party member" : "Companion");
 
+        // An origin character played by the player (for example Wyll) has no custom name and is
+        // not a companion template, so it used to show as "Party member". Its origin tag names it.
+        string fallbackName = "";
+        if (name == "Party member" || name == "Companion")
+        {
+            string? origin = OriginNameFromTags(OsirisTagStore.Read(blob, entity))
+                ?? OriginNameFromSaveInfo(info, blob, creators, entity, inParty);
+            if (origin != null)
+            {
+                fallbackName = name;
+                name = origin;
+            }
+        }
+
         int level = 1;
         if (blob.TryOwnerRow("game.stats.v0.LevelComponent", entity, out int levelRow))
             level = (int)blob.ReadU32("game.stats.v0.LevelComponent", levelRow, 0);
@@ -716,6 +853,9 @@ public sealed class SaveService
             BonusFeats = FeatNames.MatchBonusFeats(scriptPassives, chosenFeats, null),
             ScriptPassives = scriptPassives,
             ToggledPassives = ReadToggledPassives(blob, entity),
+            StoryTags = OsirisTagStore.Read(blob, entity),
+            FallbackName = fallbackName,
+            CanEditTags = OsirisTagStore.TryRead(blob, entity) != null,
             KnownSpells = spells,
             SpellNote = spellNote,
             Resources = ReadResources(blob, entity),
@@ -773,6 +913,33 @@ public sealed class SaveService
         if (match == null)
             throw new SaveFormatException(PassiveNames.Display(wanted) + " is not a script passive already stored in this save, so it was not written.");
         return match;
+    }
+
+    private static void AssertTags(NewAgeBlob blob, LoadedSave loaded, SaveEditRequest edits)
+    {
+        var edited = new HashSet<int>();
+        foreach (var edit in edits.Characters)
+        {
+            if (edit.AddedTags.Count == 0 && edit.RemovedTags.Count == 0) continue;
+            var member = loaded.Characters.First(c => c.EntityId == edit.EntityId);
+            edited.Add(member.EntityIndex);
+            var now = OsirisTagStore.TryRead(blob, member.EntityIndex)
+                ?? throw new SaveFormatException($"{member.DisplayName}'s story tag list could not be read after packing, so the save was not kept.");
+            var expected = member.StoryTags.ToList();
+            foreach (var text in edit.RemovedTags) { var tag = TagCatalog.ResolveRemovable(text, member.StoryTags); expected.RemoveAll(id => id.Equals(tag.Id, StringComparison.OrdinalIgnoreCase)); }
+            foreach (var text in edit.AddedTags) expected.Add(TagCatalog.Resolve(text).Id.ToLowerInvariant());
+            if (!now.SequenceEqual(expected, StringComparer.OrdinalIgnoreCase))
+                throw new SaveFormatException($"{member.DisplayName}'s story tags did not come out as asked, so the save was not kept.");
+        }
+        // Every other character keeps exactly the tags it had.
+        foreach (var other in loaded.Characters)
+        {
+            if (edited.Contains(other.EntityIndex) || !other.CanEditTags) continue;
+            if (!blob.EntityIndex.TryGetValue(other.EntityId, out int index)) continue;
+            var now = OsirisTagStore.TryRead(blob, index);
+            if (now == null || !now.SequenceEqual(other.StoryTags, StringComparer.OrdinalIgnoreCase))
+                throw new SaveFormatException($"{other.DisplayName}'s story tags changed while the save was packed, so the save was not kept.");
+        }
     }
 
     private static void AssertPassives(NewAgeBlob blob, LoadedSave loaded, SaveEditRequest edits)
@@ -849,6 +1016,81 @@ public sealed class SaveService
         for (int i = 0; i < 6; i++)
             points[i] = (int)BinaryUtil.U32(blob.Bytes, at + (i + 1) * 4);
         return points;
+    }
+
+    /// <summary>Origin characters, by the origin (REALLY_) tag the game gives them at game start.</summary>
+    private static readonly Dictionary<string, string> OriginTagNames = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ["REALLY_WYLL"] = "Wyll",
+        ["REALLY_SHADOWHEART"] = "Shadowheart",
+        ["REALLY_ASTARION"] = "Astarion",
+        ["REALLY_GALE"] = "Gale",
+        ["REALLY_LAEZEL"] = "Lae'zel",
+        ["REALLY_KARLACH"] = "Karlach",
+        ["REALLY_HALSIN"] = "Halsin",
+        ["REALLY_MINTHARA"] = "Minthara",
+        ["REALLY_JAHEIRA"] = "Jaheira",
+        ["REALLY_MINSC"] = "Minsc",
+        ["REALLY_DARK_URGE"] = "Dark Urge"
+    };
+
+    /// <summary>The origin character named by exactly one origin tag in the list; null when there is none or more than one.</summary>
+    private static string? OriginNameFromTags(IReadOnlyList<string> tags)
+    {
+        var found = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var id in tags)
+        {
+            string? game = TagCatalog.GameName(id);
+            if (game != null && OriginTagNames.TryGetValue(game, out var origin)) found.Add(origin);
+        }
+        return found.Count == 1 ? found.First() : null;
+    }
+
+    /// <summary>
+    /// SaveInfo.json lists the origin of each party member without saying which character it is.
+    /// It is used only when the answer is unambiguous: this is the only party member without a
+    /// name of its own, and the party has exactly one origin character that no named member has.
+    /// </summary>
+    private static string? OriginNameFromSaveInfo(
+        SaveInfo info,
+        NewAgeBlob blob,
+        Dictionary<string, CharacterCreator> creators,
+        int entity,
+        bool inParty)
+    {
+        if (!inParty || info.Origins.Count == 0) return null;
+        if (!blob.ByName.TryGetValue("game.experience.v0.ExperienceComponent", out var xp) || xp.Owners == null) return null;
+        var named = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        int unnamed = 0;
+        foreach (int other in xp.Owners)
+        {
+            string custom = ReadCustomName(blob, other);
+            string entityId = blob.Entities[other].ToText();
+            creators.TryGetValue(entityId, out var creator);
+            if (string.IsNullOrWhiteSpace(custom) && creator != null && CompanionTemplates.TryGetValue(creator.TemplateId, out var companion))
+                custom = companion;
+            if (!string.IsNullOrWhiteSpace(custom))
+            {
+                named.Add(custom.Trim());
+                continue;
+            }
+            string? tagged = OriginNameFromTags(OsirisTagStore.Read(blob, other));
+            if (tagged != null)
+            {
+                // Named from its origin tag already; it does not need the save data.
+                if (other == entity) return null;
+                named.Add(tagged);
+                continue;
+            }
+            unnamed++;
+        }
+        if (unnamed != 1) return null;
+        var candidates = info.Origins
+            .Select(SaveInfo.OriginDisplayName)
+            .Where(o => o != null && !named.Contains(o))
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .ToList();
+        return candidates.Count == 1 ? candidates[0] : null;
     }
 
     private static string ReadCustomName(NewAgeBlob blob, int entity)
@@ -1224,6 +1466,23 @@ public sealed class SaveService
                 ResolveScriptPassive(loaded, passive);
             if ((edit.AddedPassives.Count > 0 || edit.RemovedPassives.Count > 0) && !member.CanAddBonusFeats)
                 throw new SaveFormatException($"{member.DisplayName}'s save has no script passive list, so a passive cannot be changed.");
+            foreach (var tag in edit.AddedTags)
+                TagCatalog.Resolve(tag);
+            foreach (var tag in edit.RemovedTags)
+                TagCatalog.ResolveRemovable(tag, member.StoryTags);
+            var storyWarnings = TagCatalog.StoryWarnings(edit.AddedTags, edit.RemovedTags, member.StoryTags);
+            if (storyWarnings.Count > 0 && !edit.ConfirmStoryTags)
+                throw new SaveFormatException("These are story tags that can affect quests, so the save was not written without confirmation:\n  " + string.Join("\n  ", storyWarnings) + "\nConfirm with --confirm-story-tags to save anyway.");
+            if ((edit.AddedTags.Count > 0 || edit.RemovedTags.Count > 0) && !member.CanEditTags)
+                throw new SaveFormatException($"{member.DisplayName} has no readable story tag list in this save, so tags cannot be changed.");
+            if (edit.AddedTags.Select(t => TagCatalog.Resolve(t).Id).Intersect(edit.RemovedTags.Select(t => TagCatalog.ResolveRemovable(t, member.StoryTags).Id), StringComparer.OrdinalIgnoreCase).Any())
+                throw new SaveFormatException("The same tag cannot be added and removed in one save.");
+            foreach (var tag in edit.AddedTags.Select(TagCatalog.Resolve))
+                if (member.StoryTags.Contains(tag.Id, StringComparer.OrdinalIgnoreCase))
+                    throw new SaveFormatException($"{member.DisplayName} already has the {tag.DisplayName} tag.");
+            foreach (var tag in edit.RemovedTags.Select(t => TagCatalog.ResolveRemovable(t, member.StoryTags)))
+                if (!member.StoryTags.Contains(tag.Id, StringComparer.OrdinalIgnoreCase))
+                    throw new SaveFormatException($"{member.DisplayName} does not have the {tag.DisplayName} tag in the story tag list. Tags that come from class, race or origin are rebuilt by the game and cannot be removed.");
             if (edit.ResourceEdits.Count > 0)
             {
                 foreach (var resource in edit.ResourceEdits)
@@ -1269,6 +1528,8 @@ public sealed class SaveService
         || edit.AddedBonusFeats.Count > 0
         || edit.AddedPassives.Count > 0
         || edit.RemovedPassives.Count > 0
+        || edit.AddedTags.Count > 0
+        || edit.RemovedTags.Count > 0
         || edit.AddedSpells.Count > 0
         || edit.RemovedSpells.Count > 0
         || edit.ResourceEdits.Count > 0;
@@ -1381,8 +1642,14 @@ public sealed class SaveService
                 string race = character.TryGetProperty("Race", out var raceValue) ? raceValue.GetString() ?? "" : "";
                 string main = "";
                 string sub = "";
+                var classList = new List<CharacterClass>();
                 if (character.TryGetProperty("Classes", out var classes) && classes.ValueKind == JsonValueKind.Array)
                 {
+                    foreach (var c in classes.EnumerateArray())
+                        if (c.ValueKind == JsonValueKind.Object)
+                            classList.Add(new CharacterClass(
+                                c.TryGetProperty("Main", out var m) ? m.GetString() ?? "" : "",
+                                c.TryGetProperty("Sub", out var sb) ? sb.GetString() ?? "" : ""));
                     var first = classes.EnumerateArray().FirstOrDefault();
                     if (first.ValueKind == JsonValueKind.Object)
                     {
@@ -1390,7 +1657,7 @@ public sealed class SaveService
                         sub = first.TryGetProperty("Sub", out var subValue) ? subValue.GetString() ?? "" : "";
                     }
                 }
-                info.Party.Add(new PartySummary(race, main, sub));
+                info.Party.Add(new PartySummary(race, main, sub, classList));
             }
             info.Leader = info.Origins.FirstOrDefault(o => !string.IsNullOrWhiteSpace(o) && o != "Imp_Summon") ?? "";
             if (info.Leader == "Generic") info.Leader = "Custom character";
@@ -1500,6 +1767,27 @@ public sealed class SaveService
             return null;
         }
 
+        /// <summary>The origin character a SaveInfo origin names, or null for custom origins and unknown values.</summary>
+        public static string? OriginDisplayName(string origin)
+        {
+            string key = NormalizeName(origin ?? "");
+            return key switch
+            {
+                "wyll" => "Wyll",
+                "shadowheart" => "Shadowheart",
+                "astarion" => "Astarion",
+                "gale" => "Gale",
+                "laezel" => "Lae'zel",
+                "karlach" => "Karlach",
+                "halsin" => "Halsin",
+                "minthara" => "Minthara",
+                "jaheira" => "Jaheira",
+                "minsc" => "Minsc",
+                "darkurge" or "thedarkurge" => "Dark Urge",
+                _ => null
+            };
+        }
+
         public void ApplyClasses(List<PartyMember> characters)
         {
             var party = characters.Where(c => c.InParty).ToList();
@@ -1519,6 +1807,7 @@ public sealed class SaveService
                 member.Race = Party[match].Race;
                 member.ClassName = Party[match].ClassName;
                 member.Subclass = Party[match].Subclass;
+                member.Classes = Party[match].Classes ?? new List<CharacterClass>();
             }
 
             var unmatchedMembers = party.Where(member => string.IsNullOrWhiteSpace(member.Race)).ToList();
@@ -1531,6 +1820,7 @@ public sealed class SaveService
                 unmatchedMembers[i].Race = Party[unmatchedInfo[i]].Race;
                 unmatchedMembers[i].ClassName = Party[unmatchedInfo[i]].ClassName;
                 unmatchedMembers[i].Subclass = Party[unmatchedInfo[i]].Subclass;
+                unmatchedMembers[i].Classes = Party[unmatchedInfo[i]].Classes ?? new List<CharacterClass>();
             }
         }
 
@@ -1551,7 +1841,7 @@ public sealed class SaveService
         }
     }
 
-    private sealed record PartySummary(string Race, string ClassName, string Subclass);
+    private sealed record PartySummary(string Race, string ClassName, string Subclass, List<CharacterClass>? Classes = null);
 
     private sealed record CharacterCreator(string EntityId, string TemplateId);
     private sealed record ItemRecord(string EntityId, string Name, bool IsGold);

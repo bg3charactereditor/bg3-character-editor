@@ -61,6 +61,14 @@ public static class SaveIntegrity
         return rows;
     }
 
+    /// <summary>True for a reference stored on an item or inventory whose placement "Equip it for me" changed.</summary>
+    private static bool EquipKey(string key, HashSet<string> touched)
+    {
+        var parts = key.Split('|');
+        string owner = parts[0] == "row" && parts.Length > 2 ? parts[2] : parts.Length > 1 ? parts[1] : "";
+        return touched.Contains(owner);
+    }
+
     public static void Verify(Snapshot before, LsfDocument globals, NewAgeBlob blob, SaveEditRequest? edits)
     {
         var xpEdited = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -90,6 +98,14 @@ public static class SaveIntegrity
             int added = blob.Entities.Count - before.EntityCount;
             foreach (var pair in before.IdentifierReferences)
             {
+                if (edits != null && edits.EquipTouched.Count > 0)
+                {
+                    if (EquipKey(pair.Key, edits.EquipTouched)) continue;
+                    // A member record (stored without an owner) that moved between that character's equipment and bags.
+                    if (pair.Key.StartsWith("row|game.inventory.v0.MemberData|", StringComparison.Ordinal)
+                        && edits.EquipTouched.Contains(pair.Value)
+                        && afterReferences.TryGetValue(pair.Key, out var moved) && edits.EquipTouched.Contains(moved.Guid)) continue;
+                }
                 if (!afterReferences.TryGetValue(pair.Key, out var now) || !now.Guid.Equals(pair.Value, StringComparison.OrdinalIgnoreCase))
                     throw new SaveFormatException("An entity reference changed while the save was packed, so the save was not kept.");
                 if (!before.IdentifierRows.TryGetValue(pair.Key, out int oldRow))

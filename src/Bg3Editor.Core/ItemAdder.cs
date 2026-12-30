@@ -184,6 +184,7 @@ public static class ItemAdder
             void ReturnToCheckpoint(ref int index)
             {
                 blob = new NewAgeBlob((byte[])checkpoint.Bytes.Clone());
+                blob.RestoreLoadPlain(checkpoint.LoadPlain);
                 blob.BeginDeferredRelocate();
                 globals.TruncateFactory(checkpoint.Factory);
                 added.RemoveRange(checkpoint.AddedCount, added.Count - checkpoint.AddedCount);
@@ -271,7 +272,7 @@ public static class ItemAdder
         }
     }
 
-    private sealed record Checkpoint(byte[] Bytes, (int Items, int Nodes, int Attributes) Factory, int NextIndex, int AddedCount);
+    private sealed record Checkpoint(byte[] Bytes, (int Items, int Nodes, int Attributes) Factory, int NextIndex, int AddedCount, Dictionary<string, List<(int Off, ulong Value)[]?>> LoadPlain);
 
     /// <summary>
     /// Packs the working block (the same pack a large batch already does to
@@ -284,7 +285,7 @@ public static class ItemAdder
         blob.PackWorkingLayout();
         blob.BeginDeferredRelocate();
         blob.RefreshChecksum();
-        return new Checkpoint((byte[])blob.WrittenBytes().Clone(), globals.FactoryMark(), nextIndex, addedCount);
+        return new Checkpoint((byte[])blob.WrittenBytes().Clone(), globals.FactoryMark(), nextIndex, addedCount, blob.SnapshotLoadPlain());
     }
 
     /// <summary>
@@ -1233,6 +1234,52 @@ public static class ItemAdder
 
     private static void EndDonorLookup() => _donorLookup = null;
 
+
+    /// <summary>
+    /// True when copying this donor unchanged would keep an icon the safety
+    /// check accepts: its visual record carries the catalog icon, with a sane
+    /// length, and its icon record agrees on that length. Some game-made copies
+    /// (for example the Helldusk Boots in the Blighted Village save) point their
+    /// visual icon at unrelated text. Such a copy is not used as an exact donor;
+    /// the item is built the way it is when the save has no copy, which writes
+    /// the catalog icon. The donor itself is never changed.
+    /// </summary>
+    private static bool DonorKeepsCatalogIcon(NewAgeBlob blob, int entity, CatalogItem wanted)
+    {
+        if (string.IsNullOrWhiteSpace(wanted.Icon)) return true;
+        try
+        {
+            if (!blob.TryOwnerRow("game.visual.v5.GameObjectVisualComponent", entity, out int visualRow)) return false;
+            var visual = blob.Row("game.visual.v5.GameObjectVisualComponent", visualRow);
+            if (visual.Length < 44) return false;
+            uint length = BinaryUtil.U32(visual, 40);
+            if (length == 0 || length > 120) return false;
+            var bytes = blob.ReadData(BinaryUtil.U64(visual, 32), (int)length);
+            string text = System.Text.Encoding.ASCII.GetString(bytes);
+            if (text.Length != (int)length || text.Contains('\0')) return false;
+            if (!text.Equals(wanted.Icon, StringComparison.Ordinal)) return false;
+            if (blob.TryOwnerRow("game.icons.v2.Component", entity, out int iconRow))
+            {
+                var icon = blob.Row("game.icons.v2.Component", iconRow);
+                if (icon.Length >= 16)
+                {
+                    ulong begin = BinaryUtil.U64(icon, 0);
+                    ulong end = BinaryUtil.U64(icon, 8);
+                    if (end >= begin + 12 && end - begin <= 200)
+                    {
+                        var record = blob.ReadData(begin, (int)(end - begin));
+                        if (BinaryUtil.U32(record, 8) != length) return false;
+                    }
+                }
+            }
+            return true;
+        }
+        catch
+        {
+            return false;
+        }
+    }
+
     private static Donor? FindDonor(LsfDocument globals, NewAgeBlob blob, CatalogItem wanted)
     {
         if (_donorLookup != null)
@@ -1264,6 +1311,7 @@ public static class ItemAdder
             else if (!templateMatch && !statsMatch) continue;
             bool donorStacked = blob.TryOwnerRow("game.inventory.v0.NewStackComponent", entity, out _);
             if (!wanted.Stackable && donorStacked) continue;
+            if (templateMatch && !DonorKeepsCatalogIcon(blob, entity, wanted)) continue;
             var donor = new Donor(item.EntityId, entity, donorStacked, item.Stats);
             bool wielded = blob.TryOwnerRow("game.inventory.v0.WieldingComponent", entity, out _);
             if (templateMatch && !wielded) return donor;
@@ -2116,6 +2164,7 @@ public static class ItemAdder
                     if (container && !entry.OwnsInventory) continue;
                     if (!blob.EntityIndex.TryGetValue(entry.Item.EntityId, out int entity)) continue;
                     if (!wanted.Stackable && entry.Stacked) continue;
+                    if (!DonorKeepsCatalogIcon(blob, entity, wanted)) continue;
                     var donor = new Donor(entry.Item.EntityId, entity, entry.Stacked, entry.Item.Stats);
                     if (!entry.Wielded) return donor;
                     sameTemplate ??= donor;

@@ -1,7 +1,6 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         x:Class="Bg3Editor.App.MainWindow"
-        Title="Baldur's Gate 3 Character Editor v1.0.2"
         Width="1080" Height="680"
         MinWidth="900" MinHeight="560"
         UseLayoutRounding="True"
@@ -15,10 +14,10 @@
                   ToolTip.Tip="Switch between the light parchment theme and the dark theme. The choice is remembered."/>
           <TextBlock DockPanel.Dock="Right" x:Name="HeaderHealthText" Text="No save open" FontSize="12" FontWeight="Bold"
                      Foreground="{DynamicResource HeaderTextBrush}" VerticalAlignment="Center" Margin="12,0,0,0"/>
-          <TextBlock Text="Baldur's Gate 3 Character Editor v1.0.2" FontSize="16" FontWeight="Bold"
+          <TextBlock x:Name="HeaderTitleText" Text="Baldur's Gate 3 Character Editor" FontSize="16" FontWeight="Bold"
                      Foreground="{DynamicResource HeaderTextBrush}" VerticalAlignment="Center"/>
         </DockPanel>
-        <TextBlock Text="Your original save is never changed. Edits are written as a new save, and a backup is made first."
+        <TextBlock x:Name="OriginalNoteText" Text="Your original save is never changed. Edits are written as a new save, and a backup is made first."
                    FontSize="12" Foreground="{DynamicResource HeaderMutedBrush}" TextWrapping="Wrap"/>
         <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto" RowDefinitions="Auto,Auto">
           <TextBlock Text="Save" FontWeight="Bold" Foreground="{DynamicResource HeaderTextBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
@@ -99,7 +98,7 @@
           </StackPanel>
         </TabItem.Header>
         <ScrollViewer x:Name="CharacterScroll" Padding="4,6,6,6" VerticalScrollBarVisibility="Auto">
-          <StackPanel Spacing="8" Margin="6">
+          <StackPanel Spacing="8" Margin="6,6,22,6">
             <TextBlock x:Name="CharacterTitle" Text="Choose a character" FontSize="16" FontWeight="Bold"
                        Foreground="{DynamicResource PrimaryTextBrush}"/>
             <Border Classes="card">
@@ -235,7 +234,7 @@
           </StackPanel>
         </TabItem.Header>
         <ScrollViewer x:Name="FeatsScroll" Padding="4,6,6,6" VerticalScrollBarVisibility="Auto">
-          <StackPanel Spacing="8" Margin="6">
+          <StackPanel Spacing="8" Margin="6,6,22,6">
             <Border Classes="card">
               <DockPanel>
                 <TextBlock DockPanel.Dock="Top" Text="Feats" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource PrimaryTextBrush}"/>
@@ -271,6 +270,64 @@
         </ScrollViewer>
       </TabItem>
 
+      <TabItem x:Name="TagsTab">
+        <TabItem.Header>
+          <StackPanel Classes="tabHeader" Orientation="Horizontal" Spacing="6">
+            <TextBlock Text="Tags" VerticalAlignment="Center"/>
+            <Ellipse x:Name="TagsPendingDot" Width="8" Height="8" Fill="{DynamicResource PendingDotBrush}" IsVisible="False" VerticalAlignment="Center"/>
+          </StackPanel>
+        </TabItem.Header>
+        <DockPanel Margin="6,6,6,0">
+          <Border DockPanel.Dock="Top" x:Name="TagsWarningBanner" Background="{DynamicResource WarnPillBrush}" CornerRadius="8" Padding="10,8" Margin="0,0,0,6">
+            <StackPanel Spacing="2">
+              <TextBlock Text="Warning: changing tags" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource PillTextBrush}"/>
+              <TextBlock x:Name="TagsWarningText" TextWrapping="Wrap" Foreground="{DynamicResource PillTextBrush}"
+                         Text="Tags change how conversations, companions and quests treat a character. Some can break or skip quest content. Tags do not give class features, change looks or complete quests. The editor saves a new copy, so keep your original save. Not every tag has been tried in the game."/>
+            </StackPanel>
+          </Border>
+          <ScrollViewer x:Name="TagsScroll" Padding="4,0,6,6" VerticalScrollBarVisibility="Auto">
+            <!-- Right margin keeps the content clear of the vertical scrollbar, which is drawn over the content. -->
+            <StackPanel Spacing="8" Margin="0,0,22,0">
+              <TextBlock x:Name="TagsCharacterTitle" Text="Choose a character" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource PrimaryTextBrush}"/>
+              <Border Classes="card">
+                <StackPanel Spacing="6">
+                  <TextBlock Text="Tags this character has now" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                  <TextBlock x:Name="TagHint" Classes="secondary" TextWrapping="Wrap"/>
+                  <StackPanel x:Name="TagPanel" Margin="0,0,0,12"/>
+                </StackPanel>
+              </Border>
+              <Border Classes="card">
+                <StackPanel Spacing="6">
+                  <TextBlock Text="Safe tags" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                  <TextBlock Classes="secondary" Text="Safe tags change little beyond the dialogue that reads them."/>
+                  <Grid ColumnDefinitions="*,Auto">
+                    <ComboBox x:Name="SafeTagBox" HorizontalAlignment="Stretch" SelectionChanged="OnTagChoiceChanged"/>
+                    <Button Grid.Column="1" Content="Add tag" Click="OnAddSafeTag" Margin="8,0,0,0"/>
+                  </Grid>
+                  <TextBlock x:Name="SafeTagNote" Classes="secondary" TextWrapping="Wrap"/>
+                </StackPanel>
+              </Border>
+              <Border Classes="card">
+                <StackPanel Spacing="6">
+                  <TextBlock Text="Story tags (can affect quests)" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                  <TextBlock Classes="secondary" Text="Story tags can change quests, companions or dialogue. Saving any story tag change asks you to confirm first."/>
+                  <TextBox x:Name="StoryTagSearchBox" Watermark="Search story tags" TextChanged="OnStoryTagSearchChanged"/>
+                  <Grid ColumnDefinitions="*,Auto">
+                    <ComboBox x:Name="StoryTagBox" HorizontalAlignment="Stretch" SelectionChanged="OnTagChoiceChanged" MaxDropDownHeight="320"/>
+                    <Button Grid.Column="1" Content="Add story tag" Click="OnAddStoryTag" Margin="8,0,0,0"/>
+                  </Grid>
+                  <TextBlock x:Name="StoryTagCountText" Classes="secondary" TextWrapping="Wrap"/>
+                  <Border x:Name="StoryTagWarningBox" IsVisible="False" BorderBrush="{DynamicResource WarnPillBrush}" BorderThickness="2" CornerRadius="6" Padding="8,6">
+                    <TextBlock x:Name="StoryTagWarningText" TextWrapping="Wrap" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                  </Border>
+                  <TextBlock x:Name="TagChoiceNote" IsVisible="False"/>
+                </StackPanel>
+              </Border>
+            </StackPanel>
+          </ScrollViewer>
+        </DockPanel>
+      </TabItem>
+
       <TabItem x:Name="PartyTab">
         <TabItem.Header>
           <StackPanel Classes="tabHeader" Orientation="Horizontal" Spacing="6">
@@ -279,7 +336,7 @@
           </StackPanel>
         </TabItem.Header>
         <ScrollViewer x:Name="PartyScroll" Padding="4,6,6,6" VerticalScrollBarVisibility="Auto">
-          <StackPanel x:Name="PartyPanel" IsEnabled="False" Spacing="8" Margin="6">
+          <StackPanel x:Name="PartyPanel" IsEnabled="False" Spacing="8" Margin="6,6,22,6">
             <Border Classes="card">
               <StackPanel Spacing="6">
                 <TextBlock Text="Party resources" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource PrimaryTextBrush}"/>
@@ -352,7 +409,7 @@
           </StackPanel>
         </TabItem.Header>
         <ScrollViewer x:Name="RepairScroll" Padding="4,6,6,6" VerticalScrollBarVisibility="Auto">
-          <StackPanel x:Name="RepairPanel" Spacing="8" Margin="6">
+          <StackPanel x:Name="RepairPanel" Spacing="8" Margin="6,6,22,6">
             <Border Classes="card">
               <StackPanel Spacing="6">
                 <TextBlock Text="Repair (Beta)" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource PrimaryTextBrush}"/>

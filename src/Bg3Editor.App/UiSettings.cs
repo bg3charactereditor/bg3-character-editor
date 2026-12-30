@@ -17,7 +17,7 @@ public sealed class UiSettings
 
     public static string DefaultPath()
     {
-        string root = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+        string root = Bg3Editor.Core.UserFolders.Get(Environment.SpecialFolder.LocalApplicationData);
         if (string.IsNullOrWhiteSpace(root))
             root = Path.GetTempPath();
         return Path.Combine(root, "BG3 Character Editor", "ui-settings.json");

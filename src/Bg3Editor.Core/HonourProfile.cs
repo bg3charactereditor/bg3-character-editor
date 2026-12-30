@@ -15,10 +15,10 @@ public static class HonourProfile
 
     public static string DefaultPath()
     {
-        string local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+        string local = UserFolders.Get(Environment.SpecialFolder.LocalApplicationData);
         string windows = Path.Combine(local, "Larian Studios", "Baldur's Gate 3", "PlayerProfiles", "Public", "profile8.lsf");
         if (File.Exists(windows)) return windows;
-        string home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+        string home = UserFolders.Get(Environment.SpecialFolder.UserProfile);
         string linux = Path.Combine(home, ".local", "share", "Larian Studios", "Baldur's Gate 3", "PlayerProfiles", "Public", "profile8.lsf");
         if (File.Exists(linux)) return linux;
         string mac = Path.Combine(home, "Documents", "Larian Studios", "Baldur's Gate 3", "PlayerProfiles", "Public", "profile8.lsf");

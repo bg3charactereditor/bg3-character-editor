@@ -320,7 +320,7 @@ public static class ActionResourceCatalog
 
     private static string CachePath(string gameFolder, string stamp)
     {
-        string root = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+        string root = UserFolders.Get(Environment.SpecialFolder.LocalApplicationData);
         if (string.IsNullOrWhiteSpace(root)) root = Path.GetTempPath();
         string folder = Path.Combine(root, "BG3 Character Editor", "item-cache");
         string key = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(gameFolder + "\n" + stamp + "\nresources")));

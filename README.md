@@ -1,11 +1,18 @@
 # Baldur's Gate 3 Character Editor
 
-Version 1.2.0
+Version 1.2.1
 
 A free, open-source offline editor for single-player Baldur's Gate 3 saves on Windows.
 
 Open a save, review the party, and write a **new** save with changes to character stats, inventory, feats, and party settings. The original save is never overwritten, unless you choose **Replace Honour Save** for an Honour Mode save. A backup is made before every save.
 
+
+## Version 1.2.1
+
+- **Fixed: names could show as internal names** when Baldur's Gate 3 is installed, for example Helldusk Boots shown as "MAG Infernal Metal Boots". The editor read the game's English text from the wrong file. Items, feats and action resources are affected.
+- **Fixed: searching the item library by the in-game name**, such as "Helldusk Boots", could find nothing for the same reason.
+- The first time v1.2.1 reads the game files, it rebuilds its saved copy of the item, feat and resource lists, so the corrected names appear.
+- **Fixed: the Inventory tab's equipped and carried items list, and its item counts**, showed internal-style names such as "Potion Healing" or "Camp Body Gale", whether or not the game was installed (v1.2.0 did too). They now show the in-game names, such as "Potion of Healing" and "Gale's Austere Clothes". Items whose in-game name is not known keep the old readable form of their internal name.
 
 ## Version 1.2.0
 

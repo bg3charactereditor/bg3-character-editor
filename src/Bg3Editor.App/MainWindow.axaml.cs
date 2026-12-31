@@ -463,7 +463,7 @@ public partial class MainWindow : Window
         foreach (var stack in member.Stacks)
         {
             var row = new Grid { ColumnDefinitions = new ColumnDefinitions("*,80"), Margin = new Avalonia.Thickness(0, 0, 0, 4) };
-            row.Children.Add(new TextBlock { Text = ItemCatalog.Friendly(stack.Name), VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center });
+            row.Children.Add(new TextBlock { Text = StackDisplayName(stack), Tag = stack, VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center });
             var box = new TextBox
             {
                 Text = (edit?.StackAmounts != null && edit.StackAmounts.TryGetValue(stack.ItemEntity, out var amount) ? amount : stack.Amount).ToString(),
@@ -532,6 +532,7 @@ public partial class MainWindow : Window
                 _catalogLoading = false;
                 _catalog = catalog;
                 CatalogNote.Text = note;
+                RefreshCarriedNames();
                 RefreshItemResults();
                 RefreshResourceNames();
             });
@@ -1580,20 +1581,20 @@ public partial class MainWindow : Window
                     if (item.IsGoldName()) continue;
                     // Real placement decides the label. A Wielded mark only records the last
                     // wearer of an item that is now carried in the bags.
-                    string name = ItemCatalog.Friendly(item.Stats);
+                    string name = CarriedNames().Resolve(item.Template, item.Stats);
                     rows.Add(name + "  ·  " + ItemEquipper.PlacementLabel(blob, entity));
                 }
                 rows.Sort(StringComparer.OrdinalIgnoreCase);
             }
             else
             {
-                rows.AddRange(member.CarriedItems.Select(ItemCatalog.Friendly));
+                rows.AddRange(member.CarriedItems.Select(stats => CarriedNames().Resolve(null, stats)));
             }
         }
         catch
         {
             rows.Clear();
-            rows.AddRange(member.CarriedItems.Select(ItemCatalog.Friendly));
+            rows.AddRange(member.CarriedItems.Select(stats => CarriedNames().Resolve(null, stats)));
         }
 
         _carriedRows = rows;
@@ -1801,6 +1802,56 @@ public partial class MainWindow : Window
         if (!int.TryParse(text, out int value))
             throw new InvalidOperationException(label + " must be a whole number.");
         return value;
+    }
+
+    private CarriedItemNames? _carriedNames;
+    private ItemCatalog? _carriedNamesCatalog;
+
+    /// <summary>Display-only in-game names for items the character already has.</summary>
+    private CarriedItemNames CarriedNames()
+    {
+        if (_carriedNames == null || !ReferenceEquals(_carriedNamesCatalog, _catalog))
+        {
+            _carriedNamesCatalog = _catalog;
+            try { _carriedNames = CarriedItemNames.FromCatalog(_catalog); }
+            catch { _carriedNames = CarriedItemNames.BuiltIn; }
+        }
+        return _carriedNames;
+    }
+
+    /// <summary>Redraws the carried list and "Item counts" names after the item list loads, without touching typed counts.</summary>
+    private void RefreshCarriedNames()
+    {
+        if (_selected != null) ShowCarried(_selected);
+        foreach (var child in StackPanel.Children)
+        {
+            if (child is not Grid row) continue;
+            foreach (var cell in row.Children)
+                if (cell is TextBlock label && label.Tag is InventoryStack stack)
+                    label.Text = StackDisplayName(stack);
+        }
+    }
+
+    /// <summary>In-game name for an "Item counts" row. The row stores the stats name, so the template comes from the item factory.</summary>
+    private string StackDisplayName(InventoryStack stack)
+    {
+        string? template = null;
+        try
+        {
+            if (_loaded?.Globals != null)
+            {
+                foreach (var item in ItemAdder.ReadFactoryItems(_loaded.Globals))
+                {
+                    if (item.EntityId.Equals(stack.ItemEntity, StringComparison.OrdinalIgnoreCase))
+                    {
+                        template = item.Template;
+                        break;
+                    }
+                }
+            }
+        }
+        catch { template = null; }
+        return CarriedNames().Resolve(template, stack.Name);
     }
 
     private static string FriendlyItemName(string stats)

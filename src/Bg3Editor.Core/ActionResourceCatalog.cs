@@ -99,7 +99,7 @@ public static class ActionResourceCatalog
 
     internal static string CacheStamp(string gameFolder)
     {
-        var parts = new List<string> { "resources1" };
+        var parts = new List<string> { "resources2" };
         string data = GameInstall.DataFolder(gameFolder);
         foreach (var pak in PackageOrder(data))
         {
@@ -281,7 +281,10 @@ public static class ActionResourceCatalog
         try
         {
             using var package = new PackageReader().Read(pak);
-            var file = package.Files.FirstOrDefault(f => f.Name.Replace('\\', '/').EndsWith("english.loca", StringComparison.OrdinalIgnoreCase));
+            // English.pak also holds small gender-variant files such as
+            // Localization/English/Gender/Female/english.loca, which can come before the real
+            // Localization/English/english.loca and are empty. Use the real file.
+            var file = FindEnglishLocalization(package.Files);
             if (file == null) return map;
             using var stream = new MemoryStream(ReadFile(file));
             var resource = LocaUtils.Load(stream, LocaFormat.Loca);
@@ -407,5 +410,15 @@ public static class ActionResourceCatalog
     {
         public string Stamp { get; set; } = "";
         public List<GameActionResource> Resources { get; set; } = new();
+    }
+
+    /// <summary>The main English text file in English.pak, not one of the gender-variant files with the same ending.</summary>
+    internal static PackagedFileInfo? FindEnglishLocalization(IEnumerable<PackagedFileInfo> files)
+    {
+        var candidates = files.Where(f => f.Name.Replace('\\', '/').EndsWith("english.loca", StringComparison.OrdinalIgnoreCase)).ToList();
+        var main = candidates.FirstOrDefault(f => f.Name.Replace('\\', '/').Equals("Localization/English/english.loca", StringComparison.OrdinalIgnoreCase));
+        if (main != null) return main;
+        // Older or unusual layouts: the main file is the one directly under Localization/<language>/.
+        return candidates.FirstOrDefault(f => f.Name.Replace('\\', '/').Count(c => c == '/') == 2) ?? candidates.FirstOrDefault();
     }
 }

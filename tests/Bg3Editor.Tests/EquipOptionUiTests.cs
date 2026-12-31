@@ -150,10 +150,11 @@ public class EquipOptionUiTests
     {
         var window = Open("Lae'zel");
         var rows = (List<string>)typeof(MainWindow).GetField("_carriedRows", All)!.GetValue(window)!;
-        string sword = ItemCatalog.Friendly("MAG_Fire_AlwaysDippedInFire_Greatsword");
+        // v1.2.1: the carried list shows in-game names instead of prettified internal names.
+        string sword = "Everburn Blade";
         Assert.Contains(sword + "  ·  carried", rows);
         Assert.DoesNotContain(sword + "  ·  equipped", rows);
-        Assert.Contains(ItemCatalog.Friendly("MAG_Infernal_Plate_Armor") + "  ·  equipped", rows);
+        Assert.Contains("Helldusk Armour" + "  ·  equipped", rows);
         window.Close();
     }
 }

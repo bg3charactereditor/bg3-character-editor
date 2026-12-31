@@ -94,7 +94,7 @@ public class V110EditorFixesUiTests
             string expected = "Baldur's Gate 3 Character Editor v" + v.Major + "." + v.Minor + "." + v.Build;
             Assert.Equal(expected, window.Title);
             Assert.Equal(expected, window.FindControl<TextBlock>("HeaderTitleText")!.Text);
-            Assert.Equal("1.2.0", v.Major + "." + v.Minor + "." + v.Build);
+            Assert.Equal("1.2.1", v.Major + "." + v.Minor + "." + v.Build);
             window.Close();
         });
     }

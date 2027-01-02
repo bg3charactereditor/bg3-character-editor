@@ -56,6 +56,32 @@ public static class OsirisTagStore
             throw new SaveFormatException($"The {tag.DisplayName} tag was still stored, so the save was not kept.");
     }
 
+    /// <summary>
+    /// Background change: puts newId where oldId is in the character's stored list. The list keeps its
+    /// length and place, so nothing else in the save moves. When the character already has newId, oldId
+    /// is removed instead.
+    /// </summary>
+    public static void ReplaceInPlace(NewAgeBlob blob, int entity, string oldId, string newId, string characterName)
+    {
+        var current = Require(blob, entity, characterName);
+        int index = current.FindIndex(id => id.Equals(oldId, StringComparison.OrdinalIgnoreCase));
+        if (index < 0)
+            throw new SaveFormatException($"{characterName} does not have that tag in the story tag list.");
+        if (current.Contains(newId, StringComparer.OrdinalIgnoreCase))
+        {
+            WriteList(blob, entity, current.Where((_, i) => i != index).ToList());
+        }
+        else
+        {
+            int row = blob.OwnerRow(Table, entity);
+            ulong begin = blob.ReadU64(Table, row, 0);
+            blob.WriteData(begin + (ulong)(index * IdLength), LarianGuid.Parse(newId).Bytes);
+        }
+        var after = Read(blob, entity);
+        if (after.Contains(oldId, StringComparer.OrdinalIgnoreCase) || !after.Contains(newId, StringComparer.OrdinalIgnoreCase))
+            throw new SaveFormatException($"{characterName}'s background tag was not stored, so the save was not kept.");
+    }
+
     private static List<string> Require(NewAgeBlob blob, int entity, string characterName)
     {
         if (!TablePresent(blob))

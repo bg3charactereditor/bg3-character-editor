@@ -7,7 +7,7 @@ public class V36ItemFixTests
 {
     private const string Nautiloid = SampleSaves.NautiloidPath;
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Bonus_feats_and_items_in_one_pass_leave_no_unreferenced_bytes()
     {
         Assert.True(File.Exists(Nautiloid));
@@ -22,7 +22,7 @@ public class V36ItemFixTests
         AssertPackedAndPassives(save.Blob, hero);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Bonus_feats_then_a_later_item_pass_keeps_dual_wielder_intact()
     {
         Assert.True(File.Exists(Nautiloid));
@@ -37,7 +37,7 @@ public class V36ItemFixTests
         AssertPackedAndPassives(save.Blob, hero);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Adding_non_stackable_gear_does_not_grow_stack_tables_or_rewrite_owners()
     {
         Assert.True(File.Exists(Nautiloid));
@@ -69,7 +69,7 @@ public class V36ItemFixTests
             AssertAligned(save.Blob, added[i], shoot: "00", health: false, use: "0000000000010000");
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Catalog_filter_keeps_verified_donotuse_templates_and_drops_the_rest()
     {
         Assert.False(ItemCatalogFilter.IsExcluded("0df06118-c4c3-4521-a6f5-f94ead4abb6c", "CONS_Potion_Vitality_DONOTUSE", "Potion of Vitality"));
@@ -85,7 +85,7 @@ public class V36ItemFixTests
         Assert.False(ItemCatalogFilter.IsExcluded("bbbbbbbb-cccc-dddd-eeee-ffffffffffff", "MAG_Ring_Fire", "Ring of Fire"));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Carried_containers_get_their_own_inventory_and_plain_container_items_do_not()
     {
         Assert.True(File.Exists(Nautiloid));

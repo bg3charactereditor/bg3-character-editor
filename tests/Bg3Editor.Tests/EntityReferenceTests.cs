@@ -9,7 +9,7 @@ public class EntityReferenceTests
     private const string FreshSe = "/tmp/shield-compare/fresh/fresh-se-shield.lsv";
     private const string FreshV22 = "/tmp/shield-compare/v22void/fresh-v22-shield-void.lsv";
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void The_fresh_v22_void_save_changed_party_and_viewshed_entity_references()
     {
         if (!File.Exists(FreshOriginal) || !File.Exists(FreshV22)) return;
@@ -22,7 +22,7 @@ public class EntityReferenceTests
             && item.Contains("row 9183", StringComparison.Ordinal));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void A_synthesized_shield_keeps_every_existing_entity_reference()
     {
         if (!File.Exists(FreshOriginal) || !File.Exists(FreshSe)) return;

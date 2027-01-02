@@ -11,7 +11,7 @@ public class V36RepairTests
 {
     private const string Nautiloid = SampleSaves.NautiloidPath;
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Health_check_reads_the_nautiloid_save_without_changing_it()
     {
         Assert.True(File.Exists(Nautiloid));
@@ -26,7 +26,7 @@ public class V36RepairTests
         Assert.Equal(before, SHA256.HashData(File.ReadAllBytes(Nautiloid)));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void LevelCache_cleanup_writes_a_repaired_copy_and_leaves_the_original_alone()
     {
         Assert.True(File.Exists(Nautiloid));
@@ -46,7 +46,7 @@ public class V36RepairTests
         Assert.NotNull(written.Find("Globals.lsf"));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Header_repair_restores_a_damaged_save_name_on_a_new_copy()
     {
         Assert.True(File.Exists(Nautiloid));
@@ -71,7 +71,7 @@ public class V36RepairTests
         Assert.NotEqual("0.0.0.0", repaired["Game Version"]!.GetValue<string>());
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Base_game_modules_stay_and_a_selected_user_mod_can_be_removed()
     {
         Assert.True(File.Exists(Nautiloid));

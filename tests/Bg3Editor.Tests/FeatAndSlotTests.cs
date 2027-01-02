@@ -6,7 +6,7 @@ namespace Bg3Editor.Tests;
 
 public class FeatAndSlotTests
 {
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Forest_v2_lists_known_feats_and_spell_slots()
     {
         var lsv = FindForestV2Save();
@@ -40,7 +40,7 @@ public class FeatAndSlotTests
         }
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Tav_test_and_the_script_extender_pair_have_no_feats_or_spell_slots()
     {
         foreach (var path in new[]
@@ -58,7 +58,7 @@ public class FeatAndSlotTests
         }
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Spell_slot_edit_writes_a_new_save_and_leaves_the_original_alone()
     {
         var lsv = FindForestV2Save();
@@ -98,7 +98,7 @@ public class FeatAndSlotTests
         Assert.Equal(blob.Require(ActionResourceStore.Table).RowCount, ReadBlob(copy).Require(ActionResourceStore.Table).RowCount);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Karlach_feat_add_is_refused_because_she_has_no_empty_feat_choice()
     {
         var lsv = FindForestV2Save();
@@ -127,7 +127,7 @@ public class FeatAndSlotTests
         Assert.False(Directory.Exists(Path.Combine(dir.Path, "story", "Tav__Forest - 3h 19m - Edited 1")));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void A_feat_can_be_written_into_an_empty_feat_choice_on_both_level_up_records()
     {
         var lsv = FindForestV2Save();
@@ -161,7 +161,7 @@ public class FeatAndSlotTests
         ReadBlob(written).VerifyChecksum();
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void A_feat_that_needs_an_extra_choice_is_refused()
     {
         var lsv = FindForestV2Save();
@@ -188,7 +188,7 @@ public class FeatAndSlotTests
         Assert.Contains("extra choice", error.Message);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void A_missing_spell_slot_level_is_refused()
     {
         var lsv = FindForestV2Save();
@@ -216,7 +216,7 @@ public class FeatAndSlotTests
         Assert.Contains("will not add a new slot level", error.Message);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Feat_catalog_reads_names_and_descriptions_from_game_packages()
     {
         using var dir = new TempDir();
@@ -241,7 +241,7 @@ public class FeatAndSlotTests
         Assert.DoesNotContain("11111111-2222-3333-4444-555555555555", FeatNames.Display("11111111-2222-3333-4444-555555555555", catalog));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Alert_pair_shows_the_console_grant_as_a_bonus_feat()
     {
         var before = FindBeforeAlertSave();
@@ -261,7 +261,7 @@ public class FeatAndSlotTests
         AssertNoRawFeatIds(new SaveService().Load(after));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Karlach_can_take_Alert_as_a_bonus_feat_on_the_before_alert_save()
     {
         var lsv = FindBeforeAlertSave();
@@ -302,7 +302,7 @@ public class FeatAndSlotTests
         AssertNoRawFeatIds(new SaveService().Load(written));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Karlach_can_take_Tough_as_a_bonus_feat_and_stored_hit_points_stay_put()
     {
         var lsv = FindBeforeAlertSave();
@@ -334,7 +334,7 @@ public class FeatAndSlotTests
         ReadBlob(written).VerifyGameLayout();
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void A_bonus_feat_that_needs_an_extra_choice_is_refused()
     {
         var lsv = FindBeforeAlertSave();
@@ -361,7 +361,7 @@ public class FeatAndSlotTests
         Assert.DoesNotContain("d215b9ad-9753-4d74-8ff9-24bf1dce53d6", error.Message);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Shadowheart_keeps_her_own_script_passive_when_Alert_is_added_as_a_bonus_feat()
     {
         var lsv = FindBeforeAlertSave();

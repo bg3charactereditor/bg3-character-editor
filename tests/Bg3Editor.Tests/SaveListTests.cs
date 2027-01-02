@@ -6,7 +6,7 @@ namespace Bg3Editor.Tests;
 
 public class SaveListTests
 {
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Save_list_reads_150_saves_from_folder_names_and_headers()
     {
         using var dir = new TempDir();
@@ -50,7 +50,7 @@ public class SaveListTests
         Assert.True(detailWatch.Elapsed < TimeSpan.FromSeconds(10), $"Header list took {detailWatch.Elapsed.TotalSeconds:F2} s.");
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Header_list_item_matches_the_opened_save_summary()
     {
         using var dir = new TempDir();
@@ -67,7 +67,7 @@ public class SaveListTests
         Assert.Null(item.UnsupportedReason);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Header_list_still_refuses_a_save_from_before_patch_8()
     {
         using var dir = new TempDir();
@@ -81,7 +81,7 @@ public class SaveListTests
         Assert.Contains("before Patch 8", error.Message);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Opening_a_save_still_checks_the_package_checksum()
     {
         using var dir = new TempDir();
@@ -102,7 +102,7 @@ public class SaveListTests
             error.Message);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Game_item_catalog_is_reused_from_the_disk_cache()
     {
         string? source = FindSyntheticGame();

@@ -20,6 +20,8 @@ internal static class CommandLine
             {
                 "list" => List(options),
                 "tags" => Tags(options),
+                "skills" => Skills(options),
+                "racial-traits" => RacialTraits(options),
                 "gear-builds" => GearSetsCommandLine.ListBuilds(options),
                 "gear-set" => GearSetsCommandLine.ShowSet(options),
                 "gear-apply" => GearSetsCommandLine.ApplySet(options),
@@ -30,7 +32,7 @@ internal static class CommandLine
                 "stats-dump" => StatsDump(options),
                 "repair-check" => RepairCheck(options),
                 "repair" => Repair(options),
-                _ => Fail("Unknown command. Use list, tags, search, edit, restore-honour, library-capture, stats-dump, repair-check, or repair.")
+                _ => Fail("Unknown command. Use list, skills, tags, racial-traits, search, edit, restore-honour, library-capture, stats-dump, repair-check, or repair.")
             };
         }
         catch (Exception ex)
@@ -67,6 +69,7 @@ internal static class CommandLine
             Console.WriteLine("  Race: " + Blank(character.Race));
             Console.WriteLine("  Class: " + Blank(character.ClassName));
             Console.WriteLine("  Subclass: " + Blank(character.Subclass));
+            Console.WriteLine("  Background: " + FormatBackground(character, Optional(options, "game") ?? GameInstall.Find()));
             Console.WriteLine("  Level: " + character.Level);
             Console.WriteLine("  Level the game should offer: " + character.EntitledLevel);
             Console.WriteLine("  Experience: " + character.Experience);
@@ -75,6 +78,7 @@ internal static class CommandLine
             Console.WriteLine($"  Final: Strength {scores.Strength}, Dexterity {scores.Dexterity}, Constitution {scores.Constitution}, Intelligence {scores.Intelligence}, Wisdom {scores.Wisdom}, Charisma {scores.Charisma}");
             Console.WriteLine($"  Base: Strength {bases.Strength}, Dexterity {bases.Dexterity}, Constitution {bases.Constitution}, Intelligence {bases.Intelligence}, Wisdom {bases.Wisdom}, Charisma {bases.Charisma}");
             Console.WriteLine($"  Bonuses: Strength {character.AbilityBonuses[0]}, Dexterity {character.AbilityBonuses[1]}, Constitution {character.AbilityBonuses[2]}, Intelligence {character.AbilityBonuses[3]}, Wisdom {character.AbilityBonuses[4]}, Charisma {character.AbilityBonuses[5]}");
+            Console.WriteLine("  Level history: " + FormatLevelHistory(loaded, character, catalog));
             Console.WriteLine("  Feats: " + FormatFeats(character, catalog));
             Console.WriteLine("  Bonus feats: " + FormatBonusFeats(character, catalog));
             Console.WriteLine("  Known spells: " + FormatSpells(character));
@@ -83,6 +87,15 @@ internal static class CommandLine
             Console.WriteLine("  Resources: " + FormatResources(character, catalog));
         }
         return 0;
+    }
+
+    private static string FormatBackground(PartyMember character, string? game)
+    {
+        var list = BackgroundCatalog.Load(game);
+        var info = BackgroundCatalog.Find(character.BackgroundId, list);
+        string text = info == null ? (character.BackgroundId.Length == 0 ? "(none)" : character.BackgroundId) : $"{info.DisplayName} ({info.SkillText})";
+        string? blocked = BackgroundCatalog.BlockReason(character.BackgroundRole, character.DisplayName);
+        return blocked == null ? text : text + " - cannot be changed";
     }
 
     private static GameFeatCatalog? TryCatalog(Dictionary<string, List<string>> options)
@@ -95,6 +108,18 @@ internal static class CommandLine
             try { return GameFeatCatalog.ReadActionResources(game); }
             catch { return null; }
         }
+    }
+
+    private static string FormatLevelHistory(LoadedSave loaded, PartyMember character, GameFeatCatalog? catalog)
+    {
+        if (loaded.CharacterData == null) return "(not read)";
+        try
+        {
+            var entries = LevelUpRecords.Read(loaded.CharacterData, character.EntityIndex);
+            if (entries.Count == 0) return "(none)";
+            return string.Join(Environment.NewLine + "    ", new[] { "" }.Concat(entries.Select(e => LevelUpRecords.Describe(e, catalog))));
+        }
+        catch (SaveFormatException ex) { return "(" + ex.Message + ")"; }
     }
 
     private static string FormatFeats(PartyMember character, GameFeatCatalog? catalog)
@@ -116,6 +141,75 @@ internal static class CommandLine
         if (!string.IsNullOrWhiteSpace(character.SpellNote)) return character.SpellNote;
         if (character.KnownSpells.Count == 0) return "(none)";
         return string.Join(", ", character.KnownSpells.Select(spell => spell.Name + (spell.Prepared ? " (prepared)" : "")));
+    }
+
+    private static int Skills(Dictionary<string, List<string>> options)
+    {
+        var loaded = new SaveService().Load(Required(options, "save"));
+        string? name = Optional(options, "character");
+        var characters = loaded.Characters.Where(c => name == null
+            || c.DisplayName.Equals(name, StringComparison.OrdinalIgnoreCase)
+            || c.EntityId.Equals(name, StringComparison.OrdinalIgnoreCase)).ToList();
+        if (characters.Count == 0) return Fail("No character with that name is in this save.");
+        foreach (var character in characters)
+        {
+            var sheet = character.Skills;
+            Console.WriteLine($"{character.DisplayName} ({character.EntityId})");
+            if (sheet == null) { Console.WriteLine("  Skills could not be read."); continue; }
+            if (sheet.BackgroundName.Length > 0) Console.WriteLine($"  Background: {sheet.BackgroundName}");
+            if (sheet.RaceName.Length > 0) Console.WriteLine($"  Race skills from: {sheet.RaceName}");
+            foreach (var row in sheet.Rows)
+            {
+                string status = row.Status.Length == 0 ? "-" : row.Status;
+                Console.WriteLine($"  {row.Name,-16} {row.Ability,-12} {status,-10} {string.Join("; ", row.Sources)}");
+            }
+            if (sheet.Choices.Count > 0)
+            {
+                Console.WriteLine("  Picks that can be changed (--set-skill <pick>=<skill>):");
+                foreach (var choice in sheet.Choices)
+                {
+                    var options2 = SkillProficiencyService.Options(sheet, choice.Key).Where(s => s != choice.Skill).Select(SkillNames.Name);
+                    Console.WriteLine($"    {choice.Key,-10} {SkillProficiencyService.ChoiceLabel(choice)}: {SkillNames.Name(choice.Skill)}  (could be: {string.Join(", ", options2)})");
+                }
+            }
+            if (sheet.Note.Length > 0) Console.WriteLine("  " + sheet.Note);
+        }
+        return 0;
+    }
+
+    private static int RacialTraits(Dictionary<string, List<string>> options)
+    {
+        var catalog = TryCatalog(options);
+        PartyMember? member = null;
+        if (Optional(options, "save") is string save)
+        {
+            var loaded = new SaveService().Load(save);
+            string name = Required(options, "character");
+            member = loaded.Characters.FirstOrDefault(c => c.DisplayName.Equals(name, StringComparison.OrdinalIgnoreCase))
+                ?? throw new SaveFormatException("No character named " + name + " in that save.");
+            Console.WriteLine(member.DisplayName + ": " + SaveService.RaceOf(member).Display);
+        }
+        foreach (var group in RacialTraitCatalog.GroupOrder)
+        {
+            var traits = RacialTraitCatalog.All.Where(t => t.Group == group).ToList();
+            if (traits.Count == 0) continue;
+            Console.WriteLine(group + ":");
+            foreach (var trait in traits)
+            {
+                string name = RacialTraitCatalog.DisplayName(trait, catalog);
+                string status;
+                if (!trait.CanAdd) status = "cannot be added (" + (trait.Kind == RacialTraitKind.Spell ? "racial spell" : "not a passive") + ")";
+                else if (member == null) status = "can be added";
+                else
+                {
+                    var (refuse, _) = RacialTraitCatalog.Check(trait, member.DisplayName, SaveService.RaceOf(member), member.ScriptPassives, Array.Empty<string>(), catalog);
+                    status = refuse.Length == 0 ? "can be added" : "not available: " + refuse;
+                }
+                Console.WriteLine($"  {name}{(trait.Id.Length > 0 && trait.Kind == RacialTraitKind.Passive ? " (" + trait.Id + ")" : "")} - {trait.GivenTo}. {trait.Description} [{status}]");
+            }
+        }
+        Console.WriteLine("Racial spells and features that are not passives are listed for reference; the editor does not write them.");
+        return 0;
     }
 
     private static int Tags(Dictionary<string, List<string>> options)
@@ -195,12 +289,15 @@ internal static class CommandLine
             && !options.ContainsKey("experience") && !options.ContainsKey("level")
             && !options.ContainsKey("abilities") && !options.ContainsKey("base-abilities")
             && !options.ContainsKey("add") && !options.ContainsKey("remove-starting-items")
-            && !options.ContainsKey("add-feat") && !options.ContainsKey("add-bonus-feat")
+            && !options.ContainsKey("add-feat") && !options.ContainsKey("add-bonus-feat") && !options.ContainsKey("level-up")
             && !options.ContainsKey("set-slot") && !options.ContainsKey("gold")
             && !options.ContainsKey("approval") && !options.ContainsKey("party-gold")
+            && !options.ContainsKey("background")
             && !options.ContainsKey("add-passive") && !options.ContainsKey("remove-passive")
+            && !options.ContainsKey("add-racial-trait") && !options.ContainsKey("remove-racial-trait")
             && !options.ContainsKey("add-tag") && !options.ContainsKey("remove-tag")
-            && !options.ContainsKey("add-spell") && !options.ContainsKey("remove-spell");
+            && !options.ContainsKey("add-spell") && !options.ContainsKey("remove-spell")
+            && !options.ContainsKey("set-skill");
         var targets = string.IsNullOrWhiteSpace(characterName)
             ? loaded.Characters.Where(c => c.InParty).ToList()
             : loaded.Characters.Where(c => c.DisplayName.Equals(characterName, StringComparison.OrdinalIgnoreCase) || c.EntityId.Equals(characterName, StringComparison.OrdinalIgnoreCase)).ToList();
@@ -255,6 +352,16 @@ internal static class CommandLine
         }
         if (options.TryGetValue("difficulty", out var difficultyValues))
             request.Difficulty = difficultyValues[0];
+        if (options.TryGetValue("set-skill", out var skillValues))
+        {
+            foreach (var value in skillValues)
+            {
+                int eq = value.IndexOf('=');
+                if (eq <= 0 || eq == value.Length - 1)
+                    return Fail("Use --set-skill <pick>=<skill>, for example --set-skill L1:P0:0=History. The skills command lists each pick.");
+                edit.SkillChanges.Add(new SkillChange(value[..eq].Trim(), SkillNames.Parse(value[(eq + 1)..])));
+            }
+        }
         if (options.TryGetValue("experience", out var experienceValues))
         {
             if (!int.TryParse(experienceValues[0], out int experience))
@@ -318,6 +425,12 @@ internal static class CommandLine
         if (options.TryGetValue("add-bonus-feat", out var bonusAdds))
             edit.AddedBonusFeats = bonusAdds.ToList();
 
+        if (options.TryGetValue("level-up", out var levelUps))
+        {
+            var levelCatalog = TryCatalog(options);
+            edit.LevelUps = levelUps.Select(text => LevelUpRules.ParsePick(text, levelCatalog)).ToList();
+        }
+
         if (options.TryGetValue("add-spell", out var spellAdds))
             edit.AddedSpells = spellAdds.ToList();
         if (options.TryGetValue("remove-spell", out var spellRemoves))
@@ -326,6 +439,33 @@ internal static class CommandLine
             edit.AddedPassives = passiveAdds.ToList();
         if (options.TryGetValue("remove-passive", out var passiveRemoves))
             edit.RemovedPassives = passiveRemoves.ToList();
+        if (options.TryGetValue("add-racial-trait", out var racialAdds))
+        {
+            foreach (var text in racialAdds)
+            {
+                var trait = RacialTraitCatalog.FindPassive(text);
+                if (trait == null)
+                {
+                    var other = RacialTraitCatalog.FindAny(text);
+                    return Fail(other != null ? other.Name + ": " + other.RefuseReason : text + " is not a racial trait the editor knows. Use racial-traits to list them.");
+                }
+                edit.AddedPassives.Add(trait.Id);
+            }
+        }
+        if (options.TryGetValue("remove-racial-trait", out var racialRemoves))
+            edit.RemovedPassives.AddRange(racialRemoves.Select(text => RacialTraitCatalog.FindPassive(text)?.Id ?? text));
+        edit.ConfirmRacialTraits = options.ContainsKey("confirm-racial-traits");
+        if (edit.AddedPassives.Any(p => RacialTraitCatalog.FindPassive(p) != null))
+        {
+            if (targets.Count != 1)
+                return Fail("Racial traits are added to one character at a time. Use --character.");
+            var racialWarnings = SaveService.CheckRacialTraits(targets[0], edit.AddedPassives, edit.RemovedPassives, TryCatalog(options));
+            Console.WriteLine("Racial traits for " + targets[0].DisplayName + " (" + SaveService.RaceOf(targets[0]).Display + "):");
+            foreach (var warning in racialWarnings)
+                Console.WriteLine("  " + warning);
+            if (!edit.ConfirmRacialTraits)
+                return Fail("Nothing was saved. Add --confirm-racial-traits to save these racial traits.");
+        }
         if (options.TryGetValue("add-tag", out var tagAdds))
             edit.AddedTags = tagAdds.ToList();
         if (options.TryGetValue("remove-tag", out var tagRemoves))
@@ -339,6 +479,26 @@ internal static class CommandLine
                 Console.WriteLine("  Warning: " + warning);
             if (!edit.ConfirmStoryTags)
                 return Fail("Nothing was saved. Add --confirm-story-tags to save these story tag changes anyway.");
+        }
+        if (options.TryGetValue("background", out var backgroundValues))
+        {
+            edit.NewBackground = backgroundValues[0];
+            edit.ConfirmBackgroundChange = options.ContainsKey("confirm-background");
+            if (string.IsNullOrWhiteSpace(characterName) || targets.Count != 1)
+                return Fail("--background needs --character <name> for one character.");
+            var member = targets[0];
+            if (!edit.ConfirmBackgroundChange)
+            {
+                try
+                {
+                    var (from, to) = BackgroundChanger.Resolve(member, edit, request.GameFolder);
+                    Console.WriteLine($"Background change for {member.DisplayName}: {from.DisplayName} to {to.DisplayName}");
+                    foreach (var warning in BackgroundCatalog.Warnings(member.DisplayName, member.BackgroundRole, from, to).Concat(SaveService.BackgroundSkillNotes(member, edit)))
+                        Console.WriteLine("  Warning: " + warning);
+                }
+                catch (SaveFormatException ex) { return Fail(ex.Message); }
+                return Fail("Nothing was saved. Add --confirm-background to save this background change anyway.");
+            }
         }
         if (options.TryGetValue("playtime", out var playtimeValues))
         {
@@ -356,10 +516,10 @@ internal static class CommandLine
                 edit.ResourceEdits.Add(ParseSlot(slot));
         }
 
-        if (edit.Abilities == null && edit.BaseAbilities == null && edit.Experience == null && edit.Level == null && edit.Gold == null && edit.Approval == null && (edit.AddedItems == null || edit.AddedItems.Count == 0) && !edit.RemoveStartingItems && edit.AddedFeats.Count == 0 && edit.AddedBonusFeats.Count == 0 && edit.AddedPassives.Count == 0 && edit.RemovedPassives.Count == 0 && edit.AddedTags.Count == 0 && edit.RemovedTags.Count == 0 && edit.AddedSpells.Count == 0 && edit.RemovedSpells.Count == 0 && edit.ResourceEdits.Count == 0 && request.Inspiration == null && request.Tadpoles == null && request.HonourRuleset == null && string.IsNullOrWhiteSpace(request.Difficulty) && request.PlayHours == null && !request.SyncHeader)
-            return Fail("Nothing to change. Use --level, --experience, --abilities, --base-abilities, --gold, --party-gold, --approval, --inspiration, --tadpoles, --honour-ruleset, --difficulty, --playtime, --repair-header, --add, --add-feat, --add-bonus-feat, --add-passive, --remove-passive, --add-tag, --remove-tag, --add-spell, --remove-spell, --set-slot, or --remove-starting-items.");
+        if (edit.Abilities == null && edit.BaseAbilities == null && edit.Experience == null && edit.Level == null && edit.Gold == null && edit.Approval == null && (edit.AddedItems == null || edit.AddedItems.Count == 0) && !edit.RemoveStartingItems && edit.AddedFeats.Count == 0 && edit.AddedBonusFeats.Count == 0 && edit.AddedPassives.Count == 0 && edit.RemovedPassives.Count == 0 && edit.AddedTags.Count == 0 && edit.RemovedTags.Count == 0 && edit.AddedSpells.Count == 0 && edit.RemovedSpells.Count == 0 && edit.ResourceEdits.Count == 0 && edit.LevelUps.Count == 0 && edit.NewBackground == null && edit.SkillChanges.Count == 0 && request.Inspiration == null && request.Tadpoles == null && request.HonourRuleset == null && string.IsNullOrWhiteSpace(request.Difficulty) && request.PlayHours == null && !request.SyncHeader)
+            return Fail("Nothing to change. Use --level, --experience, --abilities, --base-abilities, --gold, --party-gold, --approval, --inspiration, --tadpoles, --honour-ruleset, --difficulty, --playtime, --repair-header, --add, --add-feat, --add-bonus-feat, --add-passive, --remove-passive, --add-tag, --remove-tag, --add-spell, --remove-spell, --set-slot, --set-skill, --background, --level-up, or --remove-starting-items.");
 
-        if (!partyOnly || edit.Gold != null || edit.Approval != null || edit.Experience != null || edit.AddedPassives.Count > 0 || edit.RemovedPassives.Count > 0 || edit.AddedTags.Count > 0 || edit.RemovedTags.Count > 0 || edit.AddedSpells.Count > 0 || edit.RemovedSpells.Count > 0)
+        if (!partyOnly || edit.NewBackground != null || edit.Gold != null || edit.Approval != null || edit.Experience != null || edit.AddedPassives.Count > 0 || edit.RemovedPassives.Count > 0 || edit.AddedTags.Count > 0 || edit.RemovedTags.Count > 0 || edit.AddedSpells.Count > 0 || edit.RemovedSpells.Count > 0)
             request.Characters.Add(edit);
         request.NewSaveName = Optional(options, "name");
         var result = service.Export(loaded.SourcePath, request, Optional(options, "backup-folder"), Optional(options, "story-folder"));
@@ -370,6 +530,8 @@ internal static class CommandLine
         Console.WriteLine("New save: " + written);
         if (result.ItemsRequested > 0)
             Console.WriteLine($"Items added: {result.ItemsAdded} of {result.ItemsRequested}.");
+        foreach (var line in result.BackgroundReport)
+            Console.WriteLine("Background: " + line);
         if (result.SkippedItems.Count > 0)
         {
             Console.WriteLine(RefusedItems.Summary(result));
@@ -396,15 +558,25 @@ internal static class CommandLine
         Console.WriteLine("Bonus feats: " + FormatBonusFeats(again, featCatalog));
         Console.WriteLine("Known spells: " + FormatSpells(again));
         Console.WriteLine("Script passives: " + FormatPassives(again));
+        Console.WriteLine("Background now: " + FormatBackground(again, request.GameFolder));
         Console.WriteLine("Story tags: " + FormatTags(again, TagNames(options)));
         Console.WriteLine("Resources: " + FormatResources(again, featCatalog));
         Console.WriteLine("Carried items: " + string.Join(", ", again.CarriedItems));
         if (edit.ResourceEdits.Count > 0)
             Console.WriteLine("The game may restore a maximum from the character's class when the save loads. The stored counts were written and read back.");
+        if (edit.LevelUps.Count > 0)
+        {
+            Console.WriteLine("Level history now:");
+            foreach (var entry in LevelUpRecords.Read(editedSave.CharacterData!, again.EntityIndex))
+                Console.WriteLine("  " + LevelUpRecords.Describe(entry, featCatalog));
+            Console.WriteLine("The level-ups were written the way the game stores a finished level-up (experimental). The game rebuilds hit points, the spellbook, passives and class resources from them when the save loads; prepare spells and check the character sheet in game.");
+        }
         if (edit.AddedFeats.Count > 0)
             Console.WriteLine("The feat was written on both level-up records. Whether the game grants the feat's passives on load still needs an in-game check.");
         if (edit.AddedTags.Count > 0 || edit.RemovedTags.Count > 0)
             Console.WriteLine("The tag list was written the way the game stores a story script tag. Whether the game keeps it on load still needs an in-game check.");
+        if (edit.AddedPassives.Any(p => RacialTraitCatalog.FindPassive(p) != null))
+            Console.WriteLine("The racial traits were written to the script passive list, the same way the game stores a console-granted passive. The character's race and looks were not changed.");
         if (edit.AddedBonusFeats.Count > 0)
             Console.WriteLine("The bonus feat's passive names were written to the script passive list, matching the Alert grant. Whether the game shows the feat on load still needs an in-game check.");
         return 0;
@@ -459,6 +631,8 @@ internal static class CommandLine
                 || name.Equals("force-library", StringComparison.OrdinalIgnoreCase)
                 || name.Equals("repair-header", StringComparison.OrdinalIgnoreCase)
                 || name.Equals("confirm-story-tags", StringComparison.OrdinalIgnoreCase)
+                || name.Equals("confirm-background", StringComparison.OrdinalIgnoreCase)
+                || name.Equals("confirm-racial-traits", StringComparison.OrdinalIgnoreCase)
                 || name.Equals("header", StringComparison.OrdinalIgnoreCase)
                 || name.Equals("clear-level-cache", StringComparison.OrdinalIgnoreCase)
                 || name.Equals("include-consumables", StringComparison.OrdinalIgnoreCase)
@@ -710,22 +884,28 @@ internal static class CommandLine
         Console.WriteLine("BG3 Character Editor");
         Console.WriteLine("  list --save <save.lsv> [--game <folder>]");
         Console.WriteLine("  search --save <save.lsv> --query <name> [--game <folder>]");
+        Console.WriteLine("  skills --save <save.lsv> [--character <name>]   shows skill proficiencies and Expertise with where each comes from, and the picks that can be changed");
+        Console.WriteLine("  racial-traits [--save <save.lsv> --character <name>] [--game <folder>]   lists racial traits by race; with a save, shows which ones that character can get");
         Console.WriteLine("  tags [--search <text>]   lists the tags the editor can add: safe tags, then story tags that can affect quests");
-        Console.WriteLine("  edit --save <save.lsv> --character <name> [--level 12] [--experience 100000] [--abilities 20,20,20,20,20,20] [--base-abilities 20,20,20,20,20,20] [--gold 500] [--party-gold 500] [--approval 40] [--inspiration 2] [--tadpoles 1] [--honour-ruleset on] [--difficulty Balanced] [--playtime 4:52] [--repair-header] [--add <stats-or-guid>:<quantity>] [--add-feat <name>] [--add-bonus-feat <name>] [--add-passive <name>] [--remove-passive <name>] [--add-tag Faithwarden] [--remove-tag Faithwarden] [--confirm-story-tags] [--name <new save name>] [--story-folder <folder>] [--backup-folder <folder>] [--add-spell <name>] [--remove-spell <name>] [--set-slot SpellSlot:1:current=3,max=4] [--remove-starting-items] [--force-library] [--game <folder>]");
+        Console.WriteLine("  edit --save <save.lsv> --character <name> [--level 12] [--experience 100000] [--abilities 20,20,20,20,20,20] [--base-abilities 20,20,20,20,20,20] [--gold 500] [--party-gold 500] [--approval 40] [--inspiration 2] [--tadpoles 1] [--honour-ruleset on] [--difficulty Balanced] [--playtime 4:52] [--repair-header] [--add <stats-or-guid>:<quantity>] [--add-feat <name>] [--add-bonus-feat <name>] [--add-passive <name>] [--remove-passive <name>] [--add-racial-trait <name>] [--remove-racial-trait <name>] [--confirm-racial-traits] [--add-tag Faithwarden] [--remove-tag Faithwarden] [--confirm-story-tags] [--background Sage --confirm-background] [--name <new save name>] [--story-folder <folder>] [--backup-folder <folder>] [--add-spell <name>] [--remove-spell <name>] [--set-slot SpellSlot:1:current=3,max=4] [--set-skill L1:P0:0=History] [--level-up <Class>[:<Subclass>][:<Feat>][:<Spell>+<Spell>]] [--remove-starting-items] [--force-library] [--game <folder>]");
         Console.WriteLine("  restore-honour --save <save.lsv> [--profile <profile8.lsf>]");
         Console.WriteLine("  library-capture --before <save.lsv> --after <save.lsv> --out <library.json>");
         Console.WriteLine("  stats-dump --game <folder> --out <file>");
         Console.WriteLine("  repair-check --save <save.lsv>");
         Console.WriteLine("  repair --save <save.lsv> [--header] [--playtime 4:52] [--clear-level-cache] [--remove-mod <name-or-uuid>]");
         Console.WriteLine("  --level sets the level the game should offer. The current level stays as it is, and the game should offer the level-ups when the save loads.");
+        Console.WriteLine("  --level-up (experimental) takes one level the way the game's level-up screen would, and can be given once per level, in order. Example: --level-up Barbarian --level-up Barbarian:Berserker --level-up Barbarian::\"Great Weapon Master\". Spell and fighting style picks go in the fourth part, joined with +: --level-up \"Wizard:Evocation::Burning Hands+Chromatic Orb\" (Wizard 2 with Evocation School and two spells) or --level-up Fighter:::Duelling (start Fighter as a new class). A level the editor cannot write yet is refused with the reason, and that level is chosen in the game. Spells are prepared in the game. The new level cannot go above the offered level; use --level to raise that in the same edit.");
         Console.WriteLine("  --experience sets the experience total. Changing experience alone does not make the game offer a level-up.");
         Console.WriteLine("  gear-builds [--search <text>] lists the build gear sets. gear-set --build <id> --stage early|mid|late [--slot-choice slot=item] shows one set. gear-apply --save <save.lsv> --character <name> --build <id> --stage <stage> [--slot-choice slot=item] [--include-consumables] [--include-owned] [--equip [--confirm-proficiency]] [--set-scores] [--confirm-lower-scores] [--raise-level] [--name <new save name>] [--story-folder <folder>] [--backup-folder <folder>] writes a new save with the set added. --equip also puts the set on (\"Equip it for me\"): items that replace worn gear move the worn gear into the same character's bags, and items with an extra spell slot or other long-rest charge stay in the bags to equip in game.");
         Console.WriteLine("  --abilities sets the final scores the character sheet shows. --base-abilities sets the scores before racial and background bonuses.");
         Console.WriteLine("  --gold sets the chosen character's gold, adding a gold stack when that character has none. --party-gold sets the party total by changing the chosen character. --approval sets companion approval from -50 to 100. --inspiration sets party Inspiration from 0 to 4. --tadpoles sets unspent Illithid Tadpoles. --honour-ruleset on or off switches the Honour Ruleset. --difficulty Balanced or Tactician switches the verified difficulty ruleset.");
+        Console.WriteLine("  --background changes a custom or origin character's background (for example --background Sage) together with its skills, story tag and Inspiration goals. It needs --confirm-background. The Dark Urge and the Haunted One background cannot be changed.");
         Console.WriteLine("  restore-honour removes this save's session from profile8.lsf when that file lists the session under DisabledSingleSaveSessions. A backup of profile8.lsf is made first.");
         Console.WriteLine("  --add-feat adds a feat into an empty feat choice already recorded in the save. --add-bonus-feat adds a passive feat the way the game stores a console grant. --set-slot changes a stored spell slot, pact slot, or class resource.");
         Console.WriteLine("  list prints known spells and script passives by readable names. --add-spell and --remove-spell are refused, because the spell side records are not fully verified. --add-passive and --remove-passive change a script passive already stored in the save. Story buffs that need a status, tag, or ability change are refused.");
+        Console.WriteLine("  --add-racial-trait gives a racial passive (such as Superior Darkvision or Dwarven Resilience) without changing race or looks, the same way the game stores a console-granted passive. It needs --confirm-racial-traits after reading the warnings. Racial spells and racial skill, speed or hit-point bonuses are refused. --remove-racial-trait removes one the editor or console added; a trait from the character's own race cannot be removed.");
         Console.WriteLine("  --playtime 4:52 sets playtime in hours and minutes. --repair-header copies the game version, level, and difficulty from the save header into the save summary when those labels differ.");
+        Console.WriteLine("  --set-skill changes one recorded skill or Expertise pick to another skill from the same list the game offered. The number of picks never changes. Skills from background, race and class features are re-added by the game and cannot be removed.");
         Console.WriteLine("  Feat names are the names shown in the game, such as Alert or Great Weapon Master.");
         Console.WriteLine("  Resource names are the names shown in the game, such as Channel Divinity or Rage Charge.");
         Console.WriteLine("The original save is never changed. A backup is made first, and the result is a new Edited save.");

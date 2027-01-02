@@ -5,7 +5,7 @@ namespace Bg3Editor.Tests;
 
 public class ContainerCatalogTests
 {
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Root_templates_inherit_container_flags_from_their_parent()
     {
         using var dir = new TempDir();

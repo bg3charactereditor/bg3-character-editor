@@ -90,7 +90,7 @@ public class HonourBackupTests
                 .OrderBy(d => Path.GetFileName(d), StringComparer.Ordinal).ToArray()
             : Array.Empty<string>();
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void RealSample_IsBackedUpByteForByte_WithProfile_AndOriginalUnchanged()
     {
         Assert.True(File.Exists(SampleLsv), "sample missing");
@@ -114,7 +114,7 @@ public class HonourBackupTests
         AssertUnchanged(before, env.Profile);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void UnchangedRun_IsSkipped_AndNoNewFolderIsMade()
     {
         using var env = new Env();
@@ -127,7 +127,7 @@ public class HonourBackupTests
         Assert.Equal(first, DatedFolders(env.Backups));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void ChangedRun_GetsANewDatedBackup_AndTheOlderOneIsKept()
     {
         using var env = new Env();
@@ -145,7 +145,7 @@ public class HonourBackupTests
         Assert.Equal(oldHash, Hash(Path.Combine(old, SampleId + "__HonourMode", "HonourMode.lsv")));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void DamagedLatestBackup_IsNotTrusted_AndIsNotOverwritten()
     {
         using var env = new Env();
@@ -160,7 +160,7 @@ public class HonourBackupTests
         Assert.Equal("damaged", File.ReadAllText(Path.Combine(first, SampleId + "__HonourMode", "HonourMode.lsv")));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void NormalSave_AndEditedCopy_AreNotTreatedAsHonourRuns()
     {
         using var env = new Env();
@@ -180,7 +180,7 @@ public class HonourBackupTests
         Assert.Empty(DatedFolders(env.Backups));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void MissingSavesFolder_IsReported_WithoutCreatingAnything()
     {
         using var env = new Env();
@@ -190,7 +190,7 @@ public class HonourBackupTests
         Assert.False(Directory.Exists(env.Backups));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void SeveralRuns_AreAllBackedUp_AndLaterOnlyTheChangedOne()
     {
         using var env = new Env();
@@ -220,7 +220,7 @@ public class HonourBackupTests
         Assert.True(Directory.Exists(a));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void FolderWhoseSessionIdDoesNotMatch_IsNotBackedUp()
     {
         using var env = new Env();
@@ -230,7 +230,7 @@ public class HonourBackupTests
         Assert.Empty(DatedFolders(env.Backups));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void SaveChangedDuringCopy_IsRetried_AndNeverKeptAsAFinishedBackup()
     {
         using var env = new Env();
@@ -250,7 +250,7 @@ public class HonourBackupTests
         Assert.True(Directory.Exists(run));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void SaveChangedOnceDuringCopy_SucceedsOnRetry()
     {
         using var env = new Env();
@@ -266,7 +266,7 @@ public class HonourBackupTests
         Assert.Single(DatedFolders(env.Backups));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void ReadOnlyFiles_AreCopied_AndLeftReadOnly()
     {
         using var env = new Env();
@@ -287,7 +287,7 @@ public class HonourBackupTests
         }
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void UnreadableSave_IsReported_AndDoesNotThrow()
     {
         if (Environment.UserName == "root") return;
@@ -308,7 +308,7 @@ public class HonourBackupTests
         }
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void BackupFolderNotWritable_IsReported_AndDoesNotThrow()
     {
         if (Environment.UserName == "root") return;
@@ -329,7 +329,7 @@ public class HonourBackupTests
         }
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void MissingProfile_StillBacksUpTheSave()
     {
         using var env = new Env();
@@ -341,7 +341,7 @@ public class HonourBackupTests
         Assert.False(File.Exists(Path.Combine(DatedFolders(env.Backups)[0], "profile8.lsf")));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void OriginalCanStillBeOpenedForReadingAndWriting_AfterBackup()
     {
         using var env = new Env();
@@ -354,7 +354,7 @@ public class HonourBackupTests
         Assert.NotNull(loaded);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void BackupRoot_AvoidsOneDrive()
     {
         string root = HonourSaveBackup.DefaultBackupRoot();
@@ -363,7 +363,7 @@ public class HonourBackupTests
         Assert.True(HonourSaveBackup.IsOneDrivePath(Path.Combine(Path.GetTempPath(), "OneDrive", "Documents")));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void DiskSpacePerBackup_IsAboutTheSaveSize()
     {
         using var env = new Env();
@@ -373,7 +373,7 @@ public class HonourBackupTests
         Assert.InRange(bytes, new FileInfo(SampleLsv).Length, new FileInfo(SampleLsv).Length + 200_000);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void FullDisk_IsReported_AndNoPartialBackupIsKept()
     {
         string small = Environment.GetEnvironmentVariable("BG3_TEST_SMALL_DISK") ?? "";
@@ -387,7 +387,7 @@ public class HonourBackupTests
         Assert.False(Directory.Exists(root) && Directory.GetFileSystemEntries(root).Length > 0);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void SaveOpenForWritingByAnotherHandle_CanStillBeBackedUp()
     {
         using var env = new Env();

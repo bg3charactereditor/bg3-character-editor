@@ -119,6 +119,33 @@
                 <TextBlock x:Name="LevelHint" Classes="secondary"/>
               </StackPanel>
             </Border>
+            <Border Classes="card" x:Name="BackgroundCard">
+              <StackPanel Spacing="6">
+                <TextBlock Text="Background" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource PrimaryTextBrush}"
+                           ToolTip.Tip="The background gives two skill proficiencies, a story tag that dialogue checks, and the Inspiration goals that award Inspiration."/>
+                <TextBlock x:Name="BackgroundCurrentText" TextWrapping="Wrap" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <TextBlock Text="Change to" VerticalAlignment="Center" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                  <ComboBox x:Name="BackgroundBox" Width="240"/>
+                </StackPanel>
+                <TextBlock x:Name="BackgroundHint" Classes="secondary" TextWrapping="Wrap"/>
+              </StackPanel>
+            </Border>
+            <Border Classes="card">
+              <StackPanel Spacing="6">
+                <TextBlock Text="Level-up choices (experimental)" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource PrimaryTextBrush}"
+                           ToolTip.Tip="Take a level in the editor instead of the game's level-up screen. Only levels without spell, fighting style, metamagic, invocation, expertise or ability picks can be taken here."/>
+                <TextBlock x:Name="LevelUpHint" Classes="secondary" TextWrapping="Wrap"/>
+                <TextBlock Text="Level history" FontWeight="Bold" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                <StackPanel x:Name="LevelHistoryPanel" Spacing="2"/>
+                <StackPanel x:Name="LevelUpPanel" Spacing="4"/>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <Button x:Name="LevelUpAddButton" Content="Take this level" Click="OnLevelUpAdd"
+                          ToolTip.Tip="Queue this level. Nothing is written until you choose Save Edited Copy."/>
+                  <Button x:Name="LevelUpUndoButton" Content="Remove last queued level" Click="OnLevelUpUndo"/>
+                </StackPanel>
+              </StackPanel>
+            </Border>
             <Border Classes="card">
               <StackPanel Spacing="6">
                 <TextBlock Text="Final ability scores (1 to 30)" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource PrimaryTextBrush}"
@@ -264,6 +291,44 @@
                   <TextBox x:Name="PassiveNameBox" Watermark="Passive name already stored in this save"/>
                   <Button Grid.Column="1" Content="Add passive" Click="OnAddPassive" Margin="8,0,0,0"/>
                 </Grid>
+              </StackPanel>
+            </Border>
+            <Border Classes="card" x:Name="RacialTraitsCard">
+              <StackPanel Spacing="6">
+                <TextBlock Text="Racial traits" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                <TextBlock x:Name="RacialHint" Classes="secondary" TextWrapping="Wrap"/>
+                <ComboBox x:Name="RacialGroupBox" MinWidth="220" SelectionChanged="OnRacialGroupChanged"
+                          ToolTip.Tip="Pick a race to see its traits. The character's own race and looks never change."/>
+                <StackPanel x:Name="RacialPanel" Spacing="4"/>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+
+      <TabItem x:Name="SkillsTab">
+        <TabItem.Header>
+          <StackPanel Classes="tabHeader" Orientation="Horizontal" Spacing="6">
+            <TextBlock Text="Skills" VerticalAlignment="Center"/>
+            <Ellipse x:Name="SkillsPendingDot" Width="8" Height="8" Fill="{DynamicResource PendingDotBrush}" IsVisible="False" VerticalAlignment="Center"/>
+          </StackPanel>
+        </TabItem.Header>
+        <ScrollViewer x:Name="SkillsScroll" Padding="4,6,6,6" VerticalScrollBarVisibility="Auto">
+          <StackPanel Spacing="8" Margin="6,6,22,6">
+            <Border Classes="card">
+              <StackPanel Spacing="6">
+                <TextBlock Text="Skills" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                <TextBlock x:Name="SkillHint" Classes="secondary" TextWrapping="Wrap"/>
+                <TextBlock Classes="secondary" TextWrapping="Wrap" Text="🔒 means the skill comes from the class, race or background. The game adds those back every time the save loads, so they cannot be changed here."/>
+                <StackPanel x:Name="SkillTablePanel"/>
+              </StackPanel>
+            </Border>
+            <Border Classes="card">
+              <StackPanel Spacing="6">
+                <TextBlock Text="Skill picks" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                <TextBlock Classes="secondary" TextWrapping="Wrap" Text="These are the skills chosen at character creation or level-up. Each pick can be swapped for another skill from the same list the game offered. Picks cannot be added or removed."/>
+                <StackPanel x:Name="SkillPickPanel"/>
+                <StackPanel x:Name="SkillCheckPanel" Spacing="4" Margin="0,6,0,0"/>
               </StackPanel>
             </Border>
           </StackPanel>

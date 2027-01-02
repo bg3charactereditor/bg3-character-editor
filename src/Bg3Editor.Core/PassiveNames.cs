@@ -121,6 +121,8 @@ public static class PassiveNames
         if (Known.TryGetValue(id, out var name)) return name;
         var story = Story.FirstOrDefault(p => p.Id.Equals(id, StringComparison.OrdinalIgnoreCase));
         if (story != null) return story.Name;
+        var racial = RacialTraitCatalog.Passives.FirstOrDefault(t => t.Id.Equals(id, StringComparison.OrdinalIgnoreCase));
+        if (racial != null) return racial.Name;
         string spaced = FeatNames.Spaced(id);
         return spaced == FeatNames.Unknown ? "Unknown passive" : spaced;
     }

@@ -5,7 +5,7 @@ namespace Bg3Editor.Tests;
 
 public class ChecksumTests
 {
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Murmur_matches_the_published_empty_and_fox_vectors_for_seed_zero()
     {
         var empty = Checksums.MurmurHash3X64_128(ReadOnlySpan<byte>.Empty, 0);
@@ -13,7 +13,7 @@ public class ChecksumTests
         Assert.Equal(0UL, empty.H2);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Package_md5_adds_one_to_each_digest_byte()
     {
         var hash = Checksums.PackageMd5(new[] { "abc"u8.ToArray() });
@@ -22,7 +22,7 @@ public class ChecksumTests
             Assert.Equal((byte)(raw[i] + 1), hash[i]);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Larian_guid_round_trips_the_gold_template()
     {
         const string text = "1c3c9c74-34a1-4685-989e-410dc080be6f";

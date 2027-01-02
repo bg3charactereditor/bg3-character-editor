@@ -5,7 +5,7 @@ namespace Bg3Editor.Tests;
 
 public class ActionResourceNameTests
 {
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Missing_game_data_shows_spaced_internal_names_and_never_a_uuid()
     {
         ActionResourceCatalog.ForgetMemoryCache();
@@ -29,7 +29,7 @@ public class ActionResourceNameTests
         Assert.Equal("Sneak Attack Charge", ActionResourceNames.Spaced("SneakAttack_Charge"));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Before_alert_save_resource_names_are_not_uuids()
     {
         var lsv = FindBeforeAlertSave();
@@ -57,7 +57,7 @@ public class ActionResourceNameTests
         Assert.False(ActionResourceNames.IsBottomResource("c2d059f8-7369-4701-9a4c-f85c55d04db3", null));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Forest_v2_resource_names_are_not_uuids()
     {
         var lsv = FindForestV2Save();
@@ -65,7 +65,7 @@ public class ActionResourceNameTests
         AssertNoRawResourceIds(new SaveService().Load(lsv));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Game_definitions_and_english_localization_upgrade_resource_names()
     {
         using var dir = new TempDir();
@@ -110,7 +110,7 @@ public class ActionResourceNameTests
             Assert.False(label.Contains('-') && Guid.TryParse(label, out _), label);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Item_cache_stores_action_resource_names_with_the_item_data()
     {
         using var dir = new TempDir();

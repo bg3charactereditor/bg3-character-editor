@@ -50,7 +50,7 @@ public class V120DialogHistoryTests
         return map;
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Rosymorn_gear_for_three_keeps_the_dialog_history_bytes()
     {
         Assert.True(File.Exists(Rosymorn), "missing " + Rosymorn);
@@ -77,7 +77,7 @@ public class V120DialogHistoryTests
         }
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Dialog_history_arrays_are_payload_ranges()
     {
         Assert.True(File.Exists(Rosymorn), "missing " + Rosymorn);

@@ -45,7 +45,7 @@ public class V120StressRegressionTests
         return edit;
     }
 
-    [Theory]
+    [Theory, Trait("Category", "Core")]
     [InlineData("Shadowheart", "ACT1_DEN_FAITHWARDEN", "NOBLE")]
     [InlineData("Astarion", "NOBLE")]
     [InlineData("Shadowheart", "NOBLE")]
@@ -64,7 +64,7 @@ public class V120StressRegressionTests
         Assert.Equal(before, EquipFixtures.Sha(Wyll117));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Nautiloid_equip_refusal_explains_itself_and_writes_nothing()
     {
         string naut = SampleSaves.FindNautiloidSave()!;
@@ -83,7 +83,7 @@ public class V120StressRegressionTests
         Assert.Equal(before, EquipFixtures.Sha(naut));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Nautiloid_gear_set_without_equip_still_saves()
     {
         string naut = SampleSaves.FindNautiloidSave()!;

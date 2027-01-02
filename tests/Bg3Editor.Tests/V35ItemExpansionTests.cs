@@ -7,7 +7,7 @@ public class V35ItemExpansionTests
 {
     private const string Nautiloid = SampleSaves.NautiloidPath;
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Verified_templates_resolve_to_their_built_in_donor_shape()
     {
         var rows = LoadUnlockRows();
@@ -50,7 +50,7 @@ public class V35ItemExpansionTests
         Assert.Equal("unverified", ItemKind.Of(Item("9c3fcbb2-d080-49bd-b88a-4bf48a4080a8", "OBJ_BodyPart_Generic_Torso", "Clown's Severed Pelvis")));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Release")]
     public void Adding_every_verified_unlock_on_the_clean_nautiloid_save_passes_integrity_checks()
     {
         Assert.True(File.Exists(Nautiloid), "The clean nautiloid save is required for the v35 unlock test.");
@@ -89,7 +89,7 @@ public class V35ItemExpansionTests
         }
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void The_unspawned_pelvis_and_toll_collector_arm_stay_refused()
     {
         Assert.True(File.Exists(Nautiloid));

@@ -171,12 +171,38 @@ public static class GearSetCatalog
 
     private static readonly Lazy<(GearSetDocument Doc, List<string> Errors)> Loaded = new(() =>
     {
-        var doc = Parse(ReadEmbedded());
+        var doc = LeaveOutRefused(Parse(ReadEmbedded()));
         return (doc, Validate(doc));
     });
 
     public static GearSetDocument Document => Loaded.Value.Doc;
+
+    /// <summary>Items the editor refuses to add on a PC with the game installed; left out of the gear sets and build presets, with the reason.</summary>
+    public static IReadOnlyDictionary<string, string> RefusedTemplates => BuildPresetCatalog.RefusedTemplates;
     public static IReadOnlyList<string> LoadErrors => Loaded.Value.Errors;
+
+    /// <summary>Leaves refused items out of every gear set: the first alternative takes the slot and carries a note saying why.</summary>
+    public static GearSetDocument LeaveOutRefused(GearSetDocument doc)
+    {
+        foreach (var b in doc.Builds)
+            foreach (var set in b.GearSets)
+                for (int i = set.Items.Count - 1; i >= 0; i--)
+                {
+                    var item = set.Items[i];
+                    item.Alternatives?.RemoveAll(a => RefusedTemplates.ContainsKey(a.Template));
+                    if (!RefusedTemplates.TryGetValue(item.Template, out var why)) continue;
+                    if (item.Alternatives is { Count: > 0 } alts)
+                    {
+                        var next = alts[0];
+                        next.Alternatives = alts.Skip(1).ToList();
+                        string note = item.GameName + " (the guide's pick) is left out: " + why + "; " + next.GameName + " is the guide's next choice.";
+                        next.Note = string.IsNullOrWhiteSpace(next.Note) ? note : note + " " + next.Note;
+                        set.Items[i] = next;
+                    }
+                    else set.Items.RemoveAt(i);
+                }
+        return doc;
+    }
 
     public static string ReadEmbedded()
     {

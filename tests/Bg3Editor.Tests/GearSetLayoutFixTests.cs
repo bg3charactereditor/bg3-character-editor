@@ -46,7 +46,7 @@ public class GearSetLayoutFixTests
         return window;
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void The_item_library_list_keeps_its_full_width_and_items_can_be_selected_after_a_search()
     {
         var window = Open();
@@ -86,7 +86,7 @@ public class GearSetLayoutFixTests
         Pump();
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void No_row_repeats_the_later_act_note_or_the_owned_note()
     {
         var window = Open();
@@ -126,7 +126,7 @@ public class GearSetLayoutFixTests
         Pump();
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Rarity_is_shown_as_words()
     {
         Assert.Equal("Very rare", GearPreviewBuilder.RarityDisplay("VeryRare"));

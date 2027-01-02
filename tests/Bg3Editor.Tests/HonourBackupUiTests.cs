@@ -47,7 +47,7 @@ public class HonourBackupUiTests
         return window.GetVisualDescendants().OfType<TextBlock>().FirstOrDefault(t => t.Name == "HonourBackupStatusText")?.Text ?? "";
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Window_ShowsHonourBackupStatus_AndFolderButton()
     {
         Start();
@@ -88,7 +88,7 @@ public class HonourBackupUiTests
         }
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Window_OpensWithoutWaitingForTheBackup()
     {
         Start();

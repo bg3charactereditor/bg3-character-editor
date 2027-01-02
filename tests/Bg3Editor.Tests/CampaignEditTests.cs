@@ -6,7 +6,7 @@ namespace Bg3Editor.Tests;
 
 public class CampaignEditTests
 {
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Forest_save_reads_approval_inspiration_gold_and_balanced_rules()
     {
         string? lsv = Existing("/tmp/forest/forest-3h19m.lsv");
@@ -25,7 +25,7 @@ public class CampaignEditTests
         Assert.All(loaded.Characters, c => Assert.True(c.CanEditGold));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Honour_save_reads_the_honour_ruleset()
     {
         string? lsv = Existing("/tmp/saves/honour.lsv");
@@ -40,7 +40,7 @@ public class CampaignEditTests
         Assert.False(string.IsNullOrWhiteSpace(loaded.Campaign.GameSessionId));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Approval_gold_inspiration_and_tadpoles_round_trip_on_the_forest_save()
     {
         string? lsv = Existing("/tmp/forest/forest-3h19m.lsv");
@@ -80,7 +80,7 @@ public class CampaignEditTests
         Assert.Equal(loaded.PartyGold - hero.Gold + gold, edited.PartyGold);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Fresh_save_can_gain_gold_inspiration_and_tadpoles()
     {
         string? lsv = Existing("/tmp/shield-compare/fresh/fresh-original.lsv");
@@ -124,7 +124,7 @@ public class CampaignEditTests
         }
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Inspiration_above_four_is_refused()
     {
         string? lsv = Existing("/tmp/forest/forest-3h19m.lsv");
@@ -143,7 +143,7 @@ public class CampaignEditTests
         Assert.Contains("0 and 4", error.Message);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Honour_ruleset_can_be_turned_on_and_off()
     {
         string? lsv = Existing("/tmp/forest/forest-3h19m.lsv");
@@ -177,7 +177,7 @@ public class CampaignEditTests
         Assert.Equal(CampaignRules.DifficultyHard, restored.Campaign.RulesetIds[0]);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Explorer_difficulty_is_refused_because_no_inspected_save_stored_it()
     {
         string? lsv = Existing("/tmp/forest/forest-3h19m.lsv");
@@ -196,7 +196,7 @@ public class CampaignEditTests
         Assert.Contains("Explorer", error.Message);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Honour_profile_restore_refuses_a_file_that_is_not_a_failed_honour_profile()
     {
         string? lsv = Existing("/tmp/saves/honour.lsv");
@@ -219,7 +219,7 @@ public class CampaignEditTests
         }
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Quicksave_reads_stored_inspiration_and_tadpole_points()
     {
         string? lsv = Existing("/tmp/saves/quicksave_286.lsv");

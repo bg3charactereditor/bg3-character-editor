@@ -81,7 +81,7 @@ public class V110EditorFixesUiTests
 
     private static PartyMember Selected(MainWindow window) => (PartyMember)window.FindControl<ComboBox>("CharacterList")!.SelectedItem!;
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Title_header_and_assembly_version_agree()
     {
         Start();
@@ -94,12 +94,12 @@ public class V110EditorFixesUiTests
             string expected = "Baldur's Gate 3 Character Editor v" + v.Major + "." + v.Minor + "." + v.Build;
             Assert.Equal(expected, window.Title);
             Assert.Equal(expected, window.FindControl<TextBlock>("HeaderTitleText")!.Text);
-            Assert.Equal("1.2.1", v.Major + "." + v.Minor + "." + v.Build);
+            Assert.Equal("1.3.0", v.Major + "." + v.Minor + "." + v.Build);
             window.Close();
         });
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void The_layout_does_not_hardcode_a_version()
     {
         string dir = AppContext.BaseDirectory;
@@ -115,7 +115,7 @@ public class V110EditorFixesUiTests
         Assert.DoesNotContain("Character Editor v1.", axaml, StringComparison.Ordinal);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Origin_Wyll_played_by_the_player_is_named_Wyll_and_the_old_name_still_matches()
     {
         if (!File.Exists(StoryTagsCheck)) return;
@@ -139,7 +139,7 @@ public class V110EditorFixesUiTests
         });
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Custom_characters_keep_their_own_names()
     {
         if (!File.Exists(TavSave)) return;
@@ -149,7 +149,7 @@ public class V110EditorFixesUiTests
         Assert.Equal(loaded.Characters.Count, loaded.Characters.Select(c => c.DisplayName).Distinct().Count());
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Command_line_character_matching_still_accepts_Party_member()
     {
         if (!File.Exists(StoryTagsCheck)) return;
@@ -183,7 +183,7 @@ public class V110EditorFixesUiTests
         }
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Tags_the_editor_cannot_add_carry_the_game_set_note_and_addable_tags_do_not()
     {
         if (!File.Exists(StoryTagsCheck)) return;
@@ -217,7 +217,7 @@ public class V110EditorFixesUiTests
         });
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Each_tag_shows_one_note_and_origin_and_background_notes_warn_about_removal()
     {
         if (!File.Exists(StoryTagsCheck)) return;
@@ -256,7 +256,7 @@ public class V110EditorFixesUiTests
         });
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Undo_takes_back_a_pending_addition()
     {
         if (!File.Exists(StoryTagsCheck)) return;
@@ -283,7 +283,7 @@ public class V110EditorFixesUiTests
         });
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Undo_takes_back_a_pending_removal()
     {
         if (!File.Exists(StoryTagsCheck)) return;
@@ -307,7 +307,7 @@ public class V110EditorFixesUiTests
         });
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Undo_takes_back_the_removal_of_a_tag_the_game_added()
     {
         if (!File.Exists(StoryTagsCheck)) return;

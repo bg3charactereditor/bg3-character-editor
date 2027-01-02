@@ -812,7 +812,17 @@ internal static class NewAgePacker
         ("game.shapeshift.v1.SharedShapeshiftComponent", 0),
         ("game.passives.v0.ScriptPassivesComponent", 0),
         ("game.passives.v0.ToggledPassivesComponent", 0),
-        ("game.passives.v0.ToggledPassivesComponent", 16)
+        ("game.passives.v0.ToggledPassivesComponent", 16),
+        ("game.character_creation.v2.AbilityBonusSelector", 24),
+        ("game.character_creation.v2.AbilityBonusSelector", 40),
+        ("game.character_creation.v2.SkillSelector", 24),
+        ("game.character_creation.v2.SpellSelector", 24),
+        ("game.character_creation.v2.SpellSelector", 40),
+        ("game.character_creation.v2.PassiveSelector", 24),
+        ("game.character_creation.v2.PassiveSelector", 40),
+        ("game.character_creation.v2.SkillExpertiseSelector", 24),
+        ("game.character_creation.v2.AbilitySelector", 24),
+        ("game.character_creation.v2.EquipmentSelector", 24)
     ];
 
     private static void RewriteSite(

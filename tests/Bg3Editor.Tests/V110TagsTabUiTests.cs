@@ -27,17 +27,18 @@ public class V110TagsTabUiTests
         return axaml[start..end];
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Tags_have_their_own_tab_and_are_no_longer_on_the_feats_tab()
     {
         string axaml = File.ReadAllText(Layout());
         Assert.Contains("Text=\"Tags\"", TabBlock(axaml, "TagsTab"), StringComparison.Ordinal);
         Assert.DoesNotContain("Character tags", TabBlock(axaml, "FeatsTab"), StringComparison.Ordinal);
         Assert.DoesNotContain("StoryTagBox", TabBlock(axaml, "FeatsTab"), StringComparison.Ordinal);
-        Assert.Equal(6, axaml.Split("<TabItem x:Name=", StringSplitOptions.None).Length - 1);
+        // 1.3.0-dev skills adds the Skills tab (7 tabs).
+        Assert.Equal(7, axaml.Split("<TabItem x:Name=", StringSplitOptions.None).Length - 1);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void The_tags_tab_warning_is_always_shown_and_cannot_be_dismissed()
     {
         string tab = TabBlock(File.ReadAllText(Layout()), "TagsTab");
@@ -51,7 +52,7 @@ public class V110TagsTabUiTests
         Assert.DoesNotContain("<CheckBox", tab[banner..bannerEnd], StringComparison.Ordinal);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void The_tags_tab_names_the_character_and_keeps_safe_and_story_tags_apart_with_search()
     {
         string tab = TabBlock(File.ReadAllText(Layout()), "TagsTab");
@@ -66,7 +67,7 @@ public class V110TagsTabUiTests
         Assert.Equal(2, TagCatalog.Addable.Length);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Current_tags_offer_remove_and_undo_and_story_changes_still_ask_for_confirmation()
     {
         string dir = Path.GetDirectoryName(Layout())!;

@@ -13,7 +13,7 @@ public class V101CatalogCoverageTests
     private const string Extract = "69e2d2d1-3617-4f8b-8c40-3eb0ad71f521";
     private const string Backpack = "47805d79-88f1-4933-86eb-f78f67cbc33f";
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Built_in_catalog_covers_verified_items_with_in_game_names()
     {
         var items = BuiltInItemCatalog.All;
@@ -35,7 +35,7 @@ public class V101CatalogCoverageTests
         Assert.Contains(items, item => item.Template.Equals(Backpack, StringComparison.OrdinalIgnoreCase));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Installed_mode_keeps_live_items_and_merges_built_in_quest_items_once()
     {
         var lsv = SampleSaves.FindNautiloidSave();
@@ -65,7 +65,7 @@ public class V101CatalogCoverageTests
         Assert.True(catalog.Items.Count >= BuiltInItemCatalog.All.Count);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Adding_new_built_in_gear_consumable_container_and_quest_item_passes_audit()
     {
         Assert.True(File.Exists(SampleSaves.NautiloidPath));

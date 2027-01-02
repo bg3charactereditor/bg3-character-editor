@@ -7,7 +7,7 @@ namespace Bg3Editor.Tests;
 
 public class ItemLibraryTests
 {
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Kinds_split_weapons_armour_and_supplies()
     {
         Assert.Equal("weapon-greatsword", ItemKind.Of("MAG_Giantslayer_Greatsword", "Melee Main Weapon", "Weapon", "Item_MAG_Giantslayer_Greatsword"));
@@ -69,7 +69,7 @@ public class ItemLibraryTests
         Assert.True(ItemKind.IsTool("OBJ_Kit_TrapDisarm", "Item_TOOL_GEN_Disam_Toolkit_A"));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void The_script_extender_pair_captures_library_records_without_item_identity()
     {
         const string before = "/tmp/se-compare/before-base20-223653.lsv";
@@ -107,7 +107,7 @@ public class ItemLibraryTests
         }
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void A_kind_with_no_donor_in_the_save_is_added_from_the_library()
     {
         const string before = "/tmp/se-compare/before-base20-223653.lsv";
@@ -167,7 +167,7 @@ public class ItemLibraryTests
         }
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Built_in_library_records_store_no_template_or_stats_text()
     {
         ItemLibrary.RequireNoIdentity(ItemLibrary.BuiltIn);
@@ -187,7 +187,7 @@ public class ItemLibraryTests
         Assert.DoesNotContain("key", kinds);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void The_library_capture_pair_records_unequipped_pack_copies()
     {
         const string before = "/tmp/library-capture/before/library-before.lsv";
@@ -210,7 +210,7 @@ public class ItemLibraryTests
         Assert.Equal("00", mergedAmulet.Flags["game.item.v0.ItemComponent"]);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Library_records_add_a_tool_kit_potion_scroll_arrows_shield_and_light_armour()
     {
         string? save = FindSampleSave();

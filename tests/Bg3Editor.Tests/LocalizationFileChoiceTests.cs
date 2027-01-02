@@ -47,7 +47,7 @@ public class LocalizationFileChoiceTests
         return data;
     }
 
-    [Theory]
+    [Theory, Trait("Category", "Core")]
     [InlineData(typeof(GameItemCatalog))]
     [InlineData(typeof(GameFeatCatalog))]
     [InlineData(typeof(ActionResourceCatalog))]

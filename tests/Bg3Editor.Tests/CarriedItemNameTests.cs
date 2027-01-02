@@ -16,7 +16,7 @@ namespace Bg3Editor.Tests;
 /// </summary>
 public class CarriedItemNameTests
 {
-    [Theory]
+    [Theory, Trait("Category", "Core")]
     [InlineData("efcb70b7-868b-4214-968a-e23f6ad586bc", "OBJ_Backpack_CampSupplies", "Camp Supply Sack")]
     [InlineData("b7543ff4-5010-4c01-9bcd-4da1047aebfc", "OBJ_Bag_AlchemyPouch", "Alchemy Pouch")]
     [InlineData("c56bbf29-2315-415e-a488-fada851828ea", "ARM_Camp_Body_Gale", "Gale's Austere Clothes")]
@@ -30,7 +30,7 @@ public class CarriedItemNameTests
         Assert.Equal(expected, CarriedItemNames.BuiltIn.Resolve(template, stats));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Unknown_template_falls_back_to_the_prettified_stats_name()
     {
         Assert.Equal("Potion Healing", ItemCatalog.Friendly("OBJ_Potion_Healing"));
@@ -38,7 +38,7 @@ public class CarriedItemNameTests
         Assert.Equal("Potion Healing Unknown Variant", CarriedItemNames.BuiltIn.Resolve("", "OBJ_Potion_Healing_Unknown_Variant"));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Shared_stats_name_without_a_template_is_not_guessed()
     {
         // Many different camp shoes share ARM_Camp_Shoes, so without a template the old name stays.
@@ -49,7 +49,7 @@ public class CarriedItemNameTests
         Assert.Equal("Alchemy Pouch", CarriedItemNames.BuiltIn.Resolve(null, "OBJ_Bag_AlchemyPouch"));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Loaded_catalog_names_are_used_and_save_only_entries_are_ignored()
     {
         var catalog = new ItemCatalog();
@@ -73,7 +73,7 @@ public class CarriedItemNameTests
         }
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Inventory_tab_shows_in_game_names_for_carried_items_and_item_counts()
     {
         string save = EquipFixtures.Source;

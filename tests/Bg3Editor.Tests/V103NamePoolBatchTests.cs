@@ -133,7 +133,7 @@ public class V103NamePoolBatchTests
         AssertWholeSave(batched.Save, batched.Result.Blob);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Batched_names_write_the_same_bytes_as_one_insert_per_name()
     {
         var legacy = Run(batched: false, interval: 64, MixedBatch);
@@ -143,7 +143,7 @@ public class V103NamePoolBatchTests
         AssertSame(legacy, batched);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Batched_names_match_across_many_segments_with_refusals_inside_them()
     {
         // Small segments put refused items at segment starts, middles and ends.
@@ -152,7 +152,7 @@ public class V103NamePoolBatchTests
         AssertSame(legacy, batched);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void A_refused_item_leaves_none_of_its_new_names_behind()
     {
         // Bibberbang is refused only after its names are written. Alone in the
@@ -178,7 +178,7 @@ public class V103NamePoolBatchTests
         Assert.Equal(Count(Open().Blob.WrittenBytes()), Count(batched.Result.Blob.WrittenBytes()));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Repeated_items_and_names_already_in_the_save_add_no_new_names()
     {
         static List<(CatalogItem, int)> Items(Opened _) =>
@@ -190,7 +190,7 @@ public class V103NamePoolBatchTests
         AssertSame(legacy, batched);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Test_identifier_source_is_off_by_default()
     {
         Assert.Null(GuidSource.TestSource);

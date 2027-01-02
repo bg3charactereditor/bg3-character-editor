@@ -56,7 +56,7 @@ public class V103PointerFixTests
         return end;
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void SussurFlowerSensePointsAtTheSharedAwarenessRow()
     {
         var save = Open();
@@ -74,7 +74,7 @@ public class V103PointerFixTests
         blob.VerifyGameLayout();
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void SideArrayNameSurvivesAPoolInsertInALargeWorkingBlock()
     {
         var save = Open();
@@ -92,7 +92,7 @@ public class V103PointerFixTests
         Assert.Contains(blob.SideTextRanges(), range => range.Begin == (ulong)at && range.End == (ulong)at + 19);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void SenseCheckAcceptsTheGameSaveAndRefusesADanglingPointer()
     {
         var save = Open();
@@ -106,7 +106,7 @@ public class V103PointerFixTests
         Assert.Throws<SaveFormatException>(() => shifted.VerifyPointersAtRows(NewAgeBlob.SenseComponent, NewAgeBlob.AwarenessTable, "sense"));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void TextCheckAcceptsARepackAndRefusesALostName()
     {
         var save = Open();

@@ -10,7 +10,7 @@ public class NewAgeAuditTests
     private const string FreshV20 = "/tmp/shield-compare/v20hang/fresh-v20-shield-hang.lsv";
     private const string FreshV21 = "/tmp/shield-compare/v21crash/fresh-v21-shield-crash.lsv";
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Fresh_original_script_extender_and_editor_shield_pass_the_full_blob_audit()
     {
         if (!File.Exists(FreshOriginal) || !File.Exists(FreshSe)) return;
@@ -32,7 +32,7 @@ public class NewAgeAuditTests
         Assert.Contains("resolved game.icons.v2.Component changed 0/", report, StringComparison.Ordinal);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void The_fresh_v20_shield_save_fails_because_its_icon_record_left_the_icon_table()
     {
         if (!File.Exists(FreshV20)) return;
@@ -41,7 +41,7 @@ public class NewAgeAuditTests
         Assert.Contains(problems, problem => problem.Contains("icon", StringComparison.OrdinalIgnoreCase));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Edited_16_fails_because_copied_items_share_icon_records()
     {
         const string edited16 = "/tmp/edited16/edited16-crash-on-exit.lsv";
@@ -54,7 +54,7 @@ public class NewAgeAuditTests
         Assert.Contains("icon record", refused.Message, StringComparison.OrdinalIgnoreCase);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void The_fresh_v21_shield_save_fails_because_an_owner_list_lost_its_pack()
     {
         if (!File.Exists(FreshV21)) return;

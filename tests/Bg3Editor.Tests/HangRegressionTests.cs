@@ -8,7 +8,7 @@ public class HangRegressionTests
 {
     private const string Before = "/tmp/library-capture/before/library-before.lsv";
 
-    [Theory]
+    [Theory, Trait("Category", "Core")]
     [InlineData("/tmp/hang-saves/edited-5/edited-5.lsv")]
     [InlineData("/tmp/hang-saves/edited-7/edited-7.lsv")]
     [InlineData("/tmp/hang-saves/edited-8/edited-8.lsv")]
@@ -20,28 +20,28 @@ public class HangRegressionTests
         Assert.Contains("so the save was not kept", error.Message, StringComparison.OrdinalIgnoreCase);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Karlach_one_potion_keeps_experience_icons_and_pack_counters()
     {
         if (!File.Exists(Before)) return;
         AssertFreshAdd("Karlach", Potion(), amount: 1, forceLibrary: false, expectPattern: "exact donor");
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Karlach_five_trap_kits_copy_a_real_carried_tool()
     {
         if (!File.Exists(Before)) return;
         AssertFreshAdd("Karlach", TrapKit(), amount: 5, forceLibrary: false, expectPattern: "kind donor");
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Tav_one_potion_keeps_experience_icons_and_pack_counters()
     {
         if (!File.Exists(Before)) return;
         AssertFreshAdd("Tav Test", Potion(), amount: 1, forceLibrary: false, expectPattern: "exact donor");
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Karlach_one_library_potion_keeps_the_healing_projectile()
     {
         if (!File.Exists(Before)) return;
@@ -50,7 +50,7 @@ public class HangRegressionTests
         Assert.DoesNotContain("Projectile_WYR_Reflectoguard_Gortash", factory, StringComparison.Ordinal);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Tav_one_library_shield_is_classified_as_a_shield()
     {
         if (!File.Exists(Before)) return;
@@ -59,7 +59,7 @@ public class HangRegressionTests
         AssertFreshAdd("Tav Test", shield, amount: 1, forceLibrary: true, expectPattern: "kind donor");
     }
 
-    [Theory]
+    [Theory, Trait("Category", "Core")]
     [InlineData("/tmp/b821/e3/b821-e3-hang.lsv")]
     [InlineData("/tmp/b821/e4/b821-e4-hang.lsv")]
     public void The_blighted_library_hangs_are_refused_by_the_self_check(string edited)
@@ -70,7 +70,7 @@ public class HangRegressionTests
         Assert.Contains("does not match a carried item of the same kind", error.Message, StringComparison.OrdinalIgnoreCase);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void The_blighted_donor_potion_still_matches_a_carried_potion()
     {
         const string original = "/tmp/b821/original/b821-original.lsv";
@@ -84,7 +84,7 @@ public class HangRegressionTests
         AssertBlightedAdd(original, "Karlach", PotionFrom(original), amount: 1, expectPattern: "exact donor");
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Blighted_force_library_potion_and_shield_copy_a_carried_item()
     {
         const string original = "/tmp/b821/original/b821-original.lsv";

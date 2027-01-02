@@ -714,14 +714,37 @@ public sealed partial class NewAgeBlob
         int size = checked((int)DataSize);
         var blocked = new bool[size];
         MarkMask(blocked, TableRanges());
-        MarkMask(blocked, TextRanges());
+        var textRanges = TextRanges();
+        MarkMask(blocked, textRanges);
         var covered = new bool[size];
+
+        // A passive name is stored without its terminator, and the terminator is added to its text range when the
+        // next byte is 0. When the name sits right before the list that points at it, and that list's own pointer
+        // starts with a 0 byte (the pointer is a multiple of 256), that 0 byte is the pointer, not a terminator.
+        // Such a one-byte overlap does not make the list text.
+        bool OnlyLeadingTerminatorOverlap(ulong begin, ulong end)
+        {
+            if (begin >= (ulong)size || Bytes[HeaderLength + (int)begin] != 0) return false;
+            for (ulong at = begin; at < end && at < (ulong)size; at++)
+            {
+                if (!blocked[at]) continue;
+                if (at != begin) return false;
+            }
+            bool terminator = false;
+            foreach (var (tb, te) in textRanges)
+            {
+                if (te <= begin || tb >= end) continue;
+                if (te != begin + 1 || tb >= begin) return false;
+                terminator = true;
+            }
+            return terminator;
+        }
 
         void Consider(ulong begin, ulong end)
         {
             if (begin == ulong.MaxValue || end <= begin || end > DataSize || begin < sideStart) return;
             if (end - begin > 250000) return;
-            if (MaskOverlaps(blocked, begin, end)) return;
+            if (MaskOverlaps(blocked, begin, end) && !OnlyLeadingTerminatorOverlap(begin, end)) return;
             if (!starts.Add(begin)) return;
             ranges.Add((begin, end));
             MarkMask(covered, begin, end);
@@ -1711,7 +1734,8 @@ public sealed partial class NewAgeBlob
         for (int i = 0; i < kept.Count; i++)
             map[oldStart + (ulong)(kept[i] * table.RowLength)] = newStart + (ulong)(i * table.RowLength);
 
-        RewriteRowPointers(map, dropped, table.RowLength, oldStart, oldStart + (ulong)(table.RowCount * table.RowLength), newStart);
+        RewriteRowPointers(map, dropped, table.RowLength, oldStart, oldStart + (ulong)(table.RowCount * table.RowLength), newStart,
+            tableName == LevelUpRecords.CanLevelUpTable ? LevelUpArrayEndSites() : null);
         if (kept.Count > 0)
             table.Start = DataOffset(newStart);
         if (table.LoadPlain != null)
@@ -1971,8 +1995,39 @@ public sealed partial class NewAgeBlob
         return "side data";
     }
 
-    private void RewriteRowPointers(Dictionary<ulong, ulong> map, HashSet<ulong> dropped, int rowLength, ulong oldStart, ulong oldEnd, ulong newStart)
+    /// <summary>
+    /// End offsets of the begin/end pairs in the level-up records, mapped to their begin offset. An end offset is one
+    /// past its array, so it can equal the start of whatever was written right after the array (for example the
+    /// CanLevelUpComponent table after a level-up moved it to the end). Such an end offset is not a pointer to that row.
+    /// </summary>
+    private Dictionary<ulong, ulong> LevelUpArrayEndSites()
     {
+        var ends = new Dictionary<ulong, ulong>();
+        void Add(string tableName, int offset)
+        {
+            if (!ByName.TryGetValue(tableName, out var table) || table.RowLength < offset + 16) return;
+            ulong start = (ulong)(table.Start - HeaderLength);
+            for (int row = 0; row < table.RowCount; row++)
+            {
+                ulong beginSite = start + (ulong)(row * table.RowLength + offset);
+                ends[beginSite + 8] = BinaryUtil.U64(Bytes, HeaderLength + (int)beginSite);
+            }
+        }
+        Add(LevelUpRecords.ClassesTable, 0);
+        Add(LevelUpRecords.ProgressionTable, 0);
+        Add(LevelUpRecords.CreationTable, 0);
+        Add(LevelUpRecords.AbilitiesTable, 0);
+        for (int off = 0; off < LevelUpRecords.SelectorsRowLength; off += 16)
+            Add(LevelUpRecords.SelectorsTable, off);
+        return ends;
+    }
+
+    private void RewriteRowPointers(Dictionary<ulong, ulong> map, HashSet<ulong> dropped, int rowLength, ulong oldStart, ulong oldEnd, ulong newStart,
+        Dictionary<ulong, ulong>? arrayEnds = null)
+    {
+        bool EndOfArrayOutside(ulong site) =>
+            arrayEnds != null && arrayEnds.TryGetValue(site, out ulong begin)
+            && !(begin >= oldStart && begin < oldEnd);
         var bounds = ArrayBoundSites();
         var plain = NonPointerSites();
         var overlap = OverlapSkipMask();
@@ -1986,6 +2041,7 @@ public sealed partial class NewAgeBlob
             if (exact[i] || OverlapsMask(shorts, i) || plain.Contains(site)) continue;
             if (!IsTableField(site) && OverlapsMask(overlap, i)) continue;
             if (!known.Contains(site) && OverlapsMask(knownMask, i)) continue;
+            if (EndOfArrayOutside(site)) continue;
             ulong value = BinaryUtil.U64(Bytes, HeaderLength + i);
             if (map.TryGetValue(value, out ulong moved))
                 BinaryUtil.WriteU64(Bytes, HeaderLength + i, moved);
@@ -1999,6 +2055,7 @@ public sealed partial class NewAgeBlob
             if (site + 8 > DataSize) continue;
             // A field that is not a pointer can hold the same number as a dropped row's old address.
             if (plainSites.Contains(site)) continue;
+            if (EndOfArrayOutside(site)) continue;
             ulong value = BinaryUtil.U64(Bytes, HeaderLength + (int)site);
             if (dropped.Contains(value))
                 throw new SaveFormatException($"A removed item is still referenced at {site} by {value} in {DescribeSite(site)}, so the save was not kept.");
@@ -2020,6 +2077,10 @@ public sealed partial class NewAgeBlob
         var known = KnownPointerSites();
         var knownMask = PointerByteMask(known);
         var sites = EnumeratePointerSites();
+        // Same end-offset rule as when a CanLevelUpComponent row is dropped (multi-character level-ups).
+        var levelUpEnds = LevelUpArrayEndSites();
+        var moveStarts = moves.Select(m => m.OldStart).ToHashSet();
+        HashSet<ulong>? sideBegins = null;
         foreach (ulong site in sites)
         {
             int i = (int)site;
@@ -2036,8 +2097,26 @@ public sealed partial class NewAgeBlob
             if (!known.Contains(site) && OverlapsMask(knownMask, i)) continue;
             ulong value = BinaryUtil.U64(Bytes, HeaderLength + i);
             bool changed = false;
+            bool endOfArray = levelUpEnds.TryGetValue(site, out ulong arrayBegin);
+            // Levels to 12: the end of a side-data range (a begin/end pair in a table row, such as a
+            // ScriptOverrideComponent span) can equal the start of a table that was appended at the data end and moves
+            // again. Treat it like a level-up array end: it only moves with its own range.
+            if (!endOfArray && i >= 8 && IsTableField(site) && moveStarts.Contains(value))
+            {
+                ulong begin = BinaryUtil.U64(Bytes, HeaderLength + i - 8);
+                sideBegins ??= SidePointerRanges().Select(range => range.Begin).ToHashSet();
+                if (begin < value && value - begin <= 250000 && sideBegins.Contains(begin))
+                {
+                    endOfArray = true;
+                    arrayBegin = begin;
+                }
+            }
             foreach (var move in moves)
             {
+                // An end offset one past a level-up array can equal the old start of a table that grew and moved.
+                // It is not a pointer into that table unless the array itself lies inside the moved range.
+                // Only an end that equals the moved range's start is ambiguous; an end inside the range is left to the normal rules.
+                if (endOfArray && value == move.OldStart && !(arrayBegin >= move.OldStart && arrayBegin < move.OldEnd)) continue;
                 if (value < move.OldStart || value >= move.OldEnd) continue;
                 if (move.RowLength > 0 && (value - move.OldStart) % (ulong)move.RowLength != 0) continue;
                 if (ExactSkip(bounds, plain, site, move.OldStart, move.OldEnd, move.NewStart)) continue;
@@ -2187,6 +2266,20 @@ public sealed partial class NewAgeBlob
         AddBoundSites(sites, "game.passives.v0.ScriptPassivesComponent", 0);
         AddBoundSites(sites, "game.passives.v0.ToggledPassivesComponent", 0);
         AddBoundSites(sites, "game.passives.v0.ToggledPassivesComponent", 16);
+        // Level-up selector rows hold begin/end pairs into the slot tables (and side data). The last range of a
+        // table ends exactly where the table ends, so both ends have to move together.
+        AddBoundSites(sites, "game.character_creation.v2.AbilityBonusSelector", 24);
+        AddBoundSites(sites, "game.character_creation.v2.AbilityBonusSelector", 40);
+        AddBoundSites(sites, "game.character_creation.v2.SkillSelector", 24);
+        AddBoundSites(sites, "game.character_creation.v2.SpellSelector", 24);
+        AddBoundSites(sites, "game.character_creation.v2.SpellSelector", 40);
+        AddBoundSites(sites, "game.character_creation.v2.PassiveSelector", 24);
+        AddBoundSites(sites, "game.character_creation.v2.PassiveSelector", 40);
+        AddBoundSites(sites, "game.character_creation.v2.SkillExpertiseSelector", 24);
+        AddBoundSites(sites, "game.character_creation.v2.AbilitySelector", 24);
+        // Equipment picks (Bladesinging's weapon, a new Bard's instrument): the same begin/end pair. Without it the
+        // creation copy's range broke when the table was new (Fighter 5 -> Paladin -> Bard with a lute hung at 75%).
+        AddBoundSites(sites, "game.character_creation.v2.EquipmentSelector", 24);
         _boundSiteCache = sites;
         _boundSiteStamp = _layoutStamp;
         return sites;

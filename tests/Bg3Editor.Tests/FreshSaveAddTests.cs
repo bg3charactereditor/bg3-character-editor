@@ -9,7 +9,7 @@ public class FreshSaveAddTests
     private const string NautiloidAfter = "/tmp/shield-compare/nautiloid-library/nautiloid-library-after.lsv";
     private const string Edited9Hang = "/tmp/shield-compare/v24-hang/nautiloid-v24-edited9-hang75.lsv";
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void The_nautiloid_pair_captures_every_library_kind()
     {
         if (!File.Exists(FreshOriginal) || !File.Exists(NautiloidAfter)) return;
@@ -34,21 +34,21 @@ public class FreshSaveAddTests
         }
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Library_records_add_all_57_kinds_on_the_fresh_save_without_a_same_kind_donor()
     {
         if (!File.Exists(FreshOriginal) || !File.Exists(NautiloidAfter)) return;
         AddAll(LoadCaptureItems(), libraryOnly: true, expectLibrary: true);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Release")]
     public void The_fresh_save_accepts_a_full_57_kind_stress_add()
     {
         if (!File.Exists(FreshOriginal) || !File.Exists(NautiloidAfter)) return;
         AddAll(LoadCaptureItems(), libraryOnly: false, expectLibrary: false);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Release")]
     public void The_fresh_save_accepts_the_43_companion_best_items()
     {
         if (!File.Exists(FreshOriginal)) return;
@@ -59,7 +59,7 @@ public class FreshSaveAddTests
         AddAll(items, libraryOnly: false, expectLibrary: false);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Release")]
     public void The_fresh_save_accepts_the_98_deduplicated_capture_and_companion_items()
     {
         if (!File.Exists(FreshOriginal) || !File.Exists(NautiloidAfter)) return;
@@ -74,7 +74,7 @@ public class FreshSaveAddTests
         AddAll(items, libraryOnly: false, expectLibrary: false);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void The_game_made_nautiloid_saves_keep_each_bag_on_its_own_inventory()
     {
         if (!File.Exists(FreshOriginal) || !File.Exists(NautiloidAfter)) return;
@@ -94,7 +94,7 @@ public class FreshSaveAddTests
             after.Blob.Require("game.inventory.v1.ContainerComponent").RowCount);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void The_edited_9_hang_save_is_refused_for_a_shared_bag_inventory()
     {
         if (!File.Exists(FreshOriginal) || !File.Exists(Edited9Hang)) return;
@@ -118,7 +118,7 @@ public class FreshSaveAddTests
             hang.Blob.Require("game.inventory.v1.ContainerComponent").RowCount);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Adding_a_backpack_creates_its_own_empty_inventory()
     {
         if (!File.Exists(FreshOriginal)) return;
@@ -126,7 +126,7 @@ public class FreshSaveAddTests
         AssertBackpackAdd(libraryOnly: true);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Adding_other_containers_gives_each_one_its_own_empty_inventory()
     {
         if (!File.Exists(FreshOriginal)) return;
@@ -194,7 +194,7 @@ public class FreshSaveAddTests
         }
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Alchemy_pouch_keeps_the_stats_name_already_stored_for_its_template()
     {
         if (!File.Exists(FreshOriginal)) return;
@@ -231,7 +231,7 @@ public class FreshSaveAddTests
         AssertBagInventory(blob, added, snapshot.Entities, expectEmpty: true);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Inherited_stats_containers_add_with_their_own_inventories()
     {
         if (!File.Exists(FreshOriginal)) return;
@@ -277,7 +277,7 @@ public class FreshSaveAddTests
         AssertBagInventory(blob, ids[1], snapshot.Entities, expectEmpty: true);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Copied_items_keep_their_own_icon_records()
     {
         if (!File.Exists(FreshOriginal)) return;
@@ -342,7 +342,7 @@ public class FreshSaveAddTests
         Assert.Equal(48UL, goldEnd - goldBegin);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void AddBatch_writes_the_same_items_as_single_adds()
     {
         if (!File.Exists(FreshOriginal)) return;

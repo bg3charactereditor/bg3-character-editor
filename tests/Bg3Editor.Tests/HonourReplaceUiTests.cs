@@ -12,7 +12,7 @@ namespace Bg3Editor.Tests;
 [Collection("HonourReplace")]
 public class HonourReplaceUiTests
 {
-    private static readonly string SavesRoot = Environment.GetEnvironmentVariable("BG3_TEST_SAVES_ROOT") ?? "/workspace/bg3-editor";
+    private static readonly string SavesRoot = Environment.GetEnvironmentVariable("BG3_TEST_SAVES_ROOT") ?? TestData.Root;
     private static readonly string SampleLsv = Path.Combine(SavesRoot, "honour-test/original/HonourMode.lsv");
     private static readonly string SampleProfile = Path.Combine(SavesRoot, "honour-test/original/profile8.lsf");
     private static readonly string NormalSave = Path.Combine(SavesRoot, "release-v1.2.0-work/stress/infolders/tav-bv821/tav-bv821.lsv");
@@ -42,7 +42,7 @@ public class HonourReplaceUiTests
     private static T? Named<T>(Visual v, string name) where T : Control =>
         v.GetVisualDescendants().OfType<T>().FirstOrDefault(c => c.Name == name);
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Replace_IsOfferedOnlyForHonourSaveInStory()
     {
         Start();

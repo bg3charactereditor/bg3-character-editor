@@ -101,33 +101,39 @@ public static class EquipReadback
             var c1 = after.Characters.FirstOrDefault(c => c.EntityId.Equals(c0.EntityId, StringComparison.OrdinalIgnoreCase));
             if (c1 == null) { Fail("A character is missing from the new save."); return; }
             var edit = edits.Characters.FirstOrDefault(e => e.EntityId.Equals(c0.EntityId, StringComparison.OrdinalIgnoreCase));
+            // Level-ups in the same save change hit points, scores, level, spells, resources, feats, passives and tags by design
+            // (they are checked by the level-up readback); a background change rewrites the background tags; skill picks change the stats row.
+            bool levels = edit != null && edit.LevelUps.Count > 0;
+            bool background = edit?.NewBackground != null;
+            bool skills = edit != null && edit.SkillChanges.Count > 0;
             foreach (var table in new[] { "game.stats.v0.HealthComponent", "game.stats.v3.StatsComponent" })
             {
-                if (table == "game.stats.v3.StatsComponent" && (edit?.Abilities != null || edit?.BaseAbilities != null)) continue;
+                if (table == "game.stats.v3.StatsComponent" && (edit?.Abilities != null || edit?.BaseAbilities != null || levels || skills)) continue;
+                if (table == "game.stats.v0.HealthComponent" && levels) continue;
                 bool h0 = bb.TryOwnerRow(table, c0.EntityIndex, out int r0);
                 bool h1 = ab.TryOwnerRow(table, c1.EntityIndex, out int r1);
                 if (h0 != h1 || (h0 && !bb.Row(table, r0).SequenceEqual(ab.Row(table, r1))))
                     Fail(c0.DisplayName + "'s " + (table.Contains("Health") ? "hit points" : "ability scores") + " changed.");
             }
-            if (edit?.Abilities == null && edit?.BaseAbilities == null && !c0.Abilities.ToArray().SequenceEqual(c1.Abilities.ToArray()))
+            if (edit?.Abilities == null && edit?.BaseAbilities == null && !levels && !c0.Abilities.ToArray().SequenceEqual(c1.Abilities.ToArray()))
                 Fail(c0.DisplayName + "'s ability scores changed.");
-            if (edit?.Level == null && edit?.Experience == null && (c0.Level != c1.Level || c0.EntitledLevel != c1.EntitledLevel || c0.Experience != c1.Experience))
+            if (edit?.Level == null && edit?.Experience == null && !levels && (c0.Level != c1.Level || c0.EntitledLevel != c1.EntitledLevel || c0.Experience != c1.Experience))
                 Fail(c0.DisplayName + "'s level or experience changed.");
-            if ((edit == null || (edit.AddedSpells.Count == 0 && edit.RemovedSpells.Count == 0))
+            if (!levels && (edit == null || (edit.AddedSpells.Count == 0 && edit.RemovedSpells.Count == 0))
                 && !c0.KnownSpells.Select(k => k.Prototype + (k.Prepared ? "+" : "")).SequenceEqual(c1.KnownSpells.Select(k => k.Prototype + (k.Prepared ? "+" : ""))))
                 Fail(c0.DisplayName + "'s spells changed.");
-            if ((edit == null || edit.ResourceEdits.Count == 0)
+            if (!levels && (edit == null || edit.ResourceEdits.Count == 0)
                 && !c0.Resources.Select(r => r.ResourceId + "/" + r.Level + "/" + r.Current + "/" + r.Max).SequenceEqual(c1.Resources.Select(r => r.ResourceId + "/" + r.Level + "/" + r.Current + "/" + r.Max)))
                 Fail(c0.DisplayName + "'s spell slots or other resources changed.");
-            if ((edit == null || (edit.AddedFeats.Count == 0 && edit.AddedBonusFeats.Count == 0))
+            if (!levels && (edit == null || (edit.AddedFeats.Count == 0 && edit.AddedBonusFeats.Count == 0))
                 && (!c0.Feats.Select(f => f.Id).SequenceEqual(c1.Feats.Select(f => f.Id)) || !c0.BonusFeats.Select(f => f.Name).SequenceEqual(c1.BonusFeats.Select(f => f.Name))))
                 Fail(c0.DisplayName + "'s feats changed.");
-            if ((edit == null || (edit.AddedPassives.Count == 0 && edit.RemovedPassives.Count == 0 && edit.AddedBonusFeats.Count == 0))
+            if (!levels && !background && (edit == null || (edit.AddedPassives.Count == 0 && edit.RemovedPassives.Count == 0 && edit.AddedBonusFeats.Count == 0))
                 && !c0.ScriptPassives.SequenceEqual(c1.ScriptPassives))
                 Fail(c0.DisplayName + "'s passives changed.");
-            if (!c0.ToggledPassives.Select(t => t.Id + t.Enabled).SequenceEqual(c1.ToggledPassives.Select(t => t.Id + t.Enabled)))
+            if (!levels && !c0.ToggledPassives.Select(t => t.Id + t.Enabled).SequenceEqual(c1.ToggledPassives.Select(t => t.Id + t.Enabled)))
                 Fail(c0.DisplayName + "'s toggled passives changed.");
-            if ((edit == null || (edit.AddedTags.Count == 0 && edit.RemovedTags.Count == 0)) && !c0.StoryTags.SequenceEqual(c1.StoryTags))
+            if (!levels && !background && (edit == null || (edit.AddedTags.Count == 0 && edit.RemovedTags.Count == 0)) && !c0.StoryTags.SequenceEqual(c1.StoryTags))
                 Fail(c0.DisplayName + "'s tags changed.");
         }
     }

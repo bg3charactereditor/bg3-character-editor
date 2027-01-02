@@ -37,7 +37,7 @@ internal static class EquipFixtures
 /// <summary>"Equip it for me" slot and hand rules.</summary>
 public class GearEquipPlannerTests
 {
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Two_handed_main_takes_off_the_shield_and_keeps_the_off_hand_request_in_the_bags()
     {
         var ch = EquipFixtures.Fighter((3, "WPN_Longsword"), (4, "ARM_Shield"));
@@ -52,7 +52,7 @@ public class GearEquipPlannerTests
         Assert.Equal("ARM_Shield", plan.ExtraRemovals[0].Item.Stats);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Shield_goes_on_with_a_one_handed_main_but_not_with_a_two_handed_one()
     {
         var ok = GearEquipPlanner.Plan(EquipFixtures.Fighter(), new[] { EquipFixtures.Req(0, "meleeMain", "WPN_Longsword"), EquipFixtures.Req(1, "meleeOff", "ARM_Shield") });
@@ -62,7 +62,7 @@ public class GearEquipPlannerTests
         Assert.Contains("two-handed", EquipFixtures.D(no, 0).Reason);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Dual_wield_needs_two_light_weapons_or_the_Dual_Wielder_feat()
     {
         var light = GearEquipPlanner.Plan(EquipFixtures.Fighter(), new[] { EquipFixtures.Req(0, "meleeMain", "WPN_Shortsword"), EquipFixtures.Req(1, "meleeOff", "WPN_Dagger") });
@@ -75,7 +75,7 @@ public class GearEquipPlannerTests
         Assert.Equal(EquipSlots.MeleeOff, EquipFixtures.D(withFeat, 1).Slot);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void New_one_handed_main_takes_off_an_off_hand_weapon_it_cannot_be_dual_wielded_with()
     {
         var plan = GearEquipPlanner.Plan(EquipFixtures.Fighter((3, "WPN_Dagger"), (4, "WPN_Dagger")), new[] { EquipFixtures.Req(0, "meleeMain", "WPN_Longsword") });
@@ -84,7 +84,7 @@ public class GearEquipPlannerTests
         Assert.Equal(EquipSlots.MeleeOff, plan.ExtraRemovals[0].Item.Slot);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Unknown_item_in_the_off_hand_keeps_the_new_main_weapon_in_the_bags()
     {
         var plan = GearEquipPlanner.Plan(EquipFixtures.Fighter((4, "NOT_A_REAL_STATS_NAME")), new[] { EquipFixtures.Req(0, "meleeMain", "WPN_Longsword") });
@@ -93,7 +93,7 @@ public class GearEquipPlannerTests
         Assert.Empty(plan.ExtraRemovals);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Two_rings_use_both_slots_and_a_kept_ring_keeps_its_slot()
     {
         var both = GearEquipPlanner.Plan(EquipFixtures.Fighter(), new[] { EquipFixtures.Req(0, "ring1", "MAG_RiskyAttack_Ring"), EquipFixtures.Req(1, "ring2", "MAG_PHB_Ring_Of_Protection") });
@@ -112,7 +112,7 @@ public class GearEquipPlannerTests
         Assert.Equal(EquipOutcome.KeepInBags, EquipFixtures.D(none, 0).Outcome);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Two_handed_bow_takes_off_a_ranged_off_hand_item()
     {
         var plan = GearEquipPlanner.Plan(EquipFixtures.Fighter((5, "WPN_HandCrossbow"), (6, "WPN_HandCrossbow")), new[] { EquipFixtures.Req(0, "ranged", "WPN_Longbow") });
@@ -120,7 +120,7 @@ public class GearEquipPlannerTests
         Assert.Equal(EquipSlots.RangedOff, Assert.Single(plan.ExtraRemovals).Item.Slot);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Spell_slot_items_stay_in_the_bags_with_the_equip_in_game_note()
     {
         var plan = GearEquipPlanner.Plan(EquipFixtures.Fighter(), new[]
@@ -137,7 +137,7 @@ public class GearEquipPlannerTests
         Assert.Equal(EquipOutcome.Equip, EquipFixtures.D(plan, 2).Outcome);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Long_rest_charge_items_stay_in_the_bags_with_their_own_note()
     {
         var plan = GearEquipPlanner.Plan(EquipFixtures.Fighter(), new[] { EquipFixtures.Req(0, "amulet", "MAG_OfTheDevout_Amulet") });
@@ -145,7 +145,7 @@ public class GearEquipPlannerTests
         Assert.Contains("Channel Divinity charge", EquipFixtures.D(plan, 0).BagNote);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Unknown_data_wrong_slot_shapeshift_and_missing_inventories_keep_items_in_the_bags()
     {
         Assert.Equal(EquipOutcome.KeepInBags, EquipFixtures.D(GearEquipPlanner.Plan(EquipFixtures.Fighter(), new[] { EquipFixtures.Req(0, "helmet", "NOT_A_REAL_STATS_NAME") }), 0).Outcome);
@@ -160,7 +160,7 @@ public class GearEquipPlannerTests
         Assert.Equal(EquipOutcome.KeepInBags, EquipFixtures.D(GearEquipPlanner.Plan(noInv, new[] { EquipFixtures.Req(0, "helmet", "MAG_Infernal_Metal_Helmet") }), 0).Outcome);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Preview_lists_each_slot_what_comes_off_and_what_stays_in_the_bags()
     {
         var plan = GearEquipPlanner.Plan(EquipFixtures.Fighter((0, "UNI_ARM_Sarevok_Horned_Helmet")), new[]
@@ -177,7 +177,7 @@ public class GearEquipPlannerTests
 /// <summary>Proficiency warnings for "Equip it for me".</summary>
 public class EquipProficiencyTests
 {
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Fighter_in_heavy_armour_and_greatsword_gets_no_warning()
     {
         var plan = GearEquipPlanner.Plan(EquipFixtures.Fighter(), new[]
@@ -189,7 +189,7 @@ public class EquipProficiencyTests
         Assert.Empty(plan.ProficiencyWarnings);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Wizard_in_plate_and_shield_is_warned_by_name_and_item()
     {
         // A High Elf wizard: no armour or shield proficiency. (Humans get shields and light armour from Human Militia.)
@@ -200,14 +200,14 @@ public class EquipProficiencyTests
         Assert.True(plan.ProficiencyWarnings.Any(w => w.Contains("Gale") && w.Contains("ARM_Shield")), all);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Human_militia_gives_shields_so_a_human_wizard_with_a_shield_is_not_warned()
     {
         var gale = EquipFixtures.Make("Gale", "Human", new[] { new CharacterClass("Wizard", "") }, new string[0], new (int, string)[0]);
         Assert.Empty(GearEquipPlanner.Plan(gale, new[] { EquipFixtures.Req(0, "meleeOff", "ARM_Shield") }).ProficiencyWarnings);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Self_proficient_armour_needs_no_class_proficiency()
     {
         var gale = EquipFixtures.Make("Gale", "Human", new[] { new CharacterClass("Wizard", "") }, new string[0], new (int, string)[0]);
@@ -215,7 +215,7 @@ public class EquipProficiencyTests
         Assert.Empty(plan.ProficiencyWarnings);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Unknown_class_says_it_could_not_tell()
     {
         var who = EquipFixtures.Make("Minthara", "Drow_Lolth", new CharacterClass[0], new string[0], new (int, string)[0]);
@@ -227,7 +227,7 @@ public class EquipProficiencyTests
 /// <summary>Slot and spell-slot data from the game's stat files.</summary>
 public class GearEquipDataTests
 {
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Every_gear_set_item_has_complete_slot_data()
     {
         var missing = new List<string>();
@@ -247,7 +247,7 @@ public class GearEquipDataTests
         Assert.Empty(missing.Distinct());
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Long_rest_spell_slot_items_are_flagged()
     {
         Assert.True(GearEquipData.Find("MAG_BG_OfDevotion_Shield")!.GrantsSpellSlot);
@@ -277,7 +277,7 @@ public class ItemEquipperSaveTests
         return GearEquipSetup.CheckedAdditions(preview, equip);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Placement_label_uses_real_placement_not_the_wielded_mark()
     {
         var (loaded, laezel) = Load();
@@ -294,7 +294,7 @@ public class ItemEquipperSaveTests
         Assert.Equal("carried", labels[bagSword.EntityId]);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Equip_on_puts_the_set_on_moves_old_gear_to_her_bags_and_reads_back()
     {
         string before = EquipFixtures.Sha(EquipFixtures.Source);
@@ -333,7 +333,7 @@ public class ItemEquipperSaveTests
         Assert.Equal(laezel.Level, lz.Level);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Equip_off_leaves_everything_worn_as_it_was()
     {
         var (loaded, laezel) = Load();
@@ -353,7 +353,7 @@ public class ItemEquipperSaveTests
         }
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Readback_refuses_a_placement_that_does_not_match_the_plan()
     {
         var (loaded, laezel) = Load();

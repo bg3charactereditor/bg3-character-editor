@@ -76,7 +76,7 @@ public class GearSetUiTests
         return dict.TryGetValue(entity, out var list) ? list : new List<ItemAddition>();
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Inventory_tab_has_the_build_gear_sets_button_and_window_opens_at_1080x680()
     {
         var window = Open("Lae'zel");
@@ -101,7 +101,7 @@ public class GearSetUiTests
         Pump();
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Search_filters_the_build_list()
     {
         var window = Open("Tav Test");
@@ -118,7 +118,7 @@ public class GearSetUiTests
         Pump();
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Add_checked_items_queues_them_through_the_pending_list_for_the_selected_character_only()
     {
         var window = Open("Lae'zel");
@@ -143,7 +143,7 @@ public class GearSetUiTests
         Pump();
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Lowering_scores_needs_the_confirmation_tick()
     {
         var window = Open("Lae'zel");
@@ -172,7 +172,7 @@ public class GearSetUiTests
         Pump();
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Nothing_in_the_gear_window_sits_under_the_scrollbar()
     {
         var window = Open("Lae'zel");

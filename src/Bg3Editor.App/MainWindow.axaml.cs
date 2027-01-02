@@ -100,6 +100,7 @@ public partial class MainWindow : Window
         UpdateThemeButton();
         Opened += OnOpened;
         InstallGearSetsUi();
+        InstallBuildPresetsUi();
         InstallHonourBackupUi();
         Closing += (_, _) => SaveUiSettings();
     }
@@ -296,7 +297,9 @@ public partial class MainWindow : Window
             _equipKeep.Clear();
             _equipWarnings.Clear();
             _pendingFeats.Clear();
+            _pendingLevelUps.Clear();
             _pendingBonusFeats.Clear();
+            _pendingSkills.Clear();
             _pendingInspiration = null;
             _pendingTadpoles = null;
             _pendingHonour = null;
@@ -455,6 +458,7 @@ public partial class MainWindow : Window
             : "This character is not carrying gold. Setting gold adds a gold stack through the same safe item path used by Add item.";
         ApprovalBox.Text = (edit?.Approval ?? member.Approval)?.ToString() ?? "";
         ApprovalBox.IsEnabled = member.CanEditApproval;
+        ShowBackground(member, edit);
         ApprovalHint.Text = member.CanEditApproval
             ? "How much this companion likes your character."
             : "This character has no approval rating to change.";
@@ -478,9 +482,12 @@ public partial class MainWindow : Window
 
         ShowCarried(member);
         ShowResources(member, edit);
+        ShowLevelUps(member);
         ShowFeats(member);
+        ShowSkills(member);
         ShowSpells(member);
         ShowPassives(member);
+        ShowRacialTraits(member);
         ShowTags(member);
         EnsureFeatCatalog();
         EnsureResourceCatalog();
@@ -674,7 +681,11 @@ public partial class MainWindow : Window
         StatusText.Text = name + " was removed from the queued items.";
     }
 
-    private void OnKeepChanges(object? sender, RoutedEventArgs e) => TryKeepChanges();
+    private void OnKeepChanges(object? sender, RoutedEventArgs e)
+    {
+        // The level-up section follows the kept Level, so "Take this level" is available without saving first.
+        if (TryKeepChanges()) RefreshLevelUpsForPendingLevel(force: true);
+    }
 
     private bool TryKeepChanges()
     {
@@ -748,6 +759,9 @@ public partial class MainWindow : Window
             edit.ResourceEdits = ReadResourceEdits(_selected);
             edit.AddedFeats = ReadFeatAdds(_selected);
             edit.AddedBonusFeats = ReadBonusFeatAdds(_selected);
+            edit.SkillChanges = ReadSkillChanges(_selected);
+            if (_pendingLevelUps.TryGetValue(_selected.EntityId, out var levelUps))
+                edit.LevelUps = levelUps.ToList();
             if (_pendingPassiveAdds.TryGetValue(_selected.EntityId, out var passiveAdds))
                 edit.AddedPassives = passiveAdds.ToList();
             if (_pendingPassiveRemoves.TryGetValue(_selected.EntityId, out var passiveRemoves))
@@ -756,6 +770,9 @@ public partial class MainWindow : Window
                 edit.AddedTags = tagAdds.ToList();
             if (_pendingTagRemoves.TryGetValue(_selected.EntityId, out var tagRemoves))
                 edit.RemovedTags = tagRemoves.ToList();
+
+            string? newBackground = SelectedBackgroundChange();
+            if (newBackground != null) edit.NewBackground = newBackground;
 
             ValidateLocal(edit, _selected);
             if (HasAnyChange(edit))
@@ -787,7 +804,59 @@ public partial class MainWindow : Window
         || edit.RemovedPassives.Count > 0
         || edit.AddedTags.Count > 0
         || edit.RemovedTags.Count > 0
-        || edit.ResourceEdits.Count > 0;
+        || edit.ResourceEdits.Count > 0
+        || edit.NewBackground != null
+        || edit.SkillChanges.Count > 0
+        || edit.LevelUps.Count > 0;
+
+    private static readonly List<BackgroundInfo> ChoosableBackgrounds = BackgroundCatalog.BuiltIn.Where(b => !b.DarkUrgeOnly).ToList();
+    private bool _showingBackground;
+
+    /// <summary>Fills the Background card: the current background and its skills, and the choices, or why it cannot change.</summary>
+    private void ShowBackground(PartyMember member, CharacterEdit? edit)
+    {
+        _showingBackground = true;
+        try
+        {
+            var current = BackgroundCatalog.Find(member.BackgroundId);
+            BackgroundCurrentText.Text = current == null
+                ? "Current background: " + (member.BackgroundId.Length == 0 ? "not recorded in this save" : "not a base-game background")
+                : $"Current background: {current.DisplayName} (skills: {current.SkillText})";
+            string? blocked = BackgroundCatalog.BlockReason(member.BackgroundRole, member.DisplayName);
+            if (blocked == null && !member.CanChangeBackground)
+                blocked = $"{member.DisplayName}'s own id could not be found in this save, so the background cannot be changed.";
+            if (blocked != null)
+            {
+                BackgroundBox.ItemsSource = current == null ? new List<string>() : new List<string> { current.DisplayName };
+                BackgroundBox.SelectedIndex = current == null ? -1 : 0;
+                BackgroundBox.IsEnabled = false;
+                BackgroundHint.Text = blocked;
+                return;
+            }
+            var names = ChoosableBackgrounds.Select(b => b.DisplayName).ToList();
+            BackgroundBox.ItemsSource = names;
+            var shown = BackgroundCatalog.Find(edit?.NewBackground) ?? current;
+            BackgroundBox.SelectedIndex = shown == null ? -1 : names.IndexOf(shown.DisplayName);
+            BackgroundBox.IsEnabled = true;
+            BackgroundHint.Text = "Changing the background swaps its two skills, its story tag and its Inspiration goals together. You confirm it with a warning when you save. The Skills tab shows the new background's skills as soon as you pick one."
+                + (member.BackgroundRole == BackgroundRole.Origin
+                    ? $" {member.DisplayName} is an origin character: their own story scenes were written for their usual background."
+                    : "");
+        }
+        finally
+        {
+            _showingBackground = false;
+        }
+    }
+
+    /// <summary>The id of the background chosen on the Background card, or null when it is unchanged.</summary>
+    private string? SelectedBackgroundChange()
+    {
+        if (_selected == null || !BackgroundBox.IsEnabled || BackgroundBox.SelectedItem is not string name) return null;
+        var chosen = BackgroundCatalog.Find(name);
+        if (chosen == null || chosen.Id.Equals(_selected.BackgroundId, StringComparison.OrdinalIgnoreCase)) return null;
+        return chosen.Id;
+    }
 
     private async void OnSaveCopy(object? sender, RoutedEventArgs e)
     {
@@ -806,6 +875,16 @@ public partial class MainWindow : Window
             edit.AddedItems = pair.Value.ToList();
             edit.EquipKeepTemplates = _equipKeep.TryGetValue(pair.Key, out var keep) ? keep.ToList() : new List<string>();
         }
+        foreach (var pair in _pendingSkills.Where(p => p.Value.Count > 0))
+        {
+            var edit = _pending.Values.FirstOrDefault(c => c.EntityId == pair.Key);
+            if (edit == null)
+            {
+                edit = new CharacterEdit { EntityId = pair.Key };
+                _pending[pair.Key] = edit;
+            }
+            edit.SkillChanges = SkillChangeList(pair.Value);
+        }
         if (!TryKeepPartyChanges())
         {
             SaveButton.IsEnabled = true;
@@ -820,6 +899,41 @@ public partial class MainWindow : Window
                 if (!storyWarnings.Contains(warning)) storyWarnings.Add(warning);
         }
         foreach (var edit in _pending.Values) edit.ConfirmStoryTags = false;
+        var racialWarnings = new List<string>();
+        foreach (var edit in _pending.Values)
+        {
+            edit.ConfirmRacialTraits = false;
+            if (!edit.AddedPassives.Any(p => RacialTraitCatalog.FindPassive(p) != null)) continue;
+            var member = _loaded?.Characters.FirstOrDefault(c => c.EntityId == edit.EntityId);
+            if (member == null) continue;
+            try
+            {
+                foreach (var w in SaveService.CheckRacialTraits(member, edit.AddedPassives, edit.RemovedPassives, NameCatalog))
+                    if (!racialWarnings.Contains(w)) racialWarnings.Add(w);
+            }
+            catch (Exception ex)
+            {
+                StatusText.Text = "Nothing was saved. " + ex.Message;
+                SaveButton.IsEnabled = true;
+                EditorPanel.IsEnabled = _selected != null;
+                return;
+            }
+        }
+        if (racialWarnings.Count > 0)
+        {
+            bool confirmedRacial = await new ConfirmStoryTagsWindow(racialWarnings, "Racial traits",
+                "These racial traits will be added. The characters keep their own race and looks. Your original save is never changed.")
+                .ShowDialog<bool>(this);
+            if (!confirmedRacial)
+            {
+                StatusText.Text = "Nothing was saved. Racial traits need Save anyway in the confirmation window, or remove them from the queue.";
+                SaveButton.IsEnabled = true;
+                EditorPanel.IsEnabled = _selected != null;
+                return;
+            }
+            foreach (var edit in _pending.Values)
+                if (edit.AddedPassives.Any(p => RacialTraitCatalog.FindPassive(p) != null)) edit.ConfirmRacialTraits = true;
+        }
         if (storyWarnings.Count > 0)
         {
             bool confirmed = await new ConfirmStoryTagsWindow(storyWarnings).ShowDialog<bool>(this);
@@ -831,6 +945,33 @@ public partial class MainWindow : Window
                 return;
             }
             foreach (var edit in _pending.Values) edit.ConfirmStoryTags = true;
+        }
+        var backgroundWarnings = new List<string>();
+        foreach (var edit in _pending.Values)
+        {
+            edit.ConfirmBackgroundChange = false;
+            if (edit.NewBackground == null) continue;
+            var member = _loaded?.Characters.FirstOrDefault(c => c.EntityId == edit.EntityId);
+            var from = BackgroundCatalog.Find(member?.BackgroundId);
+            var to = BackgroundCatalog.Find(edit.NewBackground);
+            if (member == null || from == null || to == null) continue;
+            backgroundWarnings.AddRange(BackgroundCatalog.Warnings(member.DisplayName, member.BackgroundRole, from, to));
+            backgroundWarnings.AddRange(SaveService.BackgroundSkillNotes(member, edit));
+        }
+        if (backgroundWarnings.Count > 0)
+        {
+            bool go = await new ConfirmStoryTagsWindow(backgroundWarnings, "Change background",
+                "Changing a background changes the character's two background skills, the story tag dialogue checks, and which Inspiration goals they can complete. The editor changes all of these together in the new copy. Your original save is never changed.")
+                .ShowDialog<bool>(this);
+            if (!go)
+            {
+                StatusText.Text = "Nothing was saved. A background change needs Save anyway in the confirmation window.";
+                SaveButton.IsEnabled = true;
+                EditorPanel.IsEnabled = _selected != null;
+                return;
+            }
+            foreach (var edit in _pending.Values)
+                if (edit.NewBackground != null) edit.ConfirmBackgroundChange = true;
         }
         var equipWarnings = new List<string>();
         foreach (var edit in _pending.Values)
@@ -844,6 +985,41 @@ public partial class MainWindow : Window
             if (!go)
             {
                 StatusText.Text = "Nothing was saved. The proficiency warning needs Save anyway, or remove the queued items.";
+                SaveButton.IsEnabled = true;
+                EditorPanel.IsEnabled = _selected != null;
+                return;
+            }
+        }
+        var skillLines = SkillConfirmLines(out var skillErrors);
+        if (skillErrors.Count > 0)
+        {
+            StatusText.Text = "Nothing was saved. " + skillErrors[0];
+            SaveButton.IsEnabled = true;
+            EditorPanel.IsEnabled = _selected != null;
+            return;
+        }
+        if (skillLines.Count > 0)
+        {
+            bool go = await new ConfirmStoryTagsWindow(skillLines, "Skill changes",
+                "These skill picks will be changed in the new copy, in both places the game records them. The in-game sheet and rolls should show them after loading. Your original save is never changed.")
+                .ShowDialog<bool>(this);
+            if (!go)
+            {
+                StatusText.Text = "Nothing was saved. Skill changes need Save anyway in the confirmation window.";
+                SaveButton.IsEnabled = true;
+                EditorPanel.IsEnabled = _selected != null;
+                return;
+            }
+        }
+        var levelUpLines = LevelUpWarnings();
+        if (levelUpLines.Count > 0)
+        {
+            bool go = await new ConfirmStoryTagsWindow(levelUpLines, "Level-up choices",
+                "The editor will take these levels for you instead of the game's level-up screen:")
+                .ShowDialog<bool>(this);
+            if (!go)
+            {
+                StatusText.Text = "Nothing was saved. Queued level-ups need Save anyway, or remove them.";
                 SaveButton.IsEnabled = true;
                 EditorPanel.IsEnabled = _selected != null;
                 return;
@@ -1016,11 +1192,18 @@ public partial class MainWindow : Window
         }
         foreach (var passive in added)
         {
-            PassivePanel.Children.Add(new TextBlock
+            var pendingRow = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), Margin = new Avalonia.Thickness(0, 2, 0, 2) };
+            pendingRow.Children.Add(new TextBlock
             {
-                Text = PassiveNames.Display(passive) + " will be added.",
-                Foreground = Avalonia.Media.Brushes.DimGray
+                Text = PassiveNames.Display(passive) + (RacialTraitCatalog.IsRacialPassive(passive) ? " (racial trait)" : "") + " will be added.",
+                Foreground = Avalonia.Media.Brushes.DimGray,
+                VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center
             });
+            var undo = new Button { Content = "Undo", Tag = passive, Margin = new Avalonia.Thickness(8, 0, 0, 0) };
+            undo.Click += OnUndoPassiveAdd;
+            Grid.SetColumn(undo, 1);
+            pendingRow.Children.Add(undo);
+            PassivePanel.Children.Add(pendingRow);
         }
         if (member.ScriptPassives.Count == 0 && added.Count == 0)
             PassivePanel.Children.Add(new TextBlock { Text = "No script passives are stored for this character.", Foreground = Avalonia.Media.Brushes.DimGray });
@@ -1268,6 +1451,95 @@ public partial class MainWindow : Window
 
     private void OnRemoveSpell(object? sender, RoutedEventArgs e) => RefuseSpellEdit();
 
+    private bool _racialGroupsFilled;
+
+    private void ShowRacialTraits(PartyMember member)
+    {
+        if (!_racialGroupsFilled)
+        {
+            _racialGroupsFilled = true;
+            RacialGroupBox.ItemsSource = RacialTraitCatalog.GroupOrder.Where(g => RacialTraitCatalog.All.Any(t => t.Group == g)).ToList();
+        }
+        var race = SaveService.RaceOf(member);
+        RacialHint.Text = member.DisplayName + " is " + race.Display + ". Racial traits are added the same way the game stores a console-granted passive: the character's race, looks and dialogue stay the same. "
+            + "A trait their own race gives can't be added again or removed. Racial spells and racial skill, speed or hit-point bonuses are shown for reference and can't be added. Added traits appear under Passives and story buffs, where they can be removed again.";
+        if (RacialGroupBox.SelectedItem == null) RacialGroupBox.SelectedIndex = 0;
+        else FillRacialPanel(member);
+    }
+
+    private void OnRacialGroupChanged(object? sender, SelectionChangedEventArgs e)
+    {
+        if (_selected != null) FillRacialPanel(_selected);
+    }
+
+    private void FillRacialPanel(PartyMember member)
+    {
+        RacialPanel.Children.Clear();
+        if (RacialGroupBox.SelectedItem is not string group) return;
+        var catalog = NameCatalog;
+        var race = SaveService.RaceOf(member);
+        var removed = _pendingPassiveRemoves.GetValueOrDefault(member.EntityId) ?? new List<string>();
+        var added = _pendingPassiveAdds.GetValueOrDefault(member.EntityId) ?? new List<string>();
+        var stored = member.ScriptPassives.Where(p => !removed.Contains(p, StringComparer.OrdinalIgnoreCase)).ToList();
+        foreach (var trait in RacialTraitCatalog.All.Where(t => t.Group == group))
+        {
+            string name = RacialTraitCatalog.DisplayName(trait, catalog);
+            var row = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), Margin = new Avalonia.Thickness(0, 2, 0, 2) };
+            var text = new StackPanel();
+            text.Children.Add(new TextBlock { Text = name + (trait.Kind == RacialTraitKind.Spell ? " (racial spell)" : trait.Kind == RacialTraitKind.Feature ? " (race feature)" : ""), FontWeight = Avalonia.Media.FontWeight.SemiBold, TextWrapping = Avalonia.Media.TextWrapping.Wrap });
+            text.Children.Add(new TextBlock { Text = trait.GivenTo + ". " + trait.Description, TextWrapping = Avalonia.Media.TextWrapping.Wrap, Foreground = Avalonia.Media.Brushes.DimGray, FontSize = 12 });
+            string reason;
+            bool pending = trait.Kind == RacialTraitKind.Passive && added.Contains(trait.Id, StringComparer.OrdinalIgnoreCase);
+            if (pending) reason = "";
+            else if (!trait.CanAdd) reason = trait.RefuseReason;
+            else reason = RacialTraitCatalog.Check(trait, member.DisplayName, race, stored, added, catalog).Refuse;
+            if (reason.Length > 0)
+                text.Children.Add(new TextBlock { Name = "RacialRefuse", Text = reason, TextWrapping = Avalonia.Media.TextWrapping.Wrap, Foreground = Avalonia.Media.Brushes.DarkOrange, FontSize = 12 });
+            row.Children.Add(text);
+            var button = new Button
+            {
+                Content = pending ? "Queued" : "Add",
+                IsEnabled = !pending && reason.Length == 0 && member.CanAddBonusFeats,
+                Tag = trait.Id,
+                Margin = new Avalonia.Thickness(8, 0, 0, 0),
+                VerticalAlignment = Avalonia.Layout.VerticalAlignment.Top
+            };
+            if (trait.Kind == RacialTraitKind.Passive) button.Click += OnAddRacialTrait;
+            else button.IsVisible = false;
+            Grid.SetColumn(button, 1);
+            row.Children.Add(button);
+            RacialPanel.Children.Add(row);
+        }
+    }
+
+    private void OnAddRacialTrait(object? sender, RoutedEventArgs e)
+    {
+        if (_loaded == null || _selected == null || sender is not Button { Tag: string id }) return;
+        try
+        {
+            var trait = RacialTraitCatalog.FindPassive(id) ?? throw new InvalidOperationException("That racial trait is not known.");
+            if (!_pendingPassiveAdds.TryGetValue(_selected.EntityId, out var adds))
+            {
+                adds = new List<string>();
+                _pendingPassiveAdds[_selected.EntityId] = adds;
+            }
+            var removed = _pendingPassiveRemoves.GetValueOrDefault(_selected.EntityId) ?? new List<string>();
+            var stored = _selected.ScriptPassives.Where(p => !removed.Contains(p, StringComparer.OrdinalIgnoreCase)).ToList();
+            var (refuse, _) = RacialTraitCatalog.Check(trait, _selected.DisplayName, SaveService.RaceOf(_selected), stored, adds, NameCatalog);
+            if (refuse.Length > 0) throw new InvalidOperationException(refuse);
+            if (!adds.Contains(trait.Id, StringComparer.OrdinalIgnoreCase)) adds.Add(trait.Id);
+            ShowPassives(_selected);
+            ShowSkills(_selected);
+            FillRacialPanel(_selected);
+            StatusText.Text = RacialTraitCatalog.DisplayName(trait, NameCatalog) + " is ready to add. You'll see what it does and confirm when you save. Choose Keep these changes, then Save Edited Copy.";
+            RefreshPendingSummary();
+        }
+        catch (Exception ex)
+        {
+            StatusText.Text = ex.Message;
+        }
+    }
+
     private void RefuseSpellEdit()
     {
         try { SpellBookStore.RefuseEdit(); }
@@ -1291,6 +1563,7 @@ public partial class MainWindow : Window
             if (!adds.Contains(id, StringComparer.OrdinalIgnoreCase)) adds.Add(id);
             _pendingPassiveRemoves.GetValueOrDefault(_selected.EntityId)?.RemoveAll(name => name.Equals(id, StringComparison.OrdinalIgnoreCase));
             ShowPassives(_selected);
+            ShowSkills(_selected);
             StatusText.Text = PassiveNames.Display(id) + " is ready to add. Choose Keep these changes, then Save Edited Copy.";
             RefreshPendingSummary();
         }
@@ -1298,6 +1571,17 @@ public partial class MainWindow : Window
         {
             StatusText.Text = ex.Message;
         }
+    }
+
+    private void OnUndoPassiveAdd(object? sender, RoutedEventArgs e)
+    {
+        if (_selected == null || sender is not Button { Tag: string passive }) return;
+        _pendingPassiveAdds.GetValueOrDefault(_selected.EntityId)?.RemoveAll(name => name.Equals(passive, StringComparison.OrdinalIgnoreCase));
+        ShowPassives(_selected);
+        ShowSkills(_selected);
+        FillRacialPanel(_selected);
+        StatusText.Text = PassiveNames.Display(passive) + " is no longer queued.";
+        RefreshPendingSummary();
     }
 
     private void OnRemovePassive(object? sender, RoutedEventArgs e)
@@ -1311,6 +1595,8 @@ public partial class MainWindow : Window
         if (!removed.Contains(passive, StringComparer.OrdinalIgnoreCase)) removed.Add(passive);
         _pendingPassiveAdds.GetValueOrDefault(_selected.EntityId)?.RemoveAll(name => name.Equals(passive, StringComparison.OrdinalIgnoreCase));
         ShowPassives(_selected);
+        ShowSkills(_selected);
+        FillRacialPanel(_selected);
         StatusText.Text = PassiveNames.Display(passive) + " is ready to remove. Choose Keep these changes, then Save Edited Copy.";
         RefreshPendingSummary();
     }
@@ -1652,8 +1938,12 @@ public partial class MainWindow : Window
         if (featAdds > 0) parts.Add(featAdds + " feat change(s)");
         int passiveAdds = _pendingPassiveAdds.Values.Sum(list => list.Count) + _pendingPassiveRemoves.Values.Sum(list => list.Count);
         if (passiveAdds > 0) parts.Add(passiveAdds + " passive change(s)");
+        int levelUpCount = _pendingLevelUps.Values.Sum(list => list.Count);
+        if (levelUpCount > 0) parts.Add(levelUpCount + " level-up(s)");
         int tagChanges = _pendingTagAdds.Values.Sum(list => list.Count) + _pendingTagRemoves.Values.Sum(list => list.Count);
         if (tagChanges > 0) parts.Add(tagChanges + " tag change(s)");
+        int skillChanges = _pendingSkills.Values.Sum(map => map.Count);
+        if (skillChanges > 0) parts.Add(skillChanges + " skill change(s)");
 
         if (_loaded.CanEditInspiration && int.TryParse(InspirationBox.Text, out int inspiration) && inspiration != _loaded.Inspiration)
             parts.Add("Inspiration");
@@ -2246,17 +2536,19 @@ public partial class MainWindow : Window
         InventoryPendingDot.IsVisible = InventoryHasPending();
         FeatsPendingDot.IsVisible = FeatsHavePending();
         TagsPendingDot.IsVisible = TagsHavePending();
+        SkillsPendingDot.IsVisible = SkillsHavePending();
         PartyPendingDot.IsVisible = parts.Any(part => part is "Inspiration" or "Illithid Tadpoles" or "Honour Ruleset" or "Difficulty" or "Save header repair")
             || ApprovalPending();
     }
 
     private bool CharacterHasPending()
     {
-        if (_selected == null) return _pending.Values.Any(edit => edit.Experience.HasValue || edit.Level.HasValue || edit.Abilities != null || edit.BaseAbilities != null || edit.ResourceEdits.Count > 0);
+        if (_selected == null) return _pending.Values.Any(edit => edit.Experience.HasValue || edit.Level.HasValue || edit.Abilities != null || edit.BaseAbilities != null || edit.ResourceEdits.Count > 0 || edit.NewBackground != null);
         if (_pending.TryGetValue(_selected.EntityId, out var edit)
-            && (edit.Experience.HasValue || edit.Level.HasValue || edit.Abilities != null || edit.BaseAbilities != null || edit.ResourceEdits.Count > 0))
+            && (edit.Experience.HasValue || edit.Level.HasValue || edit.Abilities != null || edit.BaseAbilities != null || edit.ResourceEdits.Count > 0 || edit.NewBackground != null))
             return true;
-        return FieldChanged(XpBox, _selected.InParty ? _selected.Experience.ToString() : XpBox.Text)
+        return SelectedBackgroundChange() != null
+            || FieldChanged(XpBox, _selected.InParty ? _selected.Experience.ToString() : XpBox.Text)
             || FieldChanged(LevelBox, Math.Max(_selected.Level, _selected.EntitledLevel).ToString())
             || FieldChanged(StrBox, _selected.Abilities.Strength.ToString())
             || FieldChanged(BaseStrBox, _selected.BaseAbilities.Strength.ToString());
@@ -2285,6 +2577,14 @@ public partial class MainWindow : Window
 
     private void WireFieldHighlights()
     {
+        BackgroundBox.SelectionChanged += (_, _) =>
+        {
+            if (!_showingBackground)
+            {
+                RefreshPendingSummary();
+                if (_selected != null) ShowSkills(_selected); // v1.3 merge: Skills tab follows the queued background
+            }
+        };
         foreach (var box in new[] { XpBox, LevelBox, StrBox, DexBox, ConBox, IntBox, WisBox, ChaBox, BaseStrBox, BaseDexBox, BaseConBox, BaseIntBox, BaseWisBox, BaseChaBox, GoldBox, ApprovalBox, InspirationBox, TadpoleBox, PlayHoursBox, PlayMinutesBox })
         {
             box.PropertyChanged += (_, e) =>
@@ -2292,6 +2592,15 @@ public partial class MainWindow : Window
                 if (e.Property.Name == nameof(TextBox.Text))
                     RefreshPendingSummary();
             };
+        }
+        // Level-up choices follow the Level typed in this session (as you type and when the box loses focus).
+        foreach (var box in new[] { LevelBox, XpBox })
+        {
+            box.PropertyChanged += (_, e) =>
+            {
+                if (e.Property.Name == nameof(TextBox.Text)) RefreshLevelUpsForPendingLevel();
+            };
+            box.LostFocus += (_, _) => RefreshLevelUpsForPendingLevel();
         }
     }
 

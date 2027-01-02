@@ -6,7 +6,7 @@ namespace Bg3Editor.Tests;
 
 public class V37UiTests
 {
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Window_clamp_keeps_the_default_size_inside_common_screens()
     {
         AssertFits(1366, 728, 1);
@@ -15,7 +15,7 @@ public class V37UiTests
         AssertFits(2560, 1520, 2);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Window_clamp_recenters_when_the_saved_position_is_off_screen()
     {
         var screen = WindowPlacement.FromPixels(0, 0, 1366, 728, 1);
@@ -40,7 +40,7 @@ public class V37UiTests
         Assert.True(clamped.MinHeight <= clamped.Height);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Ui_settings_round_trip_theme_and_bounds()
     {
         string path = Path.Combine(Path.GetTempPath(), "bg3-ui-settings-" + Guid.NewGuid().ToString("N") + ".json");
@@ -74,7 +74,7 @@ public class V37UiTests
         }
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Missing_ui_settings_fall_back_to_the_compact_defaults()
     {
         var loaded = UiSettings.Load(Path.Combine(Path.GetTempPath(), "missing-bg3-ui-" + Guid.NewGuid().ToString("N") + ".json"));
@@ -84,7 +84,7 @@ public class V37UiTests
         Assert.False(loaded.HasPosition);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Item_category_chips_group_weapons_and_scrolls()
     {
         var sword = new CatalogItem { Stats = "WPN_Longsword", Template = "t", DisplayName = "Longsword", Stackable = false, FromGame = true, StatsType = "Weapon" };
@@ -100,7 +100,7 @@ public class V37UiTests
         Assert.Equal(2, EditorUiText.PendingCount(new[] { "Tav", "1 item add(s)" }));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Dropped_catalog_templates_are_excluded_from_search_and_adding()
     {
         string[] dropped =
@@ -145,7 +145,8 @@ public class V37UiTests
 
         string axaml = File.ReadAllText(FindLayout());
         Assert.DoesNotContain("InventoryTab\" HorizontalContentAlignment", axaml, StringComparison.Ordinal);
-        Assert.Equal(6, axaml.Split("Classes=\"tabHeader\"", StringSplitOptions.None).Length - 1);
+        // 1.3.0-dev skills adds the Skills tab (7 tab headers).
+        Assert.Equal(7, axaml.Split("Classes=\"tabHeader\"", StringSplitOptions.None).Length - 1);
     }
 
     private static string FindLayout()

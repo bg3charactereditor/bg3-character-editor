@@ -78,7 +78,7 @@ public class HonourBackupRetentionTests : IDisposable
         }
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Backups_AreGroupedByCharacterName_AndShortGuid()
     {
         string run = AddRun(SampleId);
@@ -91,7 +91,7 @@ public class HonourBackupRetentionTests : IDisposable
         Assert.True(Directory.Exists(run));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void EleventhBackup_MovesOnlyTheOldest_ToTheRecycleBin()
     {
         string run = AddRun(SampleId);
@@ -113,7 +113,7 @@ public class HonourBackupRetentionTests : IDisposable
         Assert.Single(Directory.GetDirectories(Trash));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void TwoRuns_KeepTenEach()
     {
         string a = AddRun(SampleId);
@@ -129,7 +129,7 @@ public class HonourBackupRetentionTests : IDisposable
         Assert.Equal(4, _trashed.Count);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void SameCharacterName_InTwoRuns_KeepsSeparateFolders_WithTenEach()
     {
         Assert.NotEqual(HonourBackupRetention.GroupName("Honour", SampleId), HonourBackupRetention.GroupName("Honour", OldId));
@@ -149,7 +149,7 @@ public class HonourBackupRetentionTests : IDisposable
         Assert.Contains(groups, g => g!.EndsWith("ed6fecd1"));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void UnchangedRun_DoesNotPrune()
     {
         string run = AddRun(SampleId);
@@ -166,7 +166,7 @@ public class HonourBackupRetentionTests : IDisposable
         Assert.DoesNotContain("moved", report.Message);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void FailedBackup_DoesNotPrune()
     {
         string run = AddRun(SampleId);
@@ -188,7 +188,7 @@ public class HonourBackupRetentionTests : IDisposable
         Assert.Equal(11, Dated(group).Length);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void DamagedCopies_AreNotCounted_AndNotRemoved()
     {
         string run = AddRun(SampleId);
@@ -208,7 +208,7 @@ public class HonourBackupRetentionTests : IDisposable
         Assert.Equal("damaged", File.ReadAllText(Path.Combine(group, newest, SampleId + "__HonourMode", "HonourMode.lsv")));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void ForeignFoldersAndFiles_AreLeftAlone()
     {
         string run = AddRun(SampleId);
@@ -236,7 +236,7 @@ public class HonourBackupRetentionTests : IDisposable
         Assert.True(Directory.Exists(run));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void RecycleFailure_LeavesTheOldBackupInPlace_AndSaysSo()
     {
         string run = AddRun(SampleId);
@@ -250,7 +250,7 @@ public class HonourBackupRetentionTests : IDisposable
         Assert.Contains("left in place", report.Message);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void RenamedCharacter_KeepsUsingTheSameRunFolder()
     {
         string run = AddRun(SampleId);
@@ -264,7 +264,7 @@ public class HonourBackupRetentionTests : IDisposable
         Assert.Equal(2, Dated(renamed).Length);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void EarlierFlatBackups_AreStillRecognised_AndCounted()
     {
         string run = AddRun(SampleId);
@@ -278,7 +278,7 @@ public class HonourBackupRetentionTests : IDisposable
         Assert.Equal(HonourBackupOutcome.AlreadyBackedUp, report.Outcome);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void RealTrash_OnThisSystem_MovesTheOldestAway_AndKeepsItRecoverable()
     {
         if (OperatingSystem.IsWindows()) return;
@@ -304,7 +304,7 @@ public class HonourBackupRetentionTests : IDisposable
         }
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void LinkedFolders_AreNotFollowedOrRemoved()
     {
         string run = AddRun(SampleId);
@@ -322,7 +322,7 @@ public class HonourBackupRetentionTests : IDisposable
         Assert.True(Directory.Exists(Path.Combine(group, "2020-01-01 000000")));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Names_AreSanitised()
     {
         Assert.Equal("A_B_C", HonourBackupRetention.Sanitize("A/B:C"));

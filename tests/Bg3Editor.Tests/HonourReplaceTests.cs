@@ -8,7 +8,7 @@ namespace Bg3Editor.Tests;
 [Collection("HonourReplace")]
 public class HonourReplaceTests : IDisposable
 {
-    private static readonly string SavesRoot = Environment.GetEnvironmentVariable("BG3_TEST_SAVES_ROOT") ?? "/workspace/bg3-editor";
+    private static readonly string SavesRoot = Environment.GetEnvironmentVariable("BG3_TEST_SAVES_ROOT") ?? TestData.Root;
     private static readonly string SampleLsv = Path.Combine(SavesRoot, "honour-test/original/HonourMode.lsv");
     private static readonly string SampleProfile = Path.Combine(SavesRoot, "honour-test/original/profile8.lsf");
     private static readonly string Resaved = Path.Combine(SavesRoot, "honour-test/after-resave/HonourMode.lsv");
@@ -74,7 +74,7 @@ public class HonourReplaceTests : IDisposable
         !Directory.GetFileSystemEntries(Story).Any(e => Path.GetFileName(e).StartsWith(".bg3editor-replace-")) &&
         !Directory.GetFileSystemEntries(Run).Any(e => Path.GetFileName(e).StartsWith(".bg3editor-replace-"));
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Success_ReplacesOnlyTheLsv_WithBackupFirst()
     {
         var o = Open();
@@ -95,7 +95,7 @@ public class HonourReplaceTests : IDisposable
         Assert.Equal(new[] { "HonourMode.WebP", "HonourMode.lsv" }, Directory.GetFiles(Run).Select(Path.GetFileName).OrderBy(n => n, StringComparer.Ordinal).ToArray());
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void RepeatedReplaces_WithoutReopeningByHand()
     {
         var o = Open();
@@ -147,7 +147,7 @@ public class HonourReplaceTests : IDisposable
         return d;
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void LeftoversFromKilledReplace_DoNotBlockReplace_AndAreLeftAlone()
     {
         var left = MakeLeftovers();
@@ -181,7 +181,7 @@ public class HonourReplaceTests : IDisposable
         Assert.Equal(leftHashes, TreeHashes(left.storyDir, left.storyFile, left.runTmp, left.runTmp2));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void LeftoversAppearingAfterOpen_DoNotCountAsTheSaveChanging()
     {
         var o = Open();
@@ -191,7 +191,7 @@ public class HonourReplaceTests : IDisposable
         Assert.Equal(7170, new SaveService().Load(Lsv).Characters[0].Gold);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void GameRunning_Refuses_NothingChanged()
     {
         var o = Open();
@@ -204,7 +204,7 @@ public class HonourReplaceTests : IDisposable
         Assert.Empty(BackupFolders());
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void GameStartsJustBeforeReplace_Refuses()
     {
         var o = Open();
@@ -217,7 +217,7 @@ public class HonourReplaceTests : IDisposable
         Assert.True(NoTempLeft());
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void GameSavesOnExit_AfterEditorOpened_RefusesAndKeepsNewerSave()
     {
         var o = Open();
@@ -234,7 +234,7 @@ public class HonourReplaceTests : IDisposable
         Assert.Empty(BackupFolders());
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void SaveChangesDuringBackup_Stops()
     {
         var o = Open();
@@ -246,7 +246,7 @@ public class HonourReplaceTests : IDisposable
         Assert.True(NoTempLeft());
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void SaveChangesJustBeforeReplace_Stops()
     {
         var o = Open();
@@ -257,7 +257,7 @@ public class HonourReplaceTests : IDisposable
         Assert.True(NoTempLeft());
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void LockedFile_Refuses()
     {
         var o = Open();
@@ -275,7 +275,7 @@ public class HonourReplaceTests : IDisposable
         Assert.Equal(before, Hash(Lsv));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void FailedBackup_ChangesNothing()
     {
         var o = Open();
@@ -290,7 +290,7 @@ public class HonourReplaceTests : IDisposable
         Assert.Equal(before, Hash(Lsv));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void MissingProfile_Refuses()
     {
         var o = Open();
@@ -301,7 +301,7 @@ public class HonourReplaceTests : IDisposable
         Assert.Equal(before, Hash(Lsv));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void FailureDuringReplace_OriginalIntact()
     {
         var o = Open();
@@ -314,7 +314,7 @@ public class HonourReplaceTests : IDisposable
         Assert.True(NoTempLeft());
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void FailureAfterReplace_OriginalPutBack()
     {
         var o = Open();
@@ -327,7 +327,7 @@ public class HonourReplaceTests : IDisposable
         Assert.True(NoTempLeft());
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void FailedRun_Refuses_ProfileUntouched()
     {
         var o = Open();
@@ -341,7 +341,7 @@ public class HonourReplaceTests : IDisposable
         Assert.Equal(prof, Hash(Profile));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void OtherFailedRun_DoesNotBlock()
     {
         var o = Open();
@@ -350,7 +350,7 @@ public class HonourReplaceTests : IDisposable
         Assert.Equal(HonourReplaceOutcome.Replaced, r.Outcome);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void NonHonourSaves_NotOffered()
     {
         Assert.NotNull(HonourReplace.Recognize(Lsv));
@@ -374,7 +374,7 @@ public class HonourReplaceTests : IDisposable
         Assert.Null(HonourReplace.Recognize(Path.Combine(outside, "HonourMode.lsv")));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void SeparateEditedCopy_StillWorksForHonourSave()
     {
         string before = Hash(Lsv);
@@ -386,7 +386,7 @@ public class HonourReplaceTests : IDisposable
         Assert.Equal(loaded.Characters.Count, new SaveService().Load(Path.Combine(result.NewSaveFolder, result.NewSaveName + ".lsv")).Characters.Count);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void TenBackupLimit_KeepsTheBackupJustMade()
     {
         string original = Hash(Lsv);
@@ -405,7 +405,7 @@ public class HonourReplaceTests : IDisposable
         Assert.Equal(10, BackupFolders().Length);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Restore_PutsBackupBack_AfterBackingUpCurrent()
     {
         string original = Hash(Lsv);
@@ -423,7 +423,7 @@ public class HonourReplaceTests : IDisposable
         Assert.True(NoTempLeft());
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Restore_RefusesWhenGameRunning_OrChanged()
     {
         DoReplace(Open(), 555);

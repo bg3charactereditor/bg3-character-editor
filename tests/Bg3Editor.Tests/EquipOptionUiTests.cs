@@ -67,7 +67,7 @@ public class EquipOptionUiTests
 
     private static string Texts(Panel panel) => string.Join("\n", panel.Children.OfType<TextBlock>().Select(t => t.Text));
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Option_is_off_by_default_and_nothing_is_equipped()
     {
         var window = Open("Lae'zel");
@@ -86,7 +86,7 @@ public class EquipOptionUiTests
         window.Close();
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Ticking_the_option_shows_a_per_slot_preview_and_queues_the_slots()
     {
         var window = Open("Lae'zel");
@@ -108,7 +108,7 @@ public class EquipOptionUiTests
         window.Close();
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Proficiency_warning_names_the_character_and_item_and_asks_for_a_second_press()
     {
         var window = Open("Astarion");
@@ -129,7 +129,7 @@ public class EquipOptionUiTests
         window.Close();
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void A_second_equipped_set_replaces_the_first_choice()
     {
         var window = Open("Lae'zel");
@@ -145,7 +145,7 @@ public class EquipOptionUiTests
         window.Close();
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Carried_list_labels_by_real_placement()
     {
         var window = Open("Lae'zel");

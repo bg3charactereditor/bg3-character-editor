@@ -181,14 +181,14 @@ public class V120RootFixTests
         return checkedFields;
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Wyll_one_item_keeps_the_shapeshift_enum_tables()
     {
         string written = Export(Wyll117, "RootFix Wyll One", l => new[] { Items(l, "Shadowheart", "OBJ_Potion_Healing:1") });
         AssertEnumTablesKept(Blob(Wyll117), Blob(written));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Wyll_many_items_keeps_enum_tables_hotbar_flags_and_every_past_end_field()
     {
         string written = Export(Wyll117, "RootFix Wyll Many", l => new[] { Items(l, "Shadowheart", Many), Items(l, "Wyll", Many), Items(l, "Astarion", Many) });
@@ -199,7 +199,7 @@ public class V120RootFixTests
         Assert.True(AssertPastEndFieldsKept(a, b) > 1000);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Wyll_repeat_edit_keeps_hotbar_flags()
     {
         // v1.0.3 changed Shadowheart's first hotbar slot flag (row 19) on the second chained edit.
@@ -212,7 +212,7 @@ public class V120RootFixTests
         AssertPastEndFieldsKept(Blob(first), b);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Last_Light_many_items_keeps_hotbar_flags_and_every_past_end_field()
     {
         // v1.0.3 changed Gale's hotbar slot flags (rows 4, 8, 33, 58) and rows 309 and 454 here.
@@ -224,15 +224,7 @@ public class V120RootFixTests
         Assert.True(AssertPastEndFieldsKept(a, b) > 1000);
     }
 
-    [Fact]
-    public void Last_Light_many_items_keeps_every_past_end_field()
-    {
-        // The general rule on its own, checked before any table-specific assertion.
-        string written = Export(LastLight, "RootFix Last Light General", l => new[] { Items(l, "Bard", Many), Items(l, "Shadowheart", Many), Items(l, "Karlach", Many) });
-        Assert.True(AssertPastEndFieldsKept(Blob(LastLight), Blob(written)) > 1000);
-    }
-
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Tav_many_items_keeps_the_recipe_flag()
     {
         // v1.0.3 changed recipe row 0 +16 (ALCH_Potion_Healing_RoguesMorsel) from 0 to 0xb0 here.
@@ -248,7 +240,7 @@ public class V120RootFixTests
         Assert.True(AssertVisualRecordsKept(a, b) > 100);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Last_Light_repeat_adds_keep_shapeshift_state_fields()
     {
         // v1.0.3 changed State +88, +96, +160, +200, +312 and EAbility/EArmorType rows on repeat 2.
@@ -262,7 +254,7 @@ public class V120RootFixTests
         AssertRecipeFlagsKept(a, b);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Rosymorn_repeat_adds_keep_portrait_images_and_state_fields()
     {
         // v1.0.3 changed the last 4 bytes of Wyll's portrait (icon row 2) from repeat 4 on, and
@@ -294,7 +286,7 @@ public class V120RootFixTests
         AssertHotbarFlagsKept(a, b);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Past_end_fields_are_non_pointer_sites_until_the_editor_writes_them()
     {
         var blob = Blob(Wyll117);

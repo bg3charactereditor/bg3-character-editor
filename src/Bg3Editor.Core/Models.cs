@@ -90,6 +90,8 @@ public sealed class PartyMember
     public int EntitledLevel { get; set; }
     public int Experience { get; set; }
     public string Race { get; set; } = "";
+    /// <summary>Race ID from the character's RaceComponent (the subrace for player races), or "".</summary>
+    public string RaceId { get; set; } = "";
     public string ClassName { get; set; } = "";
     public string Subclass { get; set; } = "";
     /// <summary>Every class the save summary lists for this character, starting class first. Empty outside the active party.</summary>
@@ -119,6 +121,16 @@ public sealed class PartyMember
     public bool CanEditFeats { get; set; }
     public bool CanAddBonusFeats { get; set; }
     public bool CanEditResources { get; set; }
+    /// <summary>Background id from game.character_creation.v0.BackgroundComponent ("" when there is none).</summary>
+    public string BackgroundId { get; set; } = "";
+    /// <summary>Origin id from game.character_creation.v0.OriginComponent ("" when there is none).</summary>
+    public string OriginId { get; set; } = "";
+    /// <summary>The character's own GUID, as the story (Osiris) names it (CharacterFactory creator UUID).</summary>
+    public string StoryUuid { get; set; } = "";
+    public BackgroundRole BackgroundRole { get; set; } = BackgroundRole.Unknown;
+    public bool CanChangeBackground => (BackgroundRole is BackgroundRole.Custom or BackgroundRole.Origin) && StoryUuid.Length > 0;
+    /// <summary>1.3.0-dev: skill proficiencies and Expertise, with their sources.</summary>
+    public SkillSheet? Skills { get; set; }
 }
 
 public sealed class LoadedSave
@@ -170,9 +182,19 @@ public sealed class CharacterEdit
     public List<string> RemovedTags { get; set; } = new();
     /// <summary>Must be true to save when a story tag (one that can affect quests) is added or removed.</summary>
     public bool ConfirmStoryTags { get; set; }
+    /// <summary>Must be true to save when a racial trait is added; the warnings are shown first.</summary>
+    public bool ConfirmRacialTraits { get; set; }
     public List<string> AddedSpells { get; set; } = new();
     public List<string> RemovedSpells { get; set; } = new();
     public List<ResourceEdit> ResourceEdits { get; set; } = new();
+    /// <summary>Background change: the new background's id or name, or null to leave it.</summary>
+    public string? NewBackground { get; set; }
+    /// <summary>Must be true to save a background change (it changes skills, Inspiration goals and dialogue checks).</summary>
+    public bool ConfirmBackgroundChange { get; set; }
+    /// <summary>1.3.0-dev: replace the skill in recorded skill or Expertise picks.</summary>
+    public List<SkillChange> SkillChanges { get; set; } = new();
+    /// <summary>Level-ups the editor writes itself, in order (1.3.0-dev). Each must be backed by game-made evidence.</summary>
+    public List<LevelUpPick> LevelUps { get; set; } = new();
     /// <summary>Templates of gear-set items the character already wears and keeps; a ring slot holding one is not reused.</summary>
     public List<string> EquipKeepTemplates { get; set; } = new();
 }
@@ -227,6 +249,8 @@ public sealed class ExportResult
     public IReadOnlyList<string> EquipReport { get; init; } = Array.Empty<string>();
     /// <summary>Items the safety checks refused and left out. Empty when every item was added.</summary>
     public IReadOnlyList<SkippedItem> SkippedItems { get; init; } = Array.Empty<SkippedItem>();
+    /// <summary>What a background change did, one line per character.</summary>
+    public IReadOnlyList<string> BackgroundReport { get; init; } = Array.Empty<string>();
 }
 
 /// <summary>

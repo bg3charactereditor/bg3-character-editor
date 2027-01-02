@@ -1,11 +1,24 @@
 # Baldur's Gate 3 Character Editor
 
-Version 1.2.1
+Version 1.3.0
 
 A free, open-source offline editor for single-player Baldur's Gate 3 saves on Windows.
 
 Open a save, review the party, and write a **new** save with changes to character stats, inventory, feats, and party settings. The original save is never overwritten, unless you choose **Replace Honour Save** for an Honour Mode save. A backup is made before every save.
 
+
+## Version 1.3.0
+
+- **Level-up choices (experimental):** take levels in the editor instead of the game's level-up screen, up to level 12, for all 12 classes and every subclass. This includes subclass picks, feats (including feats with their own picks, such as Athlete, Tavern Brawler, Elemental Adept, Magic Initiate, Skilled and Weapon Master), Ability Improvement, spells and cantrips, fighting styles, Metamagic, invocations, manoeuvres, skills and Expertise, and multiclassing into any class, including Cleric Knowledge Domain and Sorcerer Draconic Bloodline (every colour). Each kind of pick is written the way the game's own level-up screen stores it, checked against saves the game made. A pick the editor can't write yet is refused with the reason, and you take that level in the game. Spells are prepared in the game.
+- **Build (popular builds):** a new drop-down on the Character tab with 98 popular community builds, up to 10 per starting class. Preview build... shows the 27-point-buy scores (your character keeps their own racial bonuses), the level-by-level picks (optionally to level 12), skills, background and Act 1/2/3 gear. Picks a guide doesn't name are filled with a "suggested" choice that you can change in the preview. Race is never changed, and nothing is applied until you confirm. Build sources are credited in docs/BUILD-PRESETS.md.
+- **Change background:** a Background card on the Character tab changes a character's background after character creation, with a confirmation that lists any skill picks it would waste.
+- **Skills tab:** shows all 18 skills and where each comes from, and swaps a skill pick (proficiency or Expertise) for another skill from the same in-game list. Background and race skills are locked.
+- **Racial traits:** add racial passives, such as Darkvision or Dwarven Resilience, without changing race (Feats & Magic tab).
+- **Build gear sets:** Bhaalist Armour is left out, because the editor can't add it when the game is installed; the guide's next choice is offered instead.
+- The window title shows v1.3.0.
+- **Fixed in the build preview:** unticking "Change the background" while keeping skill picks no longer stops the save; skill picks are chosen for the background the character keeps.
+- **Fixed: editing several characters in one save** (items on one, a racial trait, skill swap or bonus feat on a later one) now always writes the save in the game's own layout.
+- The editor still adds base-game items only. It should work with mods, but mod compatibility is not guaranteed or tested.
 
 ## Version 1.2.1
 
@@ -173,6 +186,7 @@ Used to build and test:
 - **BG3 Script Extender** by Norbyte, used to spawn items into clean test saves.
 - **bg3.wiki** and its contributors, for item template IDs and for telling normal items from quest items.
 - **xUnit.net**, for the automated tests.
+- The **build presets** come from community build guides and rankings (AlcastHQ, Fextralife, bg3builds.com, Gamestegy, Deltia's Gaming, the r/BG3Builds community and others); every source page is credited in `docs/BUILD-PRESETS.md`.
 
 License texts for the libraries included in the program are in `THIRD-PARTY-NOTICES.txt`.
 

@@ -17,7 +17,7 @@ public sealed class ConfirmStoryTagsWindow : Window
     /// <summary>The same Save anyway / Cancel confirmation with its own title and opening line.</summary>
     public ConfirmStoryTagsWindow(IReadOnlyList<string> warnings, string title, string intro)
     {
-        Name = title == "Proficiency warning" ? "ConfirmProficiencyWindow" : "ConfirmStoryTagsWindow";
+        Name = title == "Proficiency warning" ? "ConfirmProficiencyWindow" : title == "Change background" ? "ConfirmBackgroundWindow" : title == "Racial traits" ? "ConfirmRacialTraitsWindow" : title == "Level-up choices" ? "ConfirmLevelUpWindow" : "ConfirmStoryTagsWindow";
         Title = title;
         Width = 640;
         Height = 460;

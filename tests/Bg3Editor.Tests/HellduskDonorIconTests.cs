@@ -18,10 +18,14 @@ public class HellduskDonorIconTests
     private const string Boots = "bc82f909-ade5-4ada-9b94-cec7ca1d4a68";
     private const string BootsIcon = "Generated_MAG_Infernal_Metal_Boots_Magic";
 
-    [Theory]
-    [InlineData("Gale")]
-    [InlineData("Lae'zel")]
-    public void Helldusk_boots_add_to_the_Tav_Test_save_with_the_catalog_icon(string character)
+    [Fact, Trait("Category", "Core")]
+    public void Helldusk_boots_add_to_the_Tav_Test_save_with_the_catalog_icon()
+    {
+        foreach (var character in new[] { "Gale", "Lae'zel" })
+            CheckBootsFor(character);
+    }
+
+    private void CheckBootsFor(string character)
     {
         if (!File.Exists(TavTest)) return;
         var (before, after, added) = AddBoots(TavTest, character);
@@ -33,7 +37,7 @@ public class HellduskDonorIconTests
         Assert.Equal(before.Count + 1, after.Count);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Helldusk_boots_still_add_to_the_Wyll_save()
     {
         if (!File.Exists(Wyll)) return;

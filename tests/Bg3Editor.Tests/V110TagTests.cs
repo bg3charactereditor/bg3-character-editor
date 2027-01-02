@@ -58,7 +58,7 @@ public class V110TagTests
 
     private static CharacterTag Raw(string id) => new() { Id = id, Name = "TEST", DisplayName = "Test", Description = "" };
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Catalog_has_unique_guid_tags_with_safe_and_story_groups()
     {
         var all = TagCatalog.All.ToList();
@@ -76,7 +76,7 @@ public class V110TagTests
         Assert.Throws<SaveFormatException>(() => TagCatalog.Resolve("NOT_A_TAG_AT_ALL"));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Story_warnings_name_only_story_tags()
     {
         Assert.Empty(TagCatalog.StoryWarnings(new[] { "Faithwarden", "VOLO_SLAYER" }));
@@ -85,7 +85,7 @@ public class V110TagTests
         Assert.Contains("Nightsong", warnings[0]);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Adding_a_tag_matches_the_list_the_game_wrote()
     {
         if (Existing(Wyll0h57) == null || Existing(WyllQs0) == null) return;
@@ -105,7 +105,7 @@ public class V110TagTests
         Assert.StartsWith("back=0 gaps=0", Lay(edited));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Add_then_remove_gives_the_same_bytes_as_an_unedited_repack()
     {
         if (Existing(Wyll0h57) == null) return;
@@ -142,7 +142,7 @@ public class V110TagTests
         return (dir, copy);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Safe_tag_round_trips_through_a_new_save_and_leaves_the_original_alone()
     {
         if (Existing(Bard) == null) return;
@@ -170,7 +170,7 @@ public class V110TagTests
         Assert.Equal(hero.StoryTags, back.Characters.Single(c => c.EntityId == hero.EntityId).StoryTags);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Story_tag_needs_confirmation_before_anything_is_written()
     {
         if (Existing(Bard) == null) return;
@@ -197,7 +197,7 @@ public class V110TagTests
         Assert.Equal(hero.StoryTags.Concat(new[] { "4e4e26e8-9bbf-4913-93c7-c55972a6d051", "cd873546-4158-4d9a-9c87-958ea63a1b08" }), after.StoryTags);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Tag_edits_that_cannot_be_right_are_refused()
     {
         if (Existing(Bard) == null) return;
@@ -223,7 +223,7 @@ public class V110TagTests
     private static Dictionary<string, string> OtherLists(LoadedSave save, string heroId) =>
         save.Characters.Where(c => c.EntityId != heroId).ToDictionary(c => c.EntityId, c => string.Join(",", c.StoryTags));
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Story_tag_add_then_remove_restores_the_list_and_leaves_other_characters_alone()
     {
         if (Existing(Bard) == null) return;
@@ -285,7 +285,7 @@ public class V110TagTests
         return copy;
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Tag_can_be_added_to_a_character_whose_story_tag_list_is_empty()
     {
         if (Existing(Bard) == null) return;
@@ -345,7 +345,7 @@ public class V110TagTests
 
     private static string IdOf(string name) => TagCatalog.Resolve(name).Id.ToLowerInvariant();
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Removing_a_tag_the_editor_added_works_and_leaves_other_characters_alone()
     {
         if (Existing(StoryTagsCheck) == null) return;
@@ -369,7 +369,7 @@ public class V110TagTests
         Assert.Equal(others.OrderBy(p => p.Key), OtherLists(after, wyll.EntityId).OrderBy(p => p.Key));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Removing_a_tag_the_game_added_works_by_game_name_or_id()
     {
         if (Existing(StoryTagsCheck) == null) return;
@@ -403,7 +403,7 @@ public class V110TagTests
         Assert.Equal(before, Directory.GetDirectories(Path.Combine(dir.Path, "story")).Length);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Removing_one_of_several_tags_keeps_the_rest_in_order()
     {
         if (Existing(StoryTagsCheck) == null) return;
@@ -425,7 +425,7 @@ public class V110TagTests
         Assert.Equal(others.OrderBy(p => p.Key), OtherLists(after, wyll.EntityId).OrderBy(p => p.Key));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Removing_the_last_tag_empties_the_list_and_leaves_other_characters_alone()
     {
         if (Existing(StoryTagsCheck) == null) return;
@@ -461,7 +461,7 @@ public class V110TagTests
         Assert.Equal(new[] { IdOf("Faithwarden") }, service.Load(Written(again)).Characters.Single(c => c.EntityId == wyll.EntityId).StoryTags);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Removing_and_adding_tags_in_one_save_applies_both()
     {
         if (Existing(StoryTagsCheck) == null) return;
@@ -484,7 +484,7 @@ public class V110TagTests
         Assert.Equal(others.OrderBy(p => p.Key), OtherLists(after, wyll.EntityId).OrderBy(p => p.Key));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Stored_tags_show_their_game_name_and_run_together_names_are_tidied()
     {
         Assert.Equal("Playable", TagCatalog.Display("25bf5042-5bf6-4360-8df8-ab107ccb0d37"));

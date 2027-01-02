@@ -6,7 +6,7 @@ namespace Bg3Editor.Tests;
 
 public class SaveNameTests
 {
-    [Theory]
+    [Theory, Trait("Category", "Core")]
     [InlineData("Underdark - 6h 09m", "Underdark - 6h 09m")]
     [InlineData("Underdark - 6h 09m - Edited 2026-12-25 070546", "Underdark - 6h 09m")]
     [InlineData("Underdark - 6h 09m - Edited 1", "Underdark - 6h 09m")]
@@ -19,7 +19,7 @@ public class SaveNameTests
         Assert.Equal(expected, SaveNames.BaseName(current));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Repeated_edits_use_the_next_short_number()
     {
         using var dir = new TempDir();
@@ -48,7 +48,7 @@ public class SaveNameTests
         Assert.True(File.Exists(firstLsv));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void A_taken_edited_number_is_skipped_and_nothing_is_overwritten()
     {
         using var dir = new TempDir();
@@ -68,7 +68,7 @@ public class SaveNameTests
         AssertNamedSave(result, "Camp - Edited 2");
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Backup_folders_stay_unique_when_the_same_timestamp_is_reused()
     {
         using var dir = new TempDir();

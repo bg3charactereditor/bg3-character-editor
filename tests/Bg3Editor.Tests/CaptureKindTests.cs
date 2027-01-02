@@ -5,7 +5,7 @@ namespace Bg3Editor.Tests;
 
 public class CaptureKindTests
 {
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Every_library_capture_template_classifies_from_real_format_stats_rows()
     {
         string statsText = File.ReadAllText(Fixture("CaptureStats.txt"));
@@ -90,7 +90,7 @@ public class CaptureKindTests
             ""));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Force_library_adds_a_shield_with_the_real_offhand_slot()
     {
         const string save = "/tmp/library-capture/before/library-before.lsv";

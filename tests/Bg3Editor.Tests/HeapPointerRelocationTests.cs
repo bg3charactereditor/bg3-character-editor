@@ -9,7 +9,7 @@ public class HeapPointerRelocationTests
     private const string LibraryBefore = "/tmp/library-capture/before/library-before.lsv";
     private const string Nautiloid = SampleSaves.NautiloidPath;
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Packing_a_fresh_save_keeps_every_shapeshift_record_aligned()
     {
         if (!File.Exists(FreshOriginal)) return;
@@ -20,7 +20,7 @@ public class HeapPointerRelocationTests
         save.Blob.VerifyPackedHeapPointers();
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Adding_thirty_potions_on_the_nautiloid_save_keeps_shapeshift_row_zero_on_its_record()
     {
         if (!File.Exists(Nautiloid)) return;
@@ -36,7 +36,7 @@ public class HeapPointerRelocationTests
         Assert.Equal(shapeshift.Count + 30, ShapeshiftRows(save.Blob));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Adding_97_items_across_three_chained_passes_preserves_every_heap_pointer()
     {
         if (!File.Exists(FreshOriginal)) return;
@@ -58,21 +58,21 @@ public class HeapPointerRelocationTests
         AssertHeapPairs(before, save.Blob);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Release")]
     public void Adding_200_items_in_one_pass_preserves_every_heap_pointer()
     {
         if (!File.Exists(FreshOriginal)) return;
         AddFresh(200);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Release")]
     public void Adding_1000_items_in_one_pass_preserves_every_heap_pointer()
     {
         if (!File.Exists(FreshOriginal)) return;
         AddFresh(1000);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void A_library_potion_add_leaves_Gale_approval_and_entity_references_unchanged()
     {
         if (!File.Exists(LibraryBefore)) return;
@@ -88,7 +88,7 @@ public class HeapPointerRelocationTests
         Assert.Equal(40, ReadApproval(save.Blob, gale.EntityIndex));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void A_drifted_shapeshift_pointer_is_refused_before_the_save_is_kept()
     {
         if (!File.Exists(FreshOriginal)) return;

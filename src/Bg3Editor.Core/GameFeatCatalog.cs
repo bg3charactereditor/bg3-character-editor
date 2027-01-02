@@ -22,7 +22,7 @@ public sealed class GameFeat
 /// Reads feats, class names, feat levels, and action-resource names from the
 /// player's installed game packages. The files stay in the game folder.
 /// </summary>
-public sealed class GameFeatCatalog
+public sealed partial class GameFeatCatalog
 {
     private static readonly object CacheGate = new();
     private static string? _cachedFolder;
@@ -34,6 +34,17 @@ public sealed class GameFeatCatalog
     private readonly Dictionary<string, string> _classes = new(StringComparer.OrdinalIgnoreCase);
     private readonly Dictionary<string, HashSet<int>> _featLevels = new(StringComparer.OrdinalIgnoreCase);
     private readonly Dictionary<string, GameActionResource> _resources = new(StringComparer.OrdinalIgnoreCase);
+    private readonly Dictionary<string, string> _passiveNames = new(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>True when the game's Passive stats were read, so a passive ID can be checked against them.</summary>
+    public bool HasPassiveData => _passiveNames.Count > 0;
+
+    /// <summary>True when the installed game's Passive stats contain this passive ID.</summary>
+    public bool HasPassive(string id) => !string.IsNullOrWhiteSpace(id) && _passiveNames.ContainsKey(id.Trim());
+
+    /// <summary>The passive's English in-game name from the installed game, or null.</summary>
+    public string? PassiveName(string id) =>
+        !string.IsNullOrWhiteSpace(id) && _passiveNames.TryGetValue(id.Trim(), out var name) && name.Length > 0 ? name : null;
 
     public IReadOnlyList<GameFeat> Feats => _feats.Values.OrderBy(f => f.DisplayName, StringComparer.OrdinalIgnoreCase).ToList();
 
@@ -172,15 +183,22 @@ public sealed class GameFeatCatalog
             bool featFile = name.Contains("/Feats/", StringComparison.OrdinalIgnoreCase) && (name.EndsWith(".lsx", StringComparison.OrdinalIgnoreCase) || name.EndsWith(".lsf", StringComparison.OrdinalIgnoreCase));
             bool classFile = name.Contains("ClassDescription", StringComparison.OrdinalIgnoreCase) && (name.EndsWith(".lsx", StringComparison.OrdinalIgnoreCase) || name.EndsWith(".lsf", StringComparison.OrdinalIgnoreCase));
             bool progressionFile = name.Contains("/Progressions/", StringComparison.OrdinalIgnoreCase) && (name.EndsWith(".lsx", StringComparison.OrdinalIgnoreCase) || name.EndsWith(".lsf", StringComparison.OrdinalIgnoreCase));
+            bool passiveFile = name.EndsWith("/Stats/Generated/Data/Passive.txt", StringComparison.OrdinalIgnoreCase);
             if (classesOnly && !classFile) continue;
             if (!classesOnly && classFile) continue;
-            if (!featFile && !classFile && !progressionFile) continue;
+            if (!featFile && !classFile && !progressionFile && !passiveFile) continue;
 
             byte[] bytes;
             try { bytes = ReadFile(file); }
             catch { continue; }
 
-            if (featFile) ReadFeats(bytes, name, catalog, loca);
+            if (passiveFile)
+            {
+                foreach (var pair in ReadPassiveNames(DecodeText(bytes), loca))
+                    if (pair.Value.Length > 0 || !catalog._passiveNames.ContainsKey(pair.Key))
+                        catalog._passiveNames[pair.Key] = pair.Value;
+            }
+            else if (featFile) ReadFeats(bytes, name, catalog, loca);
             else if (classFile) ReadClasses(bytes, name, catalog, progressionTables);
             else ReadProgressions(bytes, name, catalog, progressionTables);
         }
@@ -208,6 +226,70 @@ public sealed class GameFeatCatalog
             catalog._feats[feat.Id] = feat;
             catalog._featNames[feat.Name] = feat.Id;
             catalog._featNames[feat.DisplayName] = feat.Id;
+        }
+    }
+
+    /// <summary>
+    /// Passive IDs and English names from a stats Passive.txt: "new entry", "using" (inherits the
+    /// parent's name) and data "DisplayName" "handle;version". A passive with no readable name maps to "".
+    /// </summary>
+    public static Dictionary<string, string> ReadPassiveNames(string text, IReadOnlyDictionary<string, string> loca)
+    {
+        var names = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        var parents = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        string? current = null;
+        foreach (var raw in text.Split('\n'))
+        {
+            string line = raw.Trim();
+            if (line.StartsWith("new entry ", StringComparison.Ordinal))
+            {
+                current = Quoted(line, 0);
+                if (current != null && !names.ContainsKey(current)) names[current] = "";
+                continue;
+            }
+            if (current == null) continue;
+            if (line.StartsWith("type ", StringComparison.Ordinal) && Quoted(line, 0) is string type && type != "PassiveData")
+            {
+                names.Remove(current);
+                current = null;
+                continue;
+            }
+            if (line.StartsWith("using ", StringComparison.Ordinal))
+            {
+                if (Quoted(line, 0) is string parent) parents[current] = parent;
+                continue;
+            }
+            if (line.StartsWith("data ", StringComparison.Ordinal) && Quoted(line, 0) == "DisplayName" && Quoted(line, 1) is string value)
+            {
+                string handle = value.Split(';')[0].Trim();
+                if (loca.TryGetValue(handle, out var display) && !string.IsNullOrWhiteSpace(display))
+                    names[current] = System.Text.RegularExpressions.Regex.Replace(display, "<[^>]+>", "").Trim();
+            }
+        }
+        foreach (var id in names.Keys.ToList())
+        {
+            if (names[id].Length > 0) continue;
+            string at = id;
+            for (int hops = 0; hops < 8 && parents.TryGetValue(at, out var parent); hops++)
+            {
+                if (names.TryGetValue(parent, out var inherited) && inherited.Length > 0) { names[id] = inherited; break; }
+                at = parent;
+            }
+        }
+        return names;
+    }
+
+    private static string? Quoted(string line, int index)
+    {
+        int at = 0;
+        for (int i = 0; ; i++)
+        {
+            int open = line.IndexOf('"', at);
+            if (open < 0) return null;
+            int close = line.IndexOf('"', open + 1);
+            if (close < 0) return null;
+            if (i == index) return line.Substring(open + 1, close - open - 1);
+            at = close + 1;
         }
     }
 
@@ -406,7 +488,7 @@ public sealed class GameFeatCatalog
 
     private static string CacheStamp(string gameFolder)
     {
-        var parts = new List<string> { "feats4" };
+        var parts = new List<string> { "feats5" };
         string data = GameInstall.DataFolder(gameFolder);
         foreach (var pak in PackageOrder(data))
         {
@@ -450,6 +532,11 @@ public sealed class GameFeatCatalog
                 foreach (var pair in cached.FeatLevels)
                     catalog._featLevels[pair.Key] = pair.Value.ToHashSet();
             }
+            if (cached.Passives != null)
+            {
+                foreach (var pair in cached.Passives)
+                    catalog._passiveNames[pair.Key] = pair.Value;
+            }
             if (cached.ResourceDefinitions != null)
             {
                 foreach (var resource in cached.ResourceDefinitions)
@@ -492,7 +579,8 @@ public sealed class GameFeatCatalog
                 Feats = catalog._feats.Values.ToList(),
                 Classes = catalog._classes,
                 FeatLevels = catalog._featLevels.ToDictionary(p => p.Key, p => p.Value.ToList()),
-                ResourceDefinitions = catalog._resources.Values.ToList()
+                ResourceDefinitions = catalog._resources.Values.ToList(),
+                Passives = catalog._passiveNames
             };
             File.WriteAllText(temp, JsonSerializer.Serialize(cached));
             File.Move(temp, path, overwrite: true);
@@ -542,6 +630,7 @@ public sealed class GameFeatCatalog
         public Dictionary<string, List<int>>? FeatLevels { get; set; }
         public Dictionary<string, string>? Resources { get; set; }
         public List<GameActionResource>? ResourceDefinitions { get; set; }
+        public Dictionary<string, string>? Passives { get; set; }
     }
 
     /// <summary>The main English text file in English.pak, not one of the gender-variant files with the same ending.</summary>

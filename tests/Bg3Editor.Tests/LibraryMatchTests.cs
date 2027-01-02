@@ -78,7 +78,7 @@ public class LibraryMatchTests
         "47805d79-88f1-4933-86eb-f78f67cbc33f"
     ];
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Synthesized_library_items_match_the_game_written_capture()
     {
         if (!File.Exists(Before) || !File.Exists(After)) return;
@@ -98,7 +98,7 @@ public class LibraryMatchTests
             AssertSynthesizedMatches(Before, item);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Synthesized_items_cover_each_equipment_category()
     {
         if (!File.Exists(After)) return;
@@ -129,7 +129,7 @@ public class LibraryMatchTests
         }
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Blighted_shield_d_uses_the_same_packed_strings_as_the_game()
     {
         const string se = "/tmp/shield-compare/b822/b822-se-shield.lsv";
@@ -140,7 +140,7 @@ public class LibraryMatchTests
         AssertSynthesizedMatches(Original, shield);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void The_v18_shield_save_is_refused_for_unpacked_template_strings()
     {
         if (!File.Exists(Original) || !File.Exists(ShieldHang)) return;

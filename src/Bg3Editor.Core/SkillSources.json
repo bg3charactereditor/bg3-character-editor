@@ -1,0 +1,727 @@
+{
+ "backgrounds": {
+  "1252a86e-9baa-4ccb-b8ce-2378ae006f0b": {
+   "expertise": [],
+   "name": "Soldier",
+   "passive": "Background_Soldier",
+   "proficiency": [
+    "Athletics",
+    "Intimidation"
+   ]
+  },
+  "1441d9c8-c117-47c9-858d-588cd003192e": {
+   "expertise": [],
+   "name": "Veteran Mentor",
+   "passive": "Background_VeteranMentor",
+   "proficiency": [
+    "Insight",
+    "Intimidation"
+   ]
+  },
+  "20d865ea-03bd-47bf-97d3-777e1b36b073": {
+   "expertise": [],
+   "name": "Haunted One",
+   "passive": "Background_HauntedOne",
+   "proficiency": [
+    "Medicine",
+    "Intimidation"
+   ]
+  },
+  "229775c9-3044-4779-a3bb-532c39238e03": {
+   "expertise": [],
+   "name": "Entertainer",
+   "passive": "Background_Entertainer",
+   "proficiency": [
+    "Acrobatics",
+    "Performance"
+   ]
+  },
+  "30a9679f-be5b-4484-9c8e-e5edc9245f53": {
+   "expertise": [],
+   "name": "Blade Of Frontiers",
+   "passive": "Background_BladeOfFrontiers",
+   "proficiency": [
+    "Athletics",
+    "Persuasion"
+   ]
+  },
+  "38a3fe7a-59f4-4dbf-88e1-6e9b62e74ff1": {
+   "expertise": [],
+   "name": "Underdark Exile",
+   "passive": "Background_UnderdarkExile",
+   "proficiency": [
+    "Deception",
+    "Intimidation"
+   ]
+  },
+  "38c7c859-c284-4df2-b17f-6199edc40e6b": {
+   "expertise": [],
+   "name": "Trickster Hedonist",
+   "passive": "Background_TricksterHedonist",
+   "proficiency": [
+    "Deception",
+    "Stealth"
+   ]
+  },
+  "5426bad7-d02e-4884-aa2c-382d40f611bf": {
+   "expertise": [],
+   "name": "Waterdavian Magus",
+   "passive": "Background_WaterdavianMagus",
+   "proficiency": [
+    "Arcana",
+    "History"
+   ]
+  },
+  "5b1e726f-52bf-4e93-a798-9f93c067ee7f": {
+   "expertise": [],
+   "name": "Outlander",
+   "passive": "Background_Outlander",
+   "proficiency": [
+    "Athletics",
+    "Survival"
+   ]
+  },
+  "633aa4be-365f-4358-ba56-e2b85f9a88ec": {
+   "expertise": [],
+   "name": "Acolyte",
+   "passive": "Background_Acolyte",
+   "proficiency": [
+    "Insight",
+    "Religion"
+   ]
+  },
+  "76925f0b-3ec8-4f42-86a9-cd4f745af2ac": {
+   "expertise": [],
+   "name": "Charlatan",
+   "passive": "Background_Charlatan",
+   "proficiency": [
+    "Deception",
+    "SleightOfHand"
+   ]
+  },
+  "7e820dee-a8fc-43b2-8661-2b404454bade": {
+   "expertise": [],
+   "name": "Noble",
+   "passive": "Background_Noble",
+   "proficiency": [
+    "History",
+    "Persuasion"
+   ]
+  },
+  "7e9fc515-6c03-47d0-952f-f346128d56e6": {
+   "expertise": [],
+   "name": "Blood War Veteran",
+   "passive": "Background_BloodWarVeteran",
+   "proficiency": [
+    "Athletics",
+    "Survival"
+   ]
+  },
+  "8807a6c6-d8cf-494b-aec2-cc01d7517a56": {
+   "expertise": [],
+   "name": "Sage",
+   "passive": "Background_Sage",
+   "proficiency": [
+    "Arcana",
+    "History"
+   ]
+  },
+  "a16099db-2d25-4d02-bf66-476302beb66e": {
+   "expertise": [],
+   "name": "Astral Zealot",
+   "passive": "Background_AstralZealot",
+   "proficiency": [
+    "Athletics",
+    "Intimidation"
+   ]
+  },
+  "aa8ee193-973a-4d2b-906f-3f8488a75f2c": {
+   "expertise": [],
+   "name": "Cloistered Stray",
+   "passive": "Background_CloisteredStray",
+   "proficiency": [
+    "Religion",
+    "Survival"
+   ]
+  },
+  "ac38525a-222b-4280-9c8e-60d5533b675c": {
+   "expertise": [],
+   "name": "Urchin",
+   "passive": "Background_Urchin",
+   "proficiency": [
+    "SleightOfHand",
+    "Stealth"
+   ]
+  },
+  "da427b49-2732-43a0-808c-c8987de56251": {
+   "expertise": [],
+   "name": "Grove Keeper",
+   "passive": "Background_GroveKeeper",
+   "proficiency": [
+    "AnimalHandling",
+    "Nature"
+   ]
+  },
+  "dba0a9d1-15bd-4061-99f2-f1ec0f758258": {
+   "expertise": [],
+   "name": "Legend of Baldur's Gate",
+   "passive": "Background_LegendOfBaldur'sGate",
+   "proficiency": [
+    "AnimalHandling",
+    "Perception"
+   ]
+  },
+  "e8c84134-5e91-4ecc-881a-efc47680129b": {
+   "expertise": [],
+   "name": "Criminal",
+   "passive": "Background_Criminal",
+   "proficiency": [
+    "Deception",
+    "Stealth"
+   ]
+  },
+  "e9aeac40-6c4e-4d81-9a24-e9eeb6208e85": {
+   "expertise": [],
+   "name": "Guild Artisan",
+   "passive": "Background_GuildArtisan",
+   "proficiency": [
+    "Insight",
+    "Persuasion"
+   ]
+  },
+  "efcb0b57-5d5a-4a54-a7b3-a618829fe379": {
+   "expertise": [],
+   "name": "Folk Hero",
+   "passive": "Background_FolkHero",
+   "proficiency": [
+    "AnimalHandling",
+    "Survival"
+   ]
+  }
+ },
+ "passives": {
+  "Actor": {
+   "expertise": [
+    "Deception",
+    "Performance"
+   ],
+   "proficiency": [
+    "Deception",
+    "Performance"
+   ]
+  },
+  "AspectOfTheBeast_Tiger": {
+   "expertise": [],
+   "proficiency": [
+    "Survival"
+   ]
+  },
+  "AspectOfTheBeast_Wolf": {
+   "expertise": [],
+   "proficiency": [
+    "Stealth"
+   ]
+  },
+  "Background_Acolyte": {
+   "expertise": [],
+   "proficiency": [
+    "Insight",
+    "Religion"
+   ]
+  },
+  "Background_AstralZealot": {
+   "expertise": [],
+   "proficiency": [
+    "Athletics",
+    "Intimidation"
+   ]
+  },
+  "Background_BladeOfFrontiers": {
+   "expertise": [],
+   "proficiency": [
+    "Athletics",
+    "Persuasion"
+   ]
+  },
+  "Background_BloodWarVeteran": {
+   "expertise": [],
+   "proficiency": [
+    "Athletics",
+    "Survival"
+   ]
+  },
+  "Background_Charlatan": {
+   "expertise": [],
+   "proficiency": [
+    "Deception",
+    "SleightOfHand"
+   ]
+  },
+  "Background_CloisteredStray": {
+   "expertise": [],
+   "proficiency": [
+    "Religion",
+    "Survival"
+   ]
+  },
+  "Background_Criminal": {
+   "expertise": [],
+   "proficiency": [
+    "Deception",
+    "Stealth"
+   ]
+  },
+  "Background_Entertainer": {
+   "expertise": [],
+   "proficiency": [
+    "Acrobatics",
+    "Performance"
+   ]
+  },
+  "Background_FolkHero": {
+   "expertise": [],
+   "proficiency": [
+    "AnimalHandling",
+    "Survival"
+   ]
+  },
+  "Background_GroveKeeper": {
+   "expertise": [],
+   "proficiency": [
+    "AnimalHandling",
+    "Nature"
+   ]
+  },
+  "Background_GuildArtisan": {
+   "expertise": [],
+   "proficiency": [
+    "Insight",
+    "Persuasion"
+   ]
+  },
+  "Background_HauntedOne": {
+   "expertise": [],
+   "proficiency": [
+    "Medicine",
+    "Intimidation"
+   ]
+  },
+  "Background_LegendOfBaldur'sGate": {
+   "expertise": [],
+   "proficiency": [
+    "AnimalHandling",
+    "Perception"
+   ]
+  },
+  "Background_Noble": {
+   "expertise": [],
+   "proficiency": [
+    "History",
+    "Persuasion"
+   ]
+  },
+  "Background_Outlander": {
+   "expertise": [],
+   "proficiency": [
+    "Athletics",
+    "Survival"
+   ]
+  },
+  "Background_Sage": {
+   "expertise": [],
+   "proficiency": [
+    "Arcana",
+    "History"
+   ]
+  },
+  "Background_Soldier": {
+   "expertise": [],
+   "proficiency": [
+    "Athletics",
+    "Intimidation"
+   ]
+  },
+  "Background_TricksterHedonist": {
+   "expertise": [],
+   "proficiency": [
+    "Deception",
+    "Stealth"
+   ]
+  },
+  "Background_UnderdarkExile": {
+   "expertise": [],
+   "proficiency": [
+    "Deception",
+    "Intimidation"
+   ]
+  },
+  "Background_Urchin": {
+   "expertise": [],
+   "proficiency": [
+    "SleightOfHand",
+    "Stealth"
+   ]
+  },
+  "Background_VeteranMentor": {
+   "expertise": [],
+   "proficiency": [
+    "Insight",
+    "Intimidation"
+   ]
+  },
+  "Background_WaterdavianMagus": {
+   "expertise": [],
+   "proficiency": [
+    "Arcana",
+    "History"
+   ]
+  },
+  "BeguilingInfluence": {
+   "expertise": [],
+   "proficiency": [
+    "Deception",
+    "Persuasion"
+   ]
+  },
+  "CollegeOfLore_Proficiency": {
+   "expertise": [],
+   "proficiency": [
+    "Arcana",
+    "Intimidation",
+    "SleightOfHand"
+   ]
+  },
+  "FavoredEnemy_BountyHunter": {
+   "expertise": [],
+   "proficiency": [
+    "Investigation"
+   ]
+  },
+  "FavoredEnemy_KeeperOfTheVeil": {
+   "expertise": [],
+   "proficiency": [
+    "Arcana"
+   ]
+  },
+  "FavoredEnemy_MageBreaker": {
+   "expertise": [],
+   "proficiency": [
+    "Arcana"
+   ]
+  },
+  "FavoredEnemy_RangerKnight": {
+   "expertise": [],
+   "proficiency": [
+    "History"
+   ]
+  },
+  "FavoredEnemy_SanctifiedStalker": {
+   "expertise": [],
+   "proficiency": [
+    "Religion"
+   ]
+  },
+  "NaturalExplorer_UrbanTracker": {
+   "expertise": [],
+   "proficiency": [
+    "SleightOfHand"
+   ]
+  },
+  "RockGnome_ArtificersLore": {
+   "expertise": [
+    "History"
+   ],
+   "proficiency": [
+    "History"
+   ]
+  },
+  "TAD_Expertise": {
+   "expertise": [
+    "Persuasion",
+    "Intimidation",
+    "Deception"
+   ],
+   "proficiency": []
+  }
+ },
+ "races": {
+  "2cf6c770-24ab-4608-9617-d1e46c11ab55": {
+   "expertise": [
+    "History"
+   ],
+   "name": "Gnome_Rock",
+   "proficiency": [
+    "History"
+   ]
+  },
+  "4d30b4f9-7bb2-4fc2-a7bc-080f116e325a": {
+   "expertise": [],
+   "name": "Drow_Seldarine",
+   "proficiency": [
+    "Perception"
+   ]
+  },
+  "4f5d1434-5175-4fa9-b7dc-ab24fba37929": {
+   "expertise": [],
+   "name": "Drow",
+   "proficiency": [
+    "Perception"
+   ]
+  },
+  "4fda6bce-0b91-4427-901f-690c2d091c47": {
+   "expertise": [],
+   "name": "Elf_HighElf",
+   "proficiency": [
+    "Perception"
+   ]
+  },
+  "5c39a726-71c8-4748-ba8d-f768b3c11a91": {
+   "expertise": [],
+   "name": "HalfOrc",
+   "proficiency": [
+    "Intimidation"
+   ]
+  },
+  "6c038dcb-7eb5-431d-84f8-cecfaf1c0c5a": {
+   "expertise": [],
+   "name": "Elf",
+   "proficiency": [
+    "Perception"
+   ]
+  },
+  "6cd07c7c-cf18-4c82-87ee-113d40601edd": {
+   "expertise": [],
+   "name": "UndeadHighElfRevealed",
+   "proficiency": [
+    "Perception"
+   ]
+  },
+  "76057327-da03-4398-aaf0-c59345ef3a8b": {
+   "expertise": [],
+   "name": "HalfElf_Wood",
+   "proficiency": [
+    "Stealth"
+   ]
+  },
+  "a459ba68-a9ec-4c8e-b127-602615f5b4c0": {
+   "expertise": [],
+   "name": "Elf_WoodElf",
+   "proficiency": [
+    "Perception",
+    "Stealth"
+   ]
+  },
+  "c5f8ebdd-f4a5-4d2d-9eab-4a8d1b1dd724": {
+   "expertise": [],
+   "name": "Drow_LolthSworn",
+   "proficiency": [
+    "Perception"
+   ]
+  },
+  "f4792c5f-8740-4f22-b77d-5df1e5753c46": {
+   "expertise": [],
+   "name": "UndeadHighElfHidden",
+   "proficiency": [
+    "Perception"
+   ]
+  }
+ },
+ "skillLists": {
+  "233793b3-838a-4d4e-9d68-1e0a1089aba5": {
+   "name": "Barbarian Skill List",
+   "skills": [
+    "AnimalHandling",
+    "Athletics",
+    "Intimidation",
+    "Nature",
+    "Perception",
+    "Survival"
+   ]
+  },
+  "5f1c7177-6e28-4a42-a7a5-cfaf4c31519c": {
+   "name": "Monk Skill List",
+   "skills": [
+    "Acrobatics",
+    "Athletics",
+    "History",
+    "Insight",
+    "Religion",
+    "Stealth"
+   ]
+  },
+  "627af380-2bbb-4a9f-9571-5ec781a6daf4": {
+   "name": "Paladin Skill List",
+   "skills": [
+    "Athletics",
+    "Insight",
+    "Intimidation",
+    "Medicine",
+    "Persuasion",
+    "Religion"
+   ]
+  },
+  "675236ba-c3cc-44ec-a58b-0e46351c85bd": {
+   "name": "Warlock Skill List",
+   "skills": [
+    "Arcana",
+    "Deception",
+    "History",
+    "Intimidation",
+    "Investigation",
+    "Nature",
+    "Religion"
+   ]
+  },
+  "6a4f8598-3a17-42d1-beac-d7ced582bafa": {
+   "name": "Fighter Skill List",
+   "skills": [
+    "Acrobatics",
+    "AnimalHandling",
+    "Athletics",
+    "History",
+    "Insight",
+    "Intimidation",
+    "Perception",
+    "Survival"
+   ]
+  },
+  "6cb9d731-a518-46f0-b20e-9e2bf18e6acd": {
+   "name": "Cleric Skill List",
+   "skills": [
+    "History",
+    "Insight",
+    "Medicine",
+    "Persuasion",
+    "Religion"
+   ]
+  },
+  "8743f14b-64de-4858-b056-50902a00df1a": {
+   "name": "Sorcerer Skill List",
+   "skills": [
+    "Arcana",
+    "Deception",
+    "Insight",
+    "Intimidation",
+    "Persuasion",
+    "Religion"
+   ]
+  },
+  "889d3b97-5975-4c1c-bcc3-925521935a65": {
+   "name": "Nature Cleric Skill List",
+   "skills": [
+    "AnimalHandling",
+    "Nature",
+    "Survival"
+   ]
+  },
+  "9e31661e-4c14-499d-98ca-9e00b20faf07": {
+   "name": "Ranger Skill List",
+   "skills": [
+    "AnimalHandling",
+    "Athletics",
+    "Insight",
+    "Investigation",
+    "Nature",
+    "Perception",
+    "Stealth",
+    "Survival"
+   ]
+  },
+  "9f3a9f8d-f645-40b5-b36f-fb079b7b805e": {
+   "name": "Wizard Skill List",
+   "skills": [
+    "Arcana",
+    "History",
+    "Insight",
+    "Investigation",
+    "Medicine",
+    "Religion"
+   ]
+  },
+  "a1c2b712-2ed6-4e5b-820f-c5db654fe006": {
+   "name": "Rogue Skill List",
+   "skills": [
+    "Acrobatics",
+    "Athletics",
+    "Deception",
+    "Insight",
+    "Intimidation",
+    "Investigation",
+    "Perception",
+    "Performance",
+    "Persuasion",
+    "SleightOfHand",
+    "Stealth"
+   ]
+  },
+  "a3e28a89-3c36-4516-a1ed-c8061ba7f166": {
+   "name": "Druid Skill List",
+   "skills": [
+    "Arcana",
+    "AnimalHandling",
+    "Insight",
+    "Medicine",
+    "Nature",
+    "Perception",
+    "Religion",
+    "Survival"
+   ]
+  },
+  "b0b9bc80-8468-4a53-b9ca-6d9146f23801": {
+   "name": "Blessing of Knowledge, Knowledge Cleric List",
+   "skills": [
+    "Arcana",
+    "History",
+    "Nature",
+    "Religion"
+   ]
+  },
+  "ed664663-93b9-4070-a54b-3c7b19c0e7b4": {
+   "name": "Bard Skill List",
+   "skills": [
+    "Acrobatics",
+    "AnimalHandling",
+    "Arcana",
+    "Athletics",
+    "Deception",
+    "History",
+    "Insight",
+    "Intimidation",
+    "Investigation",
+    "Medicine",
+    "Nature",
+    "Perception",
+    "Performance",
+    "Persuasion",
+    "Religion",
+    "SleightOfHand",
+    "Stealth",
+    "Survival"
+   ]
+  },
+  "f974ebd6-3725-4b90-bb5c-2b647d41615d": {
+   "name": "All Skills",
+   "skills": [
+    "Acrobatics",
+    "AnimalHandling",
+    "Arcana",
+    "Athletics",
+    "Deception",
+    "History",
+    "Insight",
+    "Intimidation",
+    "Investigation",
+    "Medicine",
+    "Nature",
+    "Perception",
+    "Performance",
+    "Persuasion",
+    "Religion",
+    "SleightOfHand",
+    "Stealth",
+    "Survival"
+   ]
+  }
+ },
+ "source": "Vanilla Baldur's Gate 3 data (Backgrounds.lsx, SkillLists.lsx, Progressions.lsx, Races.lsx, Passive.txt)"
+}

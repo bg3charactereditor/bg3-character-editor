@@ -46,7 +46,7 @@ public class V102SkipAndContinueTests
         blob.VerifyChecksum();
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Refused_items_are_skipped_and_every_other_item_is_kept()
     {
         var (globals, blob, hero, before) = Open();
@@ -74,7 +74,7 @@ public class V102SkipAndContinueTests
         AssertWholeSave(globals, result.Blob, before);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Faster_pointer_scan_finds_exactly_the_same_pointers_as_the_old_scan()
     {
         var (globals, blob, hero, _) = Open();
@@ -94,7 +94,7 @@ public class V102SkipAndContinueTests
         Compare();
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void A_refused_item_is_removed_exactly_from_the_item_factory()
     {
         var (globals, blob, hero, _) = Open();
@@ -121,7 +121,7 @@ public class V102SkipAndContinueTests
         return lines;
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Replaying_from_a_checkpoint_gives_the_same_result_as_one_long_run()
     {
         var items = new[] { Longsword, Bibberbang, Extract, Broom, UbiquityKey, BarberKit, AbbotCrest }
@@ -150,7 +150,7 @@ public class V102SkipAndContinueTests
         }
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Items_once_refused_only_because_of_batch_order_are_added_in_one_batch()
     {
         // v1.0.1 refused these in a large batch because a later item was
@@ -164,7 +164,7 @@ public class V102SkipAndContinueTests
         AssertWholeSave(globals, result.Blob, before);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Batch_order_does_not_change_which_items_are_refused()
     {
         var templates = new[] { Broom, Longsword, Bibberbang, BarberKit, Extract, UbiquityKey, AqueousGrenade, CoinsHead };
@@ -179,7 +179,7 @@ public class V102SkipAndContinueTests
             r.Refused.Select(x => x.Item.Template).OrderBy(x => x));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Export_keeps_the_save_and_reports_skipped_items_for_the_popup()
     {
         var lsv = SampleSaves.FindNautiloidSave();
@@ -242,7 +242,7 @@ public class V102SkipAndContinueTests
         Assert.DoesNotContain(factory, f => f.Template.Equals(UbiquityKey, StringComparison.OrdinalIgnoreCase));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Export_with_no_refusals_shows_no_popup()
     {
         var lsv = SampleSaves.FindNautiloidSave();
@@ -268,7 +268,7 @@ public class V102SkipAndContinueTests
         Assert.Null(RefusedItems.Summary(result));
     }
 
-    [Theory]
+    [Theory, Trait("Category", "Core")]
     [InlineData("Broom was not copied from a real tool, so the save was not kept.", RefusedItems.ToolReason)]
     [InlineData("Wand was not checked against the tool library record, so the save was not kept.", RefusedItems.ToolReason)]
     [InlineData("This save has no real key to copy for Ubiquity Key. The item was not added.", RefusedItems.NeedsDonorReason)]
@@ -280,7 +280,7 @@ public class V102SkipAndContinueTests
     public void Check_messages_become_plain_reasons(string message, string expected) =>
         Assert.Equal(expected, RefusedItems.Explain(message));
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Popup_names_use_the_in_game_name_and_merge_repeats()
     {
         Assert.Equal("Abbot Crest", RefusedItems.DisplayNameFor("CRE_Crest_Abbot", AbbotCrest, "CRE_Crest_Abbot"));

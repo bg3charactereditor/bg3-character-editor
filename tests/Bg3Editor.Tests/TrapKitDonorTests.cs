@@ -7,7 +7,7 @@ namespace Bg3Editor.Tests;
 
 public class TrapKitDonorTests
 {
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Trap_kits_and_thieves_tools_are_tools_and_gold_is_gold()
     {
         Assert.Equal("tool", ItemKind.Of("OBJ_Kit_TrapDisarm", "", "Object", "Item_TOOL_GEN_Disam_Toolkit_A"));
@@ -17,7 +17,7 @@ public class TrapKitDonorTests
         Assert.Equal("object", ItemKind.Of("OBJ_Candle", "", "Object", "Item_OBJ_Candle"));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void The_hanging_trap_kit_save_is_a_gold_copy_and_the_self_check_refuses_it()
     {
         const string hanging = "/tmp/blighted/edited/blighted-edited1-hangs.lsv";
@@ -50,7 +50,7 @@ public class TrapKitDonorTests
         Assert.Contains("gold", error.Message, StringComparison.OrdinalIgnoreCase);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Adding_trap_kits_copies_a_real_tool_rather_than_gold()
     {
         string? source = FindBlightedSave() ?? SampleSaves.FindNautiloidSave();
@@ -121,7 +121,7 @@ public class TrapKitDonorTests
         Assert.False(blob.TryOwnerRow("game.inventory.v0.WieldingComponent", entity, out _));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Adding_thieves_tools_keeps_the_real_tool_flags()
     {
         string? source = FindBlightedSave() ?? SampleSaves.FindNautiloidSave();

@@ -13,7 +13,7 @@ public class ShieldCompareTests
     private const string BlightedSe = "/tmp/shield-compare/b822/b822-se-shield.lsv";
     private const string BlightedHang = "/tmp/shield-compare/e7/b821-e7-shield-hang.lsv";
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void The_fresh_v19_shield_save_is_refused_for_a_missing_icon_table_row()
     {
         if (!File.Exists(FreshOriginal) || !File.Exists(FreshHang)) return;
@@ -21,7 +21,7 @@ public class ShieldCompareTests
         Assert.Contains("so the save was not kept", error.Message, StringComparison.OrdinalIgnoreCase);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void The_fresh_v20_shield_save_is_refused_for_an_unpacked_icon_record()
     {
         if (!File.Exists(FreshOriginal) || !File.Exists(FreshV20Hang)) return;
@@ -34,7 +34,7 @@ public class ShieldCompareTests
         Assert.Contains("icon table", error.Message, StringComparison.OrdinalIgnoreCase);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void The_blighted_e7_shield_save_is_refused_for_a_missing_icon_table_row()
     {
         if (!File.Exists(BlightedOriginal) || !File.Exists(BlightedHang)) return;
@@ -42,28 +42,28 @@ public class ShieldCompareTests
         Assert.Contains("so the save was not kept", error.Message, StringComparison.OrdinalIgnoreCase);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Fresh_script_extender_shield_keeps_its_icon_in_the_icon_table()
     {
         if (!File.Exists(FreshSe)) return;
         AssertShieldIconRegistered(FreshSe);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Blighted_script_extender_shield_keeps_its_icon_in_the_icon_table()
     {
         if (!File.Exists(BlightedSe)) return;
         AssertShieldIconRegistered(BlightedSe);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Fresh_synthesized_shield_matches_the_script_extender_spawn()
     {
         if (!File.Exists(FreshOriginal) || !File.Exists(FreshSe)) return;
         AssertSynthesizedShieldMatches(FreshOriginal, FreshSe, "Party member");
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Blighted_synthesized_shield_matches_the_script_extender_spawn()
     {
         if (!File.Exists(BlightedOriginal) || !File.Exists(BlightedSe)) return;

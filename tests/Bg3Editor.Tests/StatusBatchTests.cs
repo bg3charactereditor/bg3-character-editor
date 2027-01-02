@@ -11,7 +11,7 @@ public class StatusBatchTests
     private const string Forest = "/tmp/forest/forest-3h19m.lsv";
     private const string StaffHandle = "202E17A8CA249CC44418EDA3D13F99BE";
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void The_staff_crash_save_shares_a_status_handle_and_the_robe_control_does_not()
     {
         if (!File.Exists(FreshOriginal) || !File.Exists(Edited15) || !File.Exists(Edited16)) return;
@@ -28,27 +28,26 @@ public class StatusBatchTests
         Assert.All(staffHandles, handle => Assert.Equal(StaffHandle, handle));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Adding_the_carried_necromancy_staff_gives_the_copy_its_own_status_handle()
     {
         if (!File.Exists(FreshOriginal)) return;
         AssertCopiedStatusIsUnique("MAG_GreaterNecromancy_Staff", FreshOriginal);
     }
 
-    [Theory]
-    [InlineData("MAG_BG_Sarevok_OfChaos_Greatsword_NoPassives")]
-    [InlineData("MAG_LC_CazadorVampiric_Quarterstaff")]
-    [InlineData("MAG_Viconia_Mace")]
-    [InlineData("MAG_Ketheric_Warhammer")]
-    [InlineData("MAG_HAV_Sylvan_Scimitar")]
-    [InlineData("OBJ_Chest_JewelBox")]
-    public void Adding_another_carried_item_that_already_has_a_status_gives_the_copy_its_own_handle(string stats)
+    [Fact, Trait("Category", "Core")]
+    public void Adding_another_carried_item_that_already_has_a_status_gives_the_copy_its_own_handle()
     {
         if (!File.Exists(FreshOriginal)) return;
-        AssertCopiedStatusIsUnique(stats, FreshOriginal);
+        foreach (var stats in new[]
+        {
+            "MAG_BG_Sarevok_OfChaos_Greatsword_NoPassives", "MAG_LC_CazadorVampiric_Quarterstaff", "MAG_Viconia_Mace",
+            "MAG_Ketheric_Warhammer", "MAG_HAV_Sylvan_Scimitar", "OBJ_Chest_JewelBox"
+        })
+            AssertCopiedStatusIsUnique(stats, FreshOriginal);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Every_carried_status_item_on_the_fresh_save_gets_its_own_handle()
     {
         if (!File.Exists(FreshOriginal)) return;
@@ -65,18 +64,15 @@ public class StatusBatchTests
             AssertCopiedStatusIsUnique(stats, FreshOriginal);
     }
 
-    [Theory]
-    [InlineData("MAG_TheCrimson_Shortsword")]
-    [InlineData("MAG_Giantslayer_Greatsword")]
-    [InlineData("GLO_CursedIronFlask")]
-    [InlineData("OBJ_Candle")]
-    public void Adding_a_carried_status_item_from_the_forest_save_gives_the_copy_its_own_handle(string stats)
+    [Fact, Trait("Category", "Core")]
+    public void Adding_a_carried_status_item_from_the_forest_save_gives_the_copy_its_own_handle()
     {
         if (!File.Exists(Forest)) return;
-        AssertCopiedStatusIsUnique(stats, Forest);
+        foreach (var stats in new[] { "MAG_TheCrimson_Shortsword", "MAG_Giantslayer_Greatsword", "GLO_CursedIronFlask", "OBJ_Candle" })
+            AssertCopiedStatusIsUnique(stats, Forest);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void The_25_item_batch_with_the_stackable_book_keeps_every_owner_list_reference()
     {
         if (!File.Exists(FreshOriginal)) return;
@@ -86,7 +82,7 @@ public class StatusBatchTests
         AddAndVerify(items);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Release")]
     public void The_full_102_item_batch_keeps_unique_status_handles_and_entity_references()
     {
         if (!File.Exists(FreshOriginal)) return;
@@ -106,7 +102,7 @@ public class StatusBatchTests
         Assert.NotEqual(handles[0], handles[1]);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Release")]
     public void Every_carried_item_on_the_fresh_save_can_be_added_without_sharing_a_status_handle()
     {
         if (!File.Exists(FreshOriginal)) return;
@@ -127,7 +123,7 @@ public class StatusBatchTests
         AddAndVerify(items);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Release")]
     public void The_stats_catalog_status_items_that_can_be_added_keep_unique_handles()
     {
         if (!File.Exists(FreshOriginal)) return;

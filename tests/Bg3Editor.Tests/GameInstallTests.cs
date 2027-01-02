@@ -6,7 +6,7 @@ namespace Bg3Editor.Tests;
 [Collection("GameInstall")]
 public class GameInstallTests
 {
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Custom_steam_libraryfolders_are_parsed_from_any_drive_or_folder()
     {
         var modern = GameInstall.ParseLibraryFolders("""
@@ -34,7 +34,7 @@ public class GameInstallTests
         Assert.DoesNotContain("123", older);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void A_custom_steam_library_on_disk_is_found_from_libraryfolders()
     {
         using var dir = new TempDir();
@@ -63,7 +63,7 @@ public class GameInstallTests
         Assert.Equal(Path.GetFullPath(game), GameInstall.Find());
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void A_gog_install_folder_is_found_when_steam_is_absent()
     {
         using var dir = new TempDir();
@@ -74,7 +74,7 @@ public class GameInstallTests
         Assert.Equal(Path.GetFullPath(game), GameInstall.Find());
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void A_saved_custom_game_folder_is_remembered_and_reused()
     {
         using var dir = new TempDir();
@@ -89,7 +89,7 @@ public class GameInstallTests
         Assert.True(File.Exists(GameInstall.SavedGameFolderFile()));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void A_missing_game_folder_falls_back_without_throwing()
     {
         using var dir = new TempDir();
@@ -100,7 +100,7 @@ public class GameInstallTests
         Assert.False(GameInstall.LooksLikeGameFolder(Path.Combine(dir.Path, "no-game")));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Save_embedded_items_are_listed_when_the_game_folder_is_missing()
     {
         var lsv = SampleSaves.FindNautiloidSave();
@@ -116,7 +116,7 @@ public class GameInstallTests
         Assert.Equal("Potion of Healing", catalog.Find("OBJ_Potion_Healing")!.DisplayName);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Story_folder_candidates_use_the_current_user_folders()
     {
         var folders = SavePaths.CandidateStoryFolders();

@@ -73,7 +73,7 @@ public class V110ScrollbarLayoutTests
         (c is Button b && b.Content is string s && (s == "Remove" || s == "Undo" || s == "Add tag" || s == "Add story tag"))
         || (c is TextBlock t && t.Name == "TagHint");
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Tags_tab_buttons_and_hint_stay_left_of_the_scrollbar_at_the_default_size()
     {
         if (!File.Exists(StoryTagsCheck)) return;
@@ -116,7 +116,7 @@ public class V110ScrollbarLayoutTests
         });
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Other_scrollable_tabs_keep_their_content_left_of_the_scrollbar_at_the_default_size()
     {
         if (!File.Exists(StoryTagsCheck)) return;

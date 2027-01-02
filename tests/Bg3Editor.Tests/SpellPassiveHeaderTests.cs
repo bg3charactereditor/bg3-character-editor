@@ -8,7 +8,7 @@ namespace Bg3Editor.Tests;
 
 public class SpellPassiveHeaderTests
 {
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Forest_save_reads_known_spells_with_readable_names()
     {
         string? lsv = Existing("/tmp/forest/forest-3h19m.lsv");
@@ -31,7 +31,7 @@ public class SpellPassiveHeaderTests
         Assert.DoesNotContain(loaded.Header.Issues, issue => issue.Field == "Playtime");
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Baseline_saves_read_spell_books_and_matching_playtime()
     {
         foreach (var path in new[]
@@ -57,7 +57,7 @@ public class SpellPassiveHeaderTests
         }
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Spell_add_and_remove_are_refused_and_leave_the_save_unchanged()
     {
         string? lsv = Existing("/tmp/forest/forest-3h19m.lsv");
@@ -84,7 +84,7 @@ public class SpellPassiveHeaderTests
         Assert.Equal(before, SHA256.HashData(File.ReadAllBytes(copy)));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Quick_save_reads_forbidden_knowledge_and_round_trips_a_script_passive()
     {
         string? lsv = Existing("/tmp/saves/quicksave_286.lsv");
@@ -137,7 +137,7 @@ public class SpellPassiveHeaderTests
             id => id.Equals("CTY_NecromancyOfThay_ForbiddenKnowledge_Passive", StringComparison.OrdinalIgnoreCase));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Story_buffs_that_are_not_script_passives_are_refused()
     {
         string? lsv = Existing("/tmp/forest/forest-3h19m.lsv");
@@ -161,7 +161,7 @@ public class SpellPassiveHeaderTests
         Assert.Equal(before, SHA256.HashData(File.ReadAllBytes(copy)));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Overflowed_playtime_is_detected_and_repaired_on_a_copy()
     {
         string? lsv = Existing("/tmp/forest/forest-3h19m.lsv");
@@ -195,7 +195,7 @@ public class SpellPassiveHeaderTests
         Assert.DoesNotContain(edited.Header.Issues, issue => issue.Field == "Playtime");
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Header_repair_syncs_save_info_labels_to_the_meta_header()
     {
         string? lsv = Existing("/tmp/forest/forest-3h19m.lsv");

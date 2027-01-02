@@ -8,7 +8,7 @@ namespace Bg3Editor.Tests;
 
 public class SaveRoundTripTests
 {
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Loader_parses_a_generated_patch8_save()
     {
         using var dir = new TempDir();
@@ -21,7 +21,7 @@ public class SaveRoundTripTests
         Assert.Equal(15, loaded.Characters[0].Abilities.Strength);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Unedited_export_copies_the_save_bytes_and_leaves_the_original_alone()
     {
         using var dir = new TempDir();
@@ -45,7 +45,7 @@ public class SaveRoundTripTests
         Assert.True(File.Exists(Path.Combine(result.NewSaveFolder, result.NewSaveName + ".webp")));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Edited_save_round_trips_and_checksums_validate()
     {
         using var dir = new TempDir();
@@ -89,7 +89,7 @@ public class SaveRoundTripTests
         Assert.Equal(300, service.Load(lsv).Characters[0].Experience);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Pre_patch_8_saves_are_refused_in_plain_english()
     {
         using var dir = new TempDir();
@@ -99,7 +99,7 @@ public class SaveRoundTripTests
         Assert.Contains("save again", error.Message);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Real_public_saves_parse_and_round_trip_when_present()
     {
         var root = Environment.GetEnvironmentVariable("BG3_REAL_SAVES");
@@ -134,7 +134,7 @@ public class SaveRoundTripTests
         }
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Real_public_saves_keep_edited_fields_and_leave_the_original_alone()
     {
         var root = Environment.GetEnvironmentVariable("BG3_REAL_SAVES");
@@ -231,7 +231,7 @@ public class SaveRoundTripTests
         }
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Sample_save_can_gain_a_potion_stack_a_weapon_and_gold_when_present()
     {
         var lsv = SampleSaves.FindNautiloidSave();
@@ -282,7 +282,7 @@ public class SaveRoundTripTests
         NewAgeBlob.FromGlobals(globals).VerifyChecksum();
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Sample_save_can_set_every_ability_score_to_20()
     {
         var lsv = SampleSaves.FindNautiloidSave();
@@ -337,7 +337,7 @@ public class SaveRoundTripTests
         NewAgeBlob.FromGlobals(globals).VerifyChecksum();
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Sample_save_can_set_every_base_ability_score_to_20()
     {
         var lsv = SampleSaves.FindNautiloidSave();
@@ -382,7 +382,7 @@ public class SaveRoundTripTests
         NewAgeBlob.FromGlobals(globals).VerifyChecksum();
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void An_item_missing_from_the_save_is_skipped_when_the_game_folder_is_absent()
     {
         var lsv = SampleSaves.FindNautiloidSave();
@@ -416,7 +416,7 @@ public class SaveRoundTripTests
         Assert.Contains("not an item", skipped.Detail);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Steam_library_folders_and_stats_parents_are_read()
     {
         var libraries = GameInstall.ParseLibraryFolders("""
@@ -445,7 +445,7 @@ public class SaveRoundTripTests
         Assert.Equal("1", stats["WPN_Longsword_2"].Value("MaxStackAmount"));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void A_synthetic_game_folder_can_supply_an_item_missing_from_the_save()
     {
         var lsv = SampleSaves.FindNautiloidSave();
@@ -507,7 +507,7 @@ public class SaveRoundTripTests
         AssertCopiedFromKind(editedPath, "WPN_Editor_Test_Blade", "weapon-melee", mustNotHave: "game.stats.v0.HealthComponent");
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void A_game_item_is_copied_from_a_real_item_of_the_same_kind()
     {
         var lsv = SampleSaves.FindNautiloidSave();
@@ -559,7 +559,7 @@ public class SaveRoundTripTests
         Assert.DoesNotContain("GrenadeDestroy", FactoryText(globals, added.EntityId));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void A_game_item_with_no_matching_real_item_is_skipped_and_reported()
     {
         var lsv = SampleSaves.FindNautiloidSave();
@@ -610,7 +610,7 @@ public class SaveRoundTripTests
         Assert.DoesNotContain(written, item => item.Template.Equals("aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeee0003", StringComparison.OrdinalIgnoreCase));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Sample_save_can_add_giantslayer_hellrider_and_blood_of_lathander()
     {
         var lsv = SampleSaves.FindNautiloidSave();
@@ -682,7 +682,7 @@ public class SaveRoundTripTests
         }
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Forest_save_keeps_companion_classes_and_stacked_inventory_slots()
     {
         var lsv = FindForestSave();
@@ -780,7 +780,7 @@ public class SaveRoundTripTests
         Assert.Equal("Champion", named.Subclass);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Forest_v2_save_keeps_owner_indexes_when_an_item_is_added()
     {
         var lsv = FindForestV2Save();
@@ -854,7 +854,7 @@ public class SaveRoundTripTests
         Assert.Equal(23, again.Abilities.Constitution);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Forest_v2_stats_edit_matches_the_v8_save_bytes()
     {
         var lsv = FindForestV2Save();
@@ -895,7 +895,7 @@ public class SaveRoundTripTests
         NewAgeBlob.FromGlobals(LsfDocument.Read(edited.Require("Globals.lsf").Uncompressed)).VerifyChecksum();
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Forest_v2_item_adds_match_the_v8_save_structure()
     {
         var lsv = FindForestV2Save();
@@ -1370,7 +1370,7 @@ public class SaveRoundTripTests
         return node;
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Adding_a_game_item_leaves_other_inventory_slots_unchanged()
     {
         var lsv = SampleSaves.FindNautiloidSave();
@@ -1419,7 +1419,7 @@ public class SaveRoundTripTests
         InventoryGuard.Validate(ReadBlob(editedPath));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Adding_thirty_items_with_duplicate_templates_gives_each_copy_its_own_slot_and_id()
     {
         var lsv = SampleSaves.FindNautiloidSave();
@@ -1495,7 +1495,7 @@ public class SaveRoundTripTests
         }
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Removing_starting_items_clears_the_pack_and_leaves_no_reference()
     {
         var lsv = SampleSaves.FindNautiloidSave();
@@ -1530,7 +1530,7 @@ public class SaveRoundTripTests
         Assert.DoesNotContain(ItemAdder.ReadFactoryItems(globals), item => starting.Contains(item.Stats) && again.CarriedItems.Contains(item.Stats));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Game_spawn_save_keeps_the_entity_list_inside_the_identifier_table()
     {
         const string after = "/tmp/se-compare/after-se-spawn-0h21m.lsv";
@@ -1555,7 +1555,7 @@ public class SaveRoundTripTests
         Assert.NotNull(blob.FindReference(LarianGuid.Parse(packSword.EntityId)));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Added_and_removed_items_keep_the_game_identifier_layout()
     {
         var lsv = SampleSaves.FindNautiloidSave();
@@ -1596,7 +1596,7 @@ public class SaveRoundTripTests
         Assert.Equal(40, removedBlob.Require("core.v0.EntityId").Start - NewAgeBlob.HeaderLength);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Invalid_edits_are_refused_before_anything_is_written()
     {
         using var dir = new TempDir();

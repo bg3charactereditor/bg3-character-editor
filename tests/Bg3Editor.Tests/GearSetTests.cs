@@ -7,7 +7,7 @@ namespace Bg3Editor.Tests;
 /// <summary>Build gear sets: data, preview logic and the optional score/level changes.</summary>
 public class GearSetDataTests
 {
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Embedded_data_passes_validation_against_the_built_in_library()
     {
         var doc = GearSetCatalog.Parse(GearSetCatalog.ReadEmbedded());
@@ -19,7 +19,7 @@ public class GearSetDataTests
         Assert.Empty(GearSetCatalog.LoadErrors);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Every_template_exists_is_not_refused_and_fits_its_slot()
     {
         var lib = BuiltInItemCatalog.All.ToDictionary(i => i.Template, StringComparer.OrdinalIgnoreCase);
@@ -42,7 +42,7 @@ public class GearSetDataTests
         Assert.True(distinct.Count >= 164);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Alternatives_are_validated_too()
     {
         var node = JsonNode.Parse(GearSetCatalog.ReadEmbedded())!;
@@ -67,7 +67,7 @@ public class GearSetDataTests
         Assert.Contains(GearSetCatalog.Validate(doc), e => e.Contains("not in the built-in library") && e.Contains("alternative"));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Bloodthirst_uses_the_plain_magical_dagger_template()
     {
         var rows = GearSetCatalog.AllRows(GearSetCatalog.Document).Where(r => r.Item.GameName == "Bloodthirst").ToList();
@@ -80,19 +80,23 @@ public class GearSetDataTests
         }
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Embedded_data_is_the_five_option_v2_list()
     {
         var doc = GearSetCatalog.Document;
         Assert.Equal(2, doc.SchemaVersion);
         var slots = doc.Builds.SelectMany(b => b.GearSets).SelectMany(g => g.Items).ToList();
         Assert.Equal(1005, slots.Count);
-        Assert.All(slots, i => Assert.Equal(4, i.Alternatives.Count));
-        var distinct = slots.SelectMany(i => new[] { i }.Concat(i.Alternatives)).Select(i => i.Template).Distinct(StringComparer.OrdinalIgnoreCase).Count();
-        Assert.Equal(239, distinct);
+        // Bhaalist Armour is left out (see GearSetRefusedItemTests): the 5 slots that named it and the 2 that offered it as an
+        // alternative keep 3 alternatives; every other slot keeps 4.
+        Assert.Equal(5, slots.Count(i => i.Note.Contains("Bhaalist Armour (the guide's pick) is left out")));
+        Assert.Equal(7, slots.Count(i => i.Alternatives!.Count == 3));
+        Assert.All(slots, i => Assert.InRange(i.Alternatives!.Count, 3, 4));
+        var distinct = slots.SelectMany(i => new[] { i }.Concat(i.Alternatives!)).Select(i => i.Template).Distinct(StringComparer.OrdinalIgnoreCase).Count();
+        Assert.Equal(238, distinct);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Companion_recommendations_point_to_real_builds()
     {
         Assert.Equal("fighter-two-handed", GearSetCatalog.CompanionFor("Lae'zel")!.BuildId);
@@ -115,7 +119,7 @@ public class GearPreviewTests
         BaseAbilities = new[] { 15, 14, 15, 8, 10, 8 }, AbilityBonuses = new[] { 2, 0, 1, 0, 0, 0 }
     };
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Top_picks_are_selected_and_consumables_start_unticked()
     {
         var (b, s) = Set("fighter-two-handed", "early");
@@ -128,7 +132,7 @@ public class GearPreviewTests
         Assert.Equal(s.Items.Select(i => i.Template).OrderBy(x => x), adds.Select(a => a.Template).OrderBy(x => x));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Owned_items_start_unticked_with_an_already_has_one_note_but_can_be_ticked()
     {
         var (b, s) = Set("fighter-two-handed", "early");
@@ -143,7 +147,7 @@ public class GearPreviewTests
         Assert.Contains(GearPreviewBuilder.CheckedAdditions(p), a => a.Template == helm.Template);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Queued_items_start_unticked()
     {
         var (b, s) = Set("fighter-two-handed", "early");
@@ -156,7 +160,7 @@ public class GearPreviewTests
         Assert.Contains(row.Notes, n => n.Contains("Already queued"));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Proficiency_note_follows_the_character_class()
     {
         var (b, s) = Set("fighter-two-handed", "early");
@@ -170,7 +174,7 @@ public class GearPreviewTests
         Assert.True(wizard.Rows.First(r => r.Slot == "armour").Checked);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Rogue_early_queues_two_hand_crossbows()
     {
         var (b, s) = Set("rogue-thief", "early");
@@ -179,7 +183,7 @@ public class GearPreviewTests
         Assert.Equal(2, adds.Count(a => a.DisplayName == "Hand Crossbow +1"));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Quest_notes_are_shown()
     {
         var (b, s) = Set("fighter-two-handed", "early");
@@ -204,7 +208,7 @@ public class GearPreviewTests
         return (b, s);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Choosing_a_two_handed_main_weapon_unticks_a_ticked_off_hand_with_a_note()
     {
         var (b, s) = WithAlternatives("rogue-thief", "early");
@@ -225,7 +229,7 @@ public class GearPreviewTests
         Assert.Contains(off.Notes, n => n.Contains("two-handed"));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Changing_a_choice_recalculates_owned_notes_and_back_to_top_picks_restores()
     {
         var (b, s) = WithAlternatives("fighter-two-handed", "early");
@@ -248,7 +252,7 @@ public class GearPreviewTests
         Assert.True(row.Checked);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Same_item_in_two_slots_is_allowed()
     {
         var (b, s) = WithAlternatives("fighter-two-handed", "early");
@@ -263,7 +267,7 @@ public class GearPreviewTests
         Assert.Equal(2, GearPreviewBuilder.CheckedAdditions(p).Count(a => a.Template == ring1.Template));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Later_act_options_are_labelled_and_hidden_by_the_act_filter_only_when_it_is_on()
     {
         var (b, s) = WithAlternatives("fighter-two-handed", "early");
@@ -285,7 +289,7 @@ public class GearPreviewTests
         Assert.Contains(row.Notes, n => n.Contains("Normally found in Act 3"));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void The_two_Sentient_Amulet_versions_are_told_apart_by_rarity()
     {
         var (b, s) = Set("monk-open-hand", "late");
@@ -300,7 +304,7 @@ public class GearPreviewTests
         Assert.All(row.Choices.Where(c => c.Item.GameName != "Sentient Amulet"), c => Assert.Equal("", c.RarityTag));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void A_later_act_top_pick_is_labelled_normally_Act_2()
     {
         var (b, s) = Set("fighter-two-handed", "early");
@@ -319,7 +323,7 @@ public class GearOptionsTests
         Name = "Tav", ClassName = "Fighter", Level = level, EntitledLevel = level, BaseAbilities = bases, AbilityBonuses = bonuses
     };
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Options_off_change_nothing()
     {
         var b = GearSetCatalog.FindBuild("fighter-two-handed")!;
@@ -328,7 +332,7 @@ public class GearOptionsTests
         Assert.False(GearOptionsPlanner.ScoresAllowed(plan, false));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Scores_write_the_point_buy_part_and_keep_bonuses()
     {
         var b = GearSetCatalog.FindBuild("fighter-two-handed")!;
@@ -339,7 +343,7 @@ public class GearOptionsTests
         Assert.True(GearOptionsPlanner.ScoresAllowed(plan, false));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Lowering_a_score_needs_the_extra_confirmation()
     {
         var b = GearSetCatalog.FindBuild("fighter-two-handed")!;
@@ -352,7 +356,7 @@ public class GearOptionsTests
         Assert.True(GearOptionsPlanner.ScoresAllowed(plan, true));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Level_is_raised_only_when_higher_and_never_lowered()
     {
         var b = GearSetCatalog.FindBuild("fighter-two-handed")!;
@@ -364,7 +368,7 @@ public class GearOptionsTests
         Assert.Contains("already level 7", high.LevelOptionText);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void A_pending_level_change_is_not_overwritten()
     {
         var b = GearSetCatalog.FindBuild("fighter-two-handed")!;
@@ -375,7 +379,7 @@ public class GearOptionsTests
         Assert.Contains(plan.Notes, n => n.Contains("pending change to level 6"));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Unusual_bonuses_show_the_resulting_scores()
     {
         var b = GearSetCatalog.FindBuild("fighter-two-handed")!;
@@ -383,7 +387,7 @@ public class GearOptionsTests
         Assert.Contains(plan.Notes, n => n.Contains("not the usual +2/+1") && n.Contains("Strength 18"));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Guidance_lists_class_split_and_feats_as_guidance_only()
     {
         var b = GearSetCatalog.FindBuild("fighter-two-handed")!;

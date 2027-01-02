@@ -101,7 +101,7 @@ public class V110SaveBoxUiTests
     private static int PendingTagAdds(MainWindow window) =>
         ((Dictionary<string, List<string>>)typeof(MainWindow).GetField("_pendingTagAdds", All)!.GetValue(window)!).Values.Sum(v => v.Count);
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void A_save_opened_with_Browse_that_is_in_the_list_is_selected_without_loading_it_again()
     {
         if (!File.Exists(StoryTagsCheck)) return;
@@ -134,7 +134,7 @@ public class V110SaveBoxUiTests
         });
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void A_save_opened_with_Browse_from_outside_the_list_shows_its_name_and_keeps_pending_changes()
     {
         if (!File.Exists(StoryTagsCheck)) return;
@@ -166,7 +166,7 @@ public class V110SaveBoxUiTests
         });
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void Refresh_list_and_Reload_keep_showing_the_open_save()
     {
         if (!File.Exists(StoryTagsCheck)) return;

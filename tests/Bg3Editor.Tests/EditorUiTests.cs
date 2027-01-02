@@ -6,7 +6,7 @@ namespace Bg3Editor.Tests;
 
 public class EditorUiTests
 {
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void The_header_health_label_reports_a_healthy_header_and_a_repair()
     {
         Assert.Equal("No save open", EditorUiText.HeaderHealth(null));
@@ -18,7 +18,7 @@ public class EditorUiTests
         Assert.Equal("Header needs repair", EditorUiText.HeaderHealth(mismatch));
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void The_pending_summary_lists_each_unwritten_change()
     {
         Assert.Equal("No pending changes.", EditorUiText.PendingSummary(Array.Empty<string>()));
@@ -26,7 +26,7 @@ public class EditorUiTests
         Assert.Contains("BG3 Editor Backups", EditorUiText.BackupNote, StringComparison.Ordinal);
     }
 
-    [Fact]
+    [Fact, Trait("Category", "Core")]
     public void The_window_keeps_the_repair_tab_and_the_persistent_bars()
     {
         string axaml = File.ReadAllText(FindLayout());

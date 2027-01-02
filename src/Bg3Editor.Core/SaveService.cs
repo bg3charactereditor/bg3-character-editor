@@ -23,6 +23,12 @@ public sealed class SaveService
     };
 
     // Only template IDs confirmed from the public format notes and the sample saves.
+    private static bool InGameLayout(NewAgeBlob blob)
+    {
+        try { blob.VerifyGameLayout(); return true; }
+        catch (SaveFormatException) { return false; }
+    }
+
     private static readonly Dictionary<string, string> CompanionTemplates = new(StringComparer.OrdinalIgnoreCase)
     {
         ["3ed74f06-3c60-42dc-83f6-f034cb47c679"] = "Shadowheart",
@@ -157,6 +163,8 @@ public sealed class SaveService
         };
     }
 
+    private readonly List<string> _backgroundReport = new();
+
     public ExportResult Export(string sourcePath, SaveEditRequest edits, string? backupRoot = null, string? destinationStoryFolder = null, IProgress<string>? progress = null)
     {
         SaveTrace.Reset();
@@ -179,6 +187,7 @@ public sealed class SaveService
         // v1.0.2: items are checked inside the add batch. A refused item is
         // skipped and listed, and the rest of the edit is still saved.
         _skipped.Clear();
+        _backgroundReport.Clear();
         _equipReport.Clear();
         _equipExpect.Clear();
         _itemsEquipped = 0;
@@ -250,6 +259,10 @@ public sealed class SaveService
                             EquipReadback.Verify(LoadPackage(lsvPath, original), LoadPackage(lsvPath, check), edits, _equipExpect);
                     }
                 }
+                if (edits.Characters.Any(c => c.NewBackground != null))
+                    BackgroundChanger.AssertWritten(loaded, LoadPackage(lsvPath, check), check, edits);
+                if (edits.Characters.Any(c => c.SkillChanges.Count > 0))
+                    AssertSkills(loaded, LoadPackage(lsvPath, check), edits);
                 if (renamed)
                     AssertSaveName(check, newSaveName);
                 if (edits.HonourRuleset != null || !string.IsNullOrWhiteSpace(edits.Difficulty))
@@ -291,7 +304,8 @@ public sealed class SaveService
             ItemsAdded = _itemsAdded,
             ItemsEquipped = _itemsEquipped,
             EquipReport = _equipReport.ToList(),
-            SkippedItems = RefusedItems.Merge(_skipped)
+            SkippedItems = RefusedItems.Merge(_skipped),
+            BackgroundReport = _backgroundReport.ToList()
         };
     }
 
@@ -326,6 +340,10 @@ public sealed class SaveService
         bool bonusWritten = false;
         bool passivesWritten = false;
         bool tagsWritten = false;
+        var storyRequests = new List<StoryBackgroundPatch.Request>();
+        bool skillsGrew = false;
+        bool levelsWritten = false;
+        _levelUps.Clear();
         bool packed = false;
 
         foreach (var edit in edits.Characters)
@@ -341,6 +359,14 @@ public sealed class SaveService
             {
                 int row = blob.OwnerRow("game.experience.v0.AvailableLevelComponent", member.EntityIndex);
                 blob.WriteU32("game.experience.v0.AvailableLevelComponent", row, 0, (uint)level);
+            }
+            if (edit.LevelUps.Count > 0)
+            {
+                int entitled = edit.Level ?? member.EntitledLevel;
+                var levelState = LevelUpWriter.ReadState(blob, member.EntityIndex);
+                LevelUpWriter.Apply(blob, member, edit.LevelUps, entitled, LevelUpCatalog(edits.GameFolder));
+                _levelUps.Add((member, levelState, edit.LevelUps));
+                levelsWritten = true;
             }
             if (edit.Abilities != null && edit.BaseAbilities != null)
                 throw new SaveFormatException("Set either the final ability scores or the base ability scores, not both.");
@@ -411,10 +437,25 @@ public sealed class SaveService
                 passivesWritten = true;
                 tagsWritten = true;
             }
+            if (edit.NewBackground != null)
+                storyRequests.Add(BackgroundChanger.ApplyToCharacterData(blob, member, edit, edits.GameFolder, _backgroundReport));
             if (edit.ResourceEdits.Count > 0)
             {
                 foreach (var resource in edit.ResourceEdits)
                     ActionResourceStore.Apply(blob, member, resource);
+            }
+            if (edit.SkillChanges.Count > 0)
+            {
+                int poolBefore = blob.ByName.TryGetValue(SkillProficiencyStore.ValueTable, out var pool) ? pool.RowCount : 0;
+                SkillProficiencyService.Apply(blob, member.EntityIndex, edit.SkillChanges, member.DisplayName, ScriptPassiveStore.Read(blob, member.EntityIndex));
+                // A level-up on the same character is checked again after packing; its earlier levels now carry the swapped skills.
+                int levelUpIndex = _levelUps.FindIndex(x => x.Member.EntityIndex == member.EntityIndex);
+                if (levelUpIndex >= 0)
+                {
+                    var queued = _levelUps[levelUpIndex];
+                    _levelUps[levelUpIndex] = (queued.Member, LevelUpWriter.WithSkillEdits(queued.Before, LevelUpWriter.ReadState(blob, member.EntityIndex), member.DisplayName), queued.Picks);
+                }
+                if (blob.Require(SkillProficiencyStore.ValueTable).RowCount != poolBefore) skillsGrew = true;
             }
             if (edit.RemoveStartingItems || (edit.AddedItems != null && edit.AddedItems.Count > 0))
             {
@@ -541,7 +582,7 @@ public sealed class SaveService
         if (edits.Tadpoles is int tadpoles)
             grewParty |= PartyResourceStore.Apply(blob, PartyResourceStore.TadpoleId, tadpoles, PartyResourceStore.TadpoleCap, "Unspent Illithid Tadpoles");
 
-        if ((bonusWritten || passivesWritten || grewParty) && !packed)
+        if ((bonusWritten || passivesWritten || grewParty || skillsGrew || levelsWritten) && !packed)
         {
             progress?.Report("Packing the character data.");
             using (SaveTrace.Measure("newage pack"))
@@ -550,8 +591,10 @@ public sealed class SaveService
                 blob.VerifyGameLayout();
             packed = true;
         }
-        else if (grewParty && packed)
+        else if (packed && (grewParty || levelsWritten || !InGameLayout(blob)))
         {
+            // A character edited after an earlier character's items were packed can move a table out of the game's order
+            // (a passive, a bonus feat, a grown skill pool or a background); pack once more so the whole block is in order.
             progress?.Report("Packing the character data.");
             using (SaveTrace.Measure("newage pack"))
                 blob.PackToGameLayout();
@@ -566,6 +609,8 @@ public sealed class SaveService
             && PartyResourceStore.ReadAmount(blob, PartyResourceStore.TadpoleId) != wantedTadpoles)
             throw new SaveFormatException("Unspent Illithid Tadpoles were not stored, so the save was not kept.");
 
+        foreach (var (levelMember, levelState, levelPicks) in _levelUps)
+            LevelUpWriter.Check(blob, levelMember, levelState, levelPicks);
         if (bonusWritten)
             AssertBonusFeats(blob, loaded, edits);
         if (passivesWritten)
@@ -585,8 +630,29 @@ public sealed class SaveService
         globals.ReplaceScratchBuffer(attr, blob.WrittenBytes());
         using (SaveTrace.Measure("lsf serialize"))
             package.Replace("Globals.lsf", globals.Write());
+        if (storyRequests.Count > 0)
+        {
+            using (SaveTrace.Measure("story background patch"))
+                BackgroundChanger.ApplyToStory(package, storyRequests, _backgroundReport);
+        }
+        foreach (var (levelMember, levelState, levelPicks) in _levelUps)
+            LevelUpWriter.UpdateSaveInfo(package, levelMember, levelState.Level, levelState.Level + levelPicks.Count, levelPicks);
 
         return true;
+    }
+
+    private readonly List<(PartyMember Member, LevelUpWriter.State Before, List<LevelUpPick> Picks)> _levelUps = new();
+
+    /// <summary>Game feat data for level-up feat picks, when the game folder can be found. Null is fine: the built-in list is used.</summary>
+    private static GameFeatCatalog? LevelUpCatalog(string? gameFolder)
+    {
+        try
+        {
+            string? folder = gameFolder ?? GameInstall.Find();
+            return string.IsNullOrWhiteSpace(folder) ? null : GameFeatCatalog.Read(folder);
+        }
+        catch (SaveFormatException) { return null; }
+        catch (IOException) { return null; }
     }
 
     /// <summary>
@@ -828,11 +894,20 @@ public sealed class SaveService
         var chosenFeats = FeatProgression.ReadFeats(blob, entity, null);
         var scriptPassives = ReadScriptPassives(blob, entity);
         var spells = ReadKnownSpells(blob, entity, out string spellNote);
+        var storyTags = OsirisTagStore.Read(blob, entity);
+        string backgroundId = BackgroundStore.Read(blob, entity) ?? "";
+        string originId = BackgroundStore.ReadOrigin(blob, entity) ?? "";
+        string raceId = ReadRaceId(blob, entity);
 
         return new PartyMember
         {
+            BackgroundId = backgroundId,
+            OriginId = originId,
+            StoryUuid = creator?.Uuid ?? "",
+            BackgroundRole = BackgroundCatalog.RoleOf(backgroundId, originId, name, storyTags),
             EntityId = entityId,
             EntityIndex = entity,
+            RaceId = raceId,
             DisplayName = name,
             Role = inParty ? "In the party" : "At camp",
             InParty = inParty,
@@ -863,8 +938,84 @@ public sealed class SaveService
             CanEditFeats = featLevels.Count > 0,
             CanAddBonusFeats = ScriptPassiveStore.TablePresent(blob),
             CanEditResources = blob.TryOwnerRow(ActionResourceStore.Table, entity, out _),
+            Skills = SkillProficiencyService.Read(blob, entity, scriptPassives),
             FeatNote = FeatProgression.Note(featLevels, featLevels.Count > 0)
         };
+    }
+
+    /// <summary>The character's race ID from game.race.v0.RaceComponent (a 16-byte ID per character), or "".</summary>
+    private static string ReadRaceId(NewAgeBlob blob, int entity)
+    {
+        const string table = "game.race.v0.RaceComponent";
+        try
+        {
+            if (!blob.ByName.TryGetValue(table, out var t) || t.RowLength != 16 || t.Owners == null) return "";
+            if (!blob.TryOwnerRow(table, entity, out int row)) return "";
+            return new LarianGuid(blob.Row(table, row).ToArray()).ToText();
+        }
+        catch { return ""; }
+    }
+
+    /// <summary>The character's race, from the race name the game wrote for the party or the race ID.</summary>
+    /// <summary>
+    /// v1.3 merge: a character's skill sheet as the game will rebuild it after this edit's queued background
+    /// change and passive adds or removals (racial traits, bonus passives). Null when skills could not be read.
+    /// </summary>
+    public static SkillSheet? QueuedSkillSheet(PartyMember member, CharacterEdit? edit)
+    {
+        if (member.Skills == null) return null;
+        if (edit == null) return member.Skills;
+        string? backgroundId = edit.NewBackground == null ? null : BackgroundCatalog.Find(edit.NewBackground)?.Id;
+        return SkillProficiencyService.WithQueued(member.Skills, backgroundId, PassiveIdsForSkills(edit.AddedPassives), PassiveIdsForSkills(edit.RemovedPassives));
+    }
+
+    /// <summary>v1.3 merge: notes about the character's own skill picks after a queued background change (empty when none).</summary>
+    public static List<string> BackgroundSkillNotes(PartyMember member, CharacterEdit edit)
+    {
+        if (member.Skills == null || edit.NewBackground == null) return new List<string>();
+        var after = QueuedSkillSheet(member, edit)!;
+        return SkillProficiencyService.QueuedChangeNotes(member.DisplayName, member.Skills, after, edit.SkillChanges);
+    }
+
+    private static List<string> PassiveIdsForSkills(IEnumerable<string>? texts) =>
+        (texts ?? Enumerable.Empty<string>())
+            .Select(t => SkillSources.Passive(t) != null ? t : RacialTraitCatalog.FindPassive(t)?.Id ?? t)
+            .ToList();
+
+    public static RaceInfo RaceOf(PartyMember member) => RacialTraitCatalog.Race(member.Race, member.RaceId);
+
+    /// <summary>
+    /// Checks racial traits added for one character: refusals throw; the warnings are returned so the
+    /// caller can show them and ask for confirmation.
+    /// </summary>
+    public static List<string> CheckRacialTraits(PartyMember member, IReadOnlyList<string> added, IReadOnlyList<string> removed, GameFeatCatalog? catalog)
+    {
+        var warnings = new List<string>();
+        var race = RaceOf(member);
+        var stored = member.ScriptPassives.Where(p => !removed.Any(r => r.Equals(p, StringComparison.OrdinalIgnoreCase))).ToList();
+        var pending = new List<string>();
+        foreach (var text in added)
+        {
+            var trait = RacialTraitCatalog.FindPassive(text, catalog);
+            if (trait == null) continue;
+            var (refuse, ws) = RacialTraitCatalog.Check(trait, member.DisplayName, race, stored, pending, catalog);
+            if (refuse.Length > 0) throw new SaveFormatException(refuse);
+            pending.Add(trait.Id);
+            foreach (var w in ws) if (!warnings.Contains(w)) warnings.Add(w);
+        }
+        if (warnings.Count > 0 && !warnings.Contains(RacialTraitCatalog.GeneralNote))
+            warnings.Add(RacialTraitCatalog.GeneralNote);
+        return warnings;
+    }
+
+    private static GameFeatCatalog? TryGameCatalog(SaveEditRequest edits)
+    {
+        try
+        {
+            string? folder = edits.GameFolder ?? GameInstall.Find();
+            return string.IsNullOrWhiteSpace(folder) ? null : GameFeatCatalog.Read(folder);
+        }
+        catch { return null; }
     }
 
     private static List<string> ReadScriptPassives(NewAgeBlob blob, int entity)
@@ -904,6 +1055,11 @@ public sealed class SaveService
             throw new SaveFormatException(story.Name + " is not stored as a script passive on the inspected saves. " + story.Description + " It was not written.");
 
         string wanted = story?.Id ?? requested.Trim();
+        var racial = RacialTraitCatalog.FindPassive(requested);
+        if (racial != null) return racial.Id;
+        var other = RacialTraitCatalog.FindAny(requested);
+        if (other != null && !other.CanAdd)
+            throw new SaveFormatException(other.Name + ": " + other.RefuseReason);
         var known = loaded.Characters.SelectMany(character => character.ScriptPassives)
             .Distinct(StringComparer.OrdinalIgnoreCase)
             .ToList();
@@ -975,6 +1131,37 @@ public sealed class SaveService
         }
         if (edits.SyncHeader && header.Issues.Any(issue => issue.CanSync))
             throw new SaveFormatException("The save header was repaired, but a metadata mismatch is still present. It was not kept.");
+    }
+
+    /// <summary>
+    /// Reads the written save back: every changed skill pick holds its new skill, and every other
+    /// pick of every character is exactly as it was.
+    /// </summary>
+    private static void AssertSkills(LoadedSave before, LoadedSave after, SaveEditRequest edits)
+    {
+        foreach (var old in before.Characters)
+        {
+            var now = after.Characters.FirstOrDefault(c => c.EntityId == old.EntityId)
+                ?? throw new SaveFormatException("A character was missing after the skill edit, so the save was not kept.");
+            var edit = edits.Characters.FirstOrDefault(c => c.EntityId == old.EntityId);
+            var changes = edit?.SkillChanges ?? new List<SkillChange>();
+            var oldChoices = old.Skills?.Choices ?? new List<SkillChoice>();
+            var newChoices = now.Skills?.Choices ?? new List<SkillChoice>();
+            // Level-ups queued in the same save may add skill picks of their own (checked by the level-up readback);
+            // every pick that was already there must still be exactly as expected.
+            bool levelUps = edit != null && edit.LevelUps.Count > 0;
+            if (levelUps ? newChoices.Count < oldChoices.Count : oldChoices.Count != newChoices.Count)
+                throw new SaveFormatException($"{old.DisplayName}'s skill picks changed in number, so the save was not kept.");
+            foreach (var choice in oldChoices)
+            {
+                var written = newChoices.FirstOrDefault(c => c.Key == choice.Key)
+                    ?? throw new SaveFormatException($"{old.DisplayName}'s skill picks could not be read back, so the save was not kept.");
+                var change = changes.LastOrDefault(c => c.Key == choice.Key);
+                int expected = change?.NewSkill ?? choice.Skill;
+                if (written.Skill != expected)
+                    throw new SaveFormatException($"{old.DisplayName}'s {SkillNames.Name(expected)} pick was not stored, so the save was not kept.");
+            }
+        }
     }
 
     private static void AssertBonusFeats(NewAgeBlob blob, LoadedSave loaded, SaveEditRequest edits)
@@ -1259,7 +1446,10 @@ public sealed class SaveService
             string? template = globals.ReadString(creator, "TemplateID");
             if (entityAttr == null || entityAttr.Value.Length != 16 || template == null) continue;
             var guid = new LarianGuid(entityAttr.Value).ToText();
-            map[guid] = new CharacterCreator(guid, template.TrimEnd('\0'));
+            var uuidAttr = globals.FindAttribute(creator, "UUID");
+            // The story names a custom character by its creator UUID and an origin or hireling by its template id.
+            string uuid = uuidAttr is { Value.Length: 16 } ? new LarianGuid(uuidAttr.Value).ToText().ToLowerInvariant() : template.TrimEnd('\0').ToLowerInvariant();
+            map[guid] = new CharacterCreator(guid, template.TrimEnd('\0'), uuid);
         }
         return map;
     }
@@ -1434,6 +1624,12 @@ public sealed class SaveService
                 throw new SaveFormatException("Gold must be 9,999,999 or less.");
             if (edit.Approval is int approval && (approval < -50 || approval > 100))
                 throw new SaveFormatException("Approval must be between -50 and 100.");
+            if (edit.SkillChanges.Count > 0)
+            {
+                var sheet = QueuedSkillSheet(member, edit) ?? throw new SaveFormatException($"{member.DisplayName}'s skills could not be read.");
+                var skillCheck = SkillProficiencyService.Check(sheet, edit.SkillChanges);
+                if (!skillCheck.Ok) throw new SaveFormatException($"{member.DisplayName}: {skillCheck.Errors[0]}");
+            }
             if (edit.Approval is int && !member.CanEditApproval)
                 throw new SaveFormatException($"{member.DisplayName} has no approval rating to edit.");
             if (edit.StackAmounts != null)
@@ -1462,8 +1658,30 @@ public sealed class SaveService
                 throw new SaveFormatException("The same feat cannot be added both as a feat choice and as a bonus feat.");
             if (edit.AddedSpells.Count > 0 || edit.RemovedSpells.Count > 0)
                 SpellBookStore.RefuseEdit();
+            if (edit.LevelUps.Count > 0)
+            {
+                if (loaded.CharacterData == null)
+                    throw new SaveFormatException("The character data was not read, so level-ups cannot be checked.");
+                int entitled = edit.Level ?? member.EntitledLevel;
+                LevelUpWriter.Validate(LevelUpWriter.ReadState(loaded.CharacterData, member.EntityIndex), edit.LevelUps, entitled, member.DisplayName, LevelUpCatalog(edits.GameFolder));
+            }
             foreach (var passive in edit.AddedPassives.Concat(edit.RemovedPassives))
                 ResolveScriptPassive(loaded, passive);
+            foreach (var text in edit.RemovedPassives)
+            {
+                var racialRemove = RacialTraitCatalog.FindPassive(text);
+                if (racialRemove == null || member.ScriptPassives.Any(p => p.Equals(racialRemove.Id, StringComparison.OrdinalIgnoreCase))) continue;
+                bool? own = RacialTraitCatalog.RaceGives(racialRemove, RaceOf(member));
+                throw new SaveFormatException(own == true
+                    ? $"{member.DisplayName}'s {racialRemove.Name} comes from their race, not from an added passive, so it can't be removed without changing race."
+                    : $"{member.DisplayName} does not have {racialRemove.Name} as an added passive, so there is nothing to remove.");
+            }
+            if (edit.AddedPassives.Any(p => RacialTraitCatalog.FindPassive(p) != null))
+            {
+                var racialWarnings = CheckRacialTraits(member, edit.AddedPassives, edit.RemovedPassives, TryGameCatalog(edits));
+                if (racialWarnings.Count > 0 && !edit.ConfirmRacialTraits)
+                    throw new SaveFormatException("Racial traits need confirmation, so the save was not written:\n  " + string.Join("\n  ", racialWarnings) + "\nConfirm with --confirm-racial-traits to save anyway.");
+            }
             if ((edit.AddedPassives.Count > 0 || edit.RemovedPassives.Count > 0) && !member.CanAddBonusFeats)
                 throw new SaveFormatException($"{member.DisplayName}'s save has no script passive list, so a passive cannot be changed.");
             foreach (var tag in edit.AddedTags)
@@ -1483,6 +1701,8 @@ public sealed class SaveService
             foreach (var tag in edit.RemovedTags.Select(t => TagCatalog.ResolveRemovable(t, member.StoryTags)))
                 if (!member.StoryTags.Contains(tag.Id, StringComparer.OrdinalIgnoreCase))
                     throw new SaveFormatException($"{member.DisplayName} does not have the {tag.DisplayName} tag in the story tag list. Tags that come from class, race or origin are rebuilt by the game and cannot be removed.");
+            if (edit.NewBackground != null)
+                BackgroundChanger.Validate(member, edit, edits.GameFolder);
             if (edit.ResourceEdits.Count > 0)
             {
                 foreach (var resource in edit.ResourceEdits)
@@ -1532,7 +1752,10 @@ public sealed class SaveService
         || edit.RemovedTags.Count > 0
         || edit.AddedSpells.Count > 0
         || edit.RemovedSpells.Count > 0
-        || edit.ResourceEdits.Count > 0;
+        || edit.ResourceEdits.Count > 0
+        || edit.NewBackground != null
+        || edit.SkillChanges.Count > 0
+        || edit.LevelUps.Count > 0;
 
     private static bool WriteSaveName(LspkPackage package, string newSaveName)
     {
@@ -1843,7 +2066,7 @@ public sealed class SaveService
 
     private sealed record PartySummary(string Race, string ClassName, string Subclass, List<CharacterClass>? Classes = null);
 
-    private sealed record CharacterCreator(string EntityId, string TemplateId);
+    private sealed record CharacterCreator(string EntityId, string TemplateId, string Uuid = "");
     private sealed record ItemRecord(string EntityId, string Name, bool IsGold);
 }
 

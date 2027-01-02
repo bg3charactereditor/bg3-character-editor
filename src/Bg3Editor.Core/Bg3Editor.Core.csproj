@@ -14,6 +14,7 @@
     <EmbeddedResource Include="ItemLibrary.json" />
     <EmbeddedResource Include="BuiltInItemCatalog.json" />
     <EmbeddedResource Include="GearSets.json" />
+    <EmbeddedResource Include="BuildPresets.json" />
     <EmbeddedResource Include="GearEquipData.json" />
     <EmbeddedResource Include="ItemKindMap.json" />
     <EmbeddedResource Include="ItemKeyMap.json" />
@@ -23,6 +24,8 @@
     <EmbeddedResource Include="ItemTableHash.json" />
     <EmbeddedResource Include="ItemContainerRefuse.json" />
     <EmbeddedResource Include="ItemComponentRules.json" />
+    <EmbeddedResource Include="SkillSources.json" />
+    <EmbeddedResource Include="LevelUpTable.json" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="K4os.Compression.LZ4" Version="1.3.8" />
